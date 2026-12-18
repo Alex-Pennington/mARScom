@@ -1,6 +1,10 @@
 # mARScom
 
-**HF station and message appliance · Phase 2 interfaces and layer checks**
+**HF station and message appliance · Phase 3 modem and link extraction**
+
+[Phase 3 release](PHASE3.md) · [Verify the release](verify-phase3.sh) · [Performance comparison](https://github.com/Alex-Pennington/mARScom-audit/blob/866fc71b1bbe9be2492261bf0d712834c1f22abe/phase3/comparison.csv)
+
+The [modem](https://github.com/Alex-Pennington/mARScom-modem/tree/7af038701620950b579d2b71e99e17654d2c4c6d) and [link](https://github.com/Alex-Pennington/mARScom-link/tree/c4c69c2120fc21d30ba5d6a089dfb80958f46666) projects build from their own source. The link project uses the modem's DSP and Appendix A headers. Station control and Phoenix network services remain in the integration fixtures.
 
 [Phase 2 release and revisions](PHASE2.md) · [Verify the assembled pair](verify-phase2.sh) · [Interface profiles](https://github.com/Alex-Pennington/mARScom-contracts/blob/498c5256d43d988aa976c94b81f7e1b0a1f2ba42/v1/interfaces.json)
 
