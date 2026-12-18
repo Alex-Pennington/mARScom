@@ -6,7 +6,7 @@ PHASE17_FULL=0 bash "$index/verify-phase17.sh" "$dest"
 cd "$dest"
 bash "$index/scan-assembly.sh"
 audit=mARScom-audit
-git -C "$audit" checkout -q --detach 7f12cf2f94bb083028ee6eee0a314f909b45cae9
+git -C "$audit" checkout -q --detach eafb3301dbbd1392b645499cf28186c3e61a6bcf
 runner=$audit/phase18
 python3 -B mARScom-network/verification/replay.py . "$audit" "$runner/evidence/replay"
 python3 -B "$audit/phase17/test_storage.py"

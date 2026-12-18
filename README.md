@@ -2,9 +2,11 @@
 
 **HF station and message appliance · Phase 18 inbox timing**
 
-[Phase 18 results](PHASE18.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50375651697) · [Verify release](verify-phase18.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/7f12cf2f94bb083028ee6eee0a314f909b45cae9/phase18) · [Ranked issues](PRIORITIES.md)
+[Phase 18 results](PHASE18.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50375651697) · [Verify release](verify-phase18.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/eafb3301dbbd1392b645499cf28186c3e61a6bcf/phase18) · [Ranked issues](PRIORITIES.md)
 
-Deploy Apps and Network together. The BBS now commits passive message IDs with the scan position. Commands, replies and routing still require a durable claim before acting. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) tracks the remaining validation.
+**[Independent two-disk verification](PHASE18.md#independent-two-disk-verification) passed 54/54 checks**, up from 53/54. Trials 16–22 accounted for 5 of the 36 slowest inbox observations selected across batches, down from 35.
+
+Deploy Apps and Network together. The BBS now commits passive message IDs with the scan position. Commands, replies and routing still require a durable claim before acting. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open for shared-host timing failures.
 
 ## Earlier releases
 
