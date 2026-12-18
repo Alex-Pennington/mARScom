@@ -2,11 +2,12 @@
 # Download immutable inputs into a fresh, remote-free workspace.
 set -eu
 index=$(CDPATH='' cd "$(dirname "$0")" && pwd)
+. "$index/download-source.sh"
 dest=${1:?provide a new destination directory}
 PHASE4_BUILD=0 PHASE4_FULL=0 sh "$index/verify-phase4.sh" "$dest"
 cd "$dest"
 checkout_pin() {
-    git clone -q --no-checkout "https://github.com/Alex-Pennington/$1.git" "$1"
+    download_source clone -q --no-checkout "https://github.com/Alex-Pennington/$1.git" "$1"
     git -C "$1" checkout -q --detach "$2"
     git -C "$1" remote remove origin
 }
