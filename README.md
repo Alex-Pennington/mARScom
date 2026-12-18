@@ -1,6 +1,10 @@
 # mARScom
 
-**HF station and message appliance · Phase 9 loopback latency fix**
+**HF station and message appliance · Phase 10 automated performance audits**
+
+[Phase 10 results](PHASE10.md) · [Run verification](verify-phase10.sh) · [Timing decisions](https://github.com/Alex-Pennington/mARScom-audit/blob/de4c280456a07ab40b55279e77beb894406227f1/phase10/report/measurements.csv) · [Layer totals](https://github.com/Alex-Pennington/mARScom-audit/blob/de4c280456a07ab40b55279e77beb894406227f1/phase10/report/layers.csv) · [Coverage gaps](https://github.com/Alex-Pennington/mARScom-audit/blob/de4c280456a07ab40b55279e77beb894406227f1/phase10/report/coverage.csv)
+
+All 725 baseline observations matched. The final native suites and simulated end-to-end tests passed. The initial audit recorded 92 timing reviews, nine comparisons below timer resolution and zero hard timing failures. The coverage report distinguishes related probes from unmeasured modules and directional paths.
 
 [Phase 9 results](PHASE9.md) · [Verify the stack](verify-phase9.sh) · [Network](https://github.com/Alex-Pennington/mARScom-network/tree/666586fe42e57ff54a366a5343c86ec6de0ab712) · [Apps](https://github.com/Alex-Pennington/mARScom-apps/tree/2c3132bf495842ddd3faa3c7066713915745e20a) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/1e909c04d5bf4497d5e2edc2e2158ef6d44dfd14/phase9)
 

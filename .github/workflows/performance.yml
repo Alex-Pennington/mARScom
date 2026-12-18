@@ -1,0 +1,64 @@
+name: Performance audit
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 4 * * 0'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Build and time the pinned stack
+        type: boolean
+        default: true
+      strict:
+        description: Treat timing reviews as failures in a live run
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      PHASE10_FULL: ${{ (github.event_name == 'schedule' || inputs.full) && '1' || '0' }}
+      PHASE10_STRICT: ${{ inputs.strict && '1' || '0' }}
+      GALE_CHROME: /usr/bin/google-chrome
+      JOBS: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Python dependencies
+        run: python -m pip install jsonschema==4.26.0 numpy==2.3.5 scipy==1.17.0 pyserial==3.5
+      - name: Install live test tools
+        if: env.PHASE10_FULL == '1'
+        run: sudo apt-get update && sudo apt-get install -y codec2 libsqlite3-dev libexpat1-dev libssl-dev zlib1g-dev
+      - name: Verify release and evaluate timing gates
+        run: bash verify-phase10.sh "$RUNNER_TEMP/m10"
+      - name: Show decisions
+        if: always()
+        run: |
+          for report in archived report; do
+            file="$RUNNER_TEMP/m10/$report/summary.json"
+            if test -f "$file"; then
+              echo "### $report" >> "$GITHUB_STEP_SUMMARY"
+              sed 's/^/    /' "$file" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-audit
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/m10/archived
+            ${{ runner.temp }}/m10/report
+            ${{ runner.temp }}/m10/evidence
