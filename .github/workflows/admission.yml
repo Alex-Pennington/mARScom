@@ -1,0 +1,38 @@
+name: Phase 26 admission and wakeups
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/admission.yml', 'prepare-admission.sh']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install jsonschema==4.26.0
+      - name: Build release and diagnostic pair
+        run: |
+          bash prepare-admission.sh "$RUNNER_TEMP/m26"
+          cd "$RUNNER_TEMP/m26"
+          cmake -S P/src/appliance-core -B bP -DCMAKE_BUILD_TYPE=Release
+          cmake --build bP --target appliance-core -j4
+          python3 -B mARScom-apps/verification/placement.py
+          python3 -B mARScom-audit/phase25/calibrate.py
+          python3 -B mARScom-audit/phase25/probe.py . probe
+      - name: Measure two competing writers
+        run: |
+          cd "$RUNNER_TEMP/m26"
+          python3 -B mARScom-audit/phase24/collect.py mARScom-apps/appliance/packaging/cpu-plan.py . probe > hosted.jsonl
+          gzip -c hosted.jsonl | base64 | sed 's/^/ADMISSION26 /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admission26
+          path: ${{ runner.temp }}/m26/hosted.jsonl
