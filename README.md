@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-**HF station and message appliance · Phase 26 receiver wakeups and enqueue**
+**HF station and message appliance · Phase 27 startup and durable commit timing**
+
+[Phase 27 findings](PHASE27.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/bc31ab5eb8741a199b3a6c86602fcae3519f9ff3/phase27) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50411879190) · [Verify](verify-phase27.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Replay status p95 returned to 0.524 ms. Shared CPU scheduling delayed fresh requests, while some slow WAL syncs showed very little scheduler wait. All 418 baseline outcomes and five browser scenarios passed. Eight timing reviews keep strict qualification open. Product revisions remain at Phase 26.
+
+## Earlier releases
+
+**Phase 26 receiver wakeups and enqueue**
 
 [Phase 26 findings](PHASE26.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/b84102d93eccce2527407434c60e403e26e7786f/phase26) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50409835124) · [Verify](verify-phase26.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Receivers now wake by message ID and inbox setup runs at database startup. Local batch enqueue p95 peaked at 9.128 ms, down from 10.639 ms. Split and batch passed all 72 delivery checks. All 418 baseline outcomes and five browser scenarios passed. Strict timing remains open for replay status p95. Shared controls also recorded timing misses.
-
-## Earlier releases
 
 **Phase 25 polling latency**
 
