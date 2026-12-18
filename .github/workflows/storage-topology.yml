@@ -1,0 +1,17 @@
+name: Inspect hosted storage for Network 6
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/storage-topology.yml']
+permissions: {}
+jobs:
+  topology:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Identify filesystems and backing devices without writing
+        run: |
+          for path in /tmp /mnt "$RUNNER_TEMP"; do
+            findmnt -T "$path" -o TARGET,SOURCE,FSTYPE,MAJ:MIN
+          done
+          lsblk -e7 -o NAME,TYPE,SIZE,MOUNTPOINT,MODEL
