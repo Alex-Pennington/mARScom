@@ -1,0 +1,67 @@
+name: Phase 15 isolated loopback
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/loopback.yml', 'loopback-assembly.sh']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install jsonschema==4.26.0 numpy==2.3.5 scipy==1.17.0 pyserial==3.5 matplotlib
+      - name: Install syscall counter
+        run: sudo apt-get update && sudo apt-get install -y strace libsqlite3-dev
+      - name: Verify baseline and assemble both releases
+        run: |
+          bash verify-phase14.sh "$RUNNER_TEMP/m15"
+          cd "$RUNNER_TEMP/m15"
+          bash "$GITHUB_WORKSPACE/loopback-assembly.sh"
+      - name: Build both binaries before timing
+        run: |
+          cd "$RUNNER_TEMP/m15"
+          for variant in prior candidate; do
+            mkdir "$variant"
+            ln -s ../G ../contracts "$variant/"
+            src=P
+            if [[ $variant == prior ]]; then src=phase14-host; fi
+            ln -s "../$src" "$variant/P"
+            cmake -S "$src/src/appliance-core" -B "$variant/bP" -DCMAKE_BUILD_TYPE=Release
+            cmake --build "$variant/bP" --target appliance-core -j4
+          done
+      - name: Six batches per release, one job and two CPUs
+        run: |
+          cd "$RUNNER_TEMP/m15"
+          export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+          for v in prior candidate candidate prior; do
+            taskset -c 0,1 python3 -B mARScom-audit/phase15/timing.py collect "$v" "$v" >> hosted.jsonl
+          done
+          sed 's/^/TIMING_DATA /' hosted.jsonl
+          python3 -B mARScom-audit/phase15/timing.py hosted.jsonl
+      - name: Count syncs separately from timing
+        run: |
+          cd "$RUNNER_TEMP/m15"
+          for v in prior candidate; do
+            taskset -c 0,1 strace -f -qq -e trace=fdatasync -o "$v.trace" python3 -B mARScom-audit/phase15/timing.py collect "$v" "$v" >/dev/null
+            grep -c 'fdatasync(' "$v.trace" > "$v.count"
+            echo "SYNC_COUNT $v $(cat "$v.count")"
+          done
+          test "$(cat candidate.count)" -lt "$(cat prior.count)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loopback
+          path: |
+            ${{ runner.temp }}/m15/hosted.jsonl
+            ${{ runner.temp }}/m15/*.count
