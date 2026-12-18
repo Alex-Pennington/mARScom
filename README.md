@@ -1,6 +1,10 @@
 # mARScom
 
-**HF station and message appliance · Phase 11 audit coverage and timing investigation**
+**HF station and message appliance · Phase 12 timing isolation and bench handoff**
+
+[Phase 12 results](PHASE12.md) · [Verify release](verify-phase12.sh) · [93 inherited issues](inventory/parent-issues.csv) · [Isolated timing](https://github.com/Alex-Pennington/mARScom-audit/blob/df8919364b29deac1e1e7d6a5e27c3b539100d51/phase12/README.md) · [Bench agent handoff](https://github.com/Alex-Pennington/mARScom-station/issues/34)
+
+All three timing medians passed on both hosted VMs. All 73 native tests and five simulated end-to-end cases passed. Physical acceptance is pending. [Intermittent inbox latency](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains under review.
 
 [Phase 11 findings](PHASE11.md) · [Run verification](verify-phase11.sh) · [92 timing comparisons](https://github.com/Alex-Pennington/mARScom-audit/blob/bf2b91905824753696b75c2dca1dc1ccdb3f57ce/phase11/report/reviews.csv) · [410 inventory entries](https://github.com/Alex-Pennington/mARScom-audit/blob/bf2b91905824753696b75c2dca1dc1ccdb3f57ce/phase11/report/inventory.csv) · [Controller results](https://github.com/Alex-Pennington/mARScom-audit/blob/bf2b91905824753696b75c2dca1dc1ccdb3f57ce/phase11/evidence/final/browser.json)
 
