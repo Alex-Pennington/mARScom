@@ -1,12 +1,18 @@
 # mARScom
 
-**HF station and message appliance · Phase 19 shared-host timing**
+**HF station and message appliance · Phase 20 request timing**
+
+[Phase 20 findings](PHASE20.md) · [Trace data and methods](https://github.com/Alex-Pennington/mARScom-audit/tree/25bf15b2d5574f14b8afd90d9ba7246296006b08/phase20) · [Verify release](verify-phase20.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) · [Ranked issues](PRIORITIES.md)
+
+The Phase 19 release matched 418 baseline outcomes and passed all five simulated browser cases. Concurrent storage tests passed 20/36 timing checks. The new diagnostic build separates API handoff, core lock acquisition, SQLite and scheduling delays. Status measurements use a separate connection comparison. Strict timing qualification remains open.
+
+## Earlier releases
+
+**Phase 19 shared-host timing**
 
 [Phase 19 results](PHASE19.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50385411457) · [Verify release](verify-phase19.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/f16943fd9ac9f2bd5c0fde997810fb22ffde113b/phase19) · [Ranked issues](PRIORITIES.md)
 
 Instant loopback now commits each dispatch attempt and its event together. Phase 19 passed 36/36 initial storage checks and 18/18 hosted checks. A final local comparison with a writer sharing a CPU passed 17/18. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open for intermittent host delays. Strict timing review remains outstanding.
-
-## Earlier releases
 
 **Phase 18 inbox timing**
 
