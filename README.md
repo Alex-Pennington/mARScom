@@ -1,14 +1,22 @@
 # mARScom
 
-**HF station and message appliance · Phase 15 loopback timing**
+**HF station and message appliance · Phase 16 shared-host timing**
+
+[Phase 16 results](PHASE16.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50366632254) · [Verify release](verify-phase16.sh) · [Shared-host check](shared-check.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/740f0e2f7c6f01363c0ca947a9e505126c45dd2d/phase16) · [Ranked issues](PRIORITIES.md)
+
+The hosted comparison passed all 18 ACP127-O checks with a competing CPU and disk writer. The new build made 13.7% fewer sync calls. Heavy simultaneous compilation and simulation still caused delays. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) tracks those spikes. Use the shared-host check to schedule timing runs around large jobs.
+
+Deploy the pinned Apps and Network revisions together. The [bench agent](https://github.com/Alex-Pennington/mARScom-station/issues/34) owns physical validation.
+
+## Earlier releases
+
+**Phase 15 loopback timing**
 
 [Phase 15 results](PHASE15.md) · [Dedicated runner](https://github.com/Alex-Pennington/mARScom/actions/runs/50363604175) · [Verify release](verify-phase15.sh) · [Performance evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/19410fc8124589713e7b5d52645d114204e6a607/phase15) · [Ranked issues](PRIORITIES.md)
 
 All six batches met the three original ACP127-O p95 limits on a dedicated VM. The worst enqueue, inbox and frame ACK times at p95 were 1.65, 5.22 and 5.88 ms. All three timings still required review on the shared host, including after simulation stopped. Keep timing gates on an isolated runner and deploy the pinned Apps and Network revisions together.
 
 All 73 native tests and five simulated end-to-end cases passed. The [bench agent](https://github.com/Alex-Pennington/mARScom-station/issues/34) owns physical validation.
-
-## Earlier releases
 
 **Phase 14 safety and authorization**
 
