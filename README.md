@@ -1,19 +1,23 @@
 # mARScom
 
-**HF station and message appliance · Phase 1 offline performance baselines**
+**HF station and message appliance · Phase 2 interfaces and layer checks**
+
+[Phase 2 release and revisions](PHASE2.md) · [Verify the assembled pair](verify-phase2.sh) · [Interface profiles](https://github.com/Alex-Pennington/mARScom-contracts/blob/498c5256d43d988aa976c94b81f7e1b0a1f2ba42/v1/interfaces.json)
+
+The mARScom child repos own the reconciled API, 47 guide pages, web fixtures and dependency checks. Greybeard and Phoenix are read-only source inputs.
 
 The [Phase 1 report](PHASE1.md) records measured results for Greybeard, Phoenix and their direct SIS link. The [Phase 0 inventory](#find-the-evidence) maps source, modes and test coverage. Both original source trees remain authoritative during measurement.
 
 | Published reference | Scope |
 |---|---|
-| [Contracts v1](https://github.com/Alex-Pennington/mARScom-contracts/tree/effe483367bea0bcb7e43208eca92d50540f915d) | Timing endpoints, delivery vocabulary and proposed usage shape |
+| [Phase 1 measurement contracts](https://github.com/Alex-Pennington/mARScom-contracts/tree/effe483367bea0bcb7e43208eca92d50540f915d) | Timing endpoints, delivery vocabulary and proposed usage shape |
 | [Performance results](https://github.com/Alex-Pennington/mARScom-audit/tree/d4773f981cb9cbda72a91287ea0699f128a37e71) | Repeatable offline runner, manifests, raw observations and controls |
 | [Mode and scenario summary](https://github.com/Alex-Pennington/mARScom-audit/blob/d4773f981cb9cbda72a91287ea0699f128a37e71/baseline/summary.csv) | Success counts, failures and latency by profile |
 | [Remaining audit work](https://github.com/Alex-Pennington/mARScom-audit/blob/d4773f981cb9cbda72a91287ea0699f128a37e71/status.md) | Disposition of the 19 Phase 0 findings |
 
 ## Child repositories
 
-| Repository | Layer | Planned responsibility |
+| Repository | Layer | Responsibility |
 |---|---|---|
 | [mARScom-contracts](https://github.com/Alex-Pennington/mARScom-contracts) | Shared | Interface schemas and conformance vectors |
 | [mARScom-audit](https://github.com/Alex-Pennington/mARScom-audit) | Cross-layer | Benchmark runners, metrics and regression evidence |
@@ -24,14 +28,14 @@ The [Phase 1 report](PHASE1.md) records measured results for Greybeard, Phoenix 
 | [mARScom-apps](https://github.com/Alex-Pennington/mARScom-apps) | L5–L7 | Sessions, message formats, BBS, forms and voice |
 | [mARScom-web](https://github.com/Alex-Pennington/mARScom-web) | UI | Operator terminal and browser tests |
 
-## Source revisions
+## Historical source inputs
 
 | ID | Repository | Branch | Pinned source | Tracked paths |
 |---|---|---|---|---:|
 | G | greybeard-ale-public | main | [9e790b61](https://github.com/Alex-Pennington/greybeard-ale-public/tree/9e790b613d5d88330b50681082e6b70f83ca57d8) | 2,733 |
 | P | phoenix_nest_mars | feat/appliance-core | [f1e2d402](https://github.com/Alex-Pennington/phoenix_nest_mars/tree/f1e2d4024907cf46389875acc77d6846b5e70cc2) | 630 |
 
-Greybeard is a public snapshot. Phoenix directs appliance work to this feature branch. These revisions passed the direct SIS pilot. The web API and guide copies still differ. This pair has no full appliance certification.
+Greybeard is a public snapshot. Phoenix directs appliance work to this feature branch. These revisions passed the direct SIS pilot. The API and guide differences at these pins are resolved in the Phase 2 build. This pair has no full appliance certification.
 
 ## Find the evidence
 
