@@ -23,3 +23,22 @@ python3 -I tools/harness.py run t0 t1 choice6 --stations --slot choice6 --no-reu
 ```
 
 The plan includes both fresh deployments with peer maps, then T2 and T3. A timeout does not establish ARQ success. Record each tier's exit code and the candidate commit. Keep the issue open until the bench confirms all tiers.
+
+## Offline checks for issue 1
+
+The suite incorporates all 45 changed paths between 9e790b61 and 76d5c2b. The native service validator accepted the Station directory without the obsolete keying field. The Apps and Network test fixtures use the same address pattern and retain their existing payload modes. The public station plan and test fixture stay separate. The operator examples are tracked as templates. Actual Gangleri and Har deployment maps remain ignored.
+
+| Check | Result |
+| --- | --- |
+| Fresh provisioning, including peer-map replacement | 322 passed |
+| Fake deployments | 171 passed |
+| ALE walk with stub kiosks | 169 passed |
+| ARQ control with rebuilt 5066 node and channel | 65 passed |
+| Harness | 152 passed, 1 skipped |
+| Frame taps, state tap and T6 video logic | 24 passed |
+| Service tables | 50 passed |
+| Voice | 56 passed, 2 skipped |
+| Keying with fake devices | 239 passed, 27 skipped |
+| Browser walk logic and screenshots | 50 passed, 1 skipped |
+
+Use a Python environment with pyserial, NumPy, SciPy and the suite's other test dependencies installed in the interpreter used by isolated Python. The fake deployment tests now inspect a private simulated process table. The harness handles Linux kernels lacking the optional task children file by checking direct parent IDs for adopted processes. The public suite builds without a private codec. The timing fixtures for the video tests contain no media.

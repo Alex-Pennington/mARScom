@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-**HF station and message appliance · Phase 21 bounded API workers**
+**HF station and message appliance · Phase 22 ACK scheduling and status**
+
+[Phase 22 report](PHASE22.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50396176669) · [Verify](verify-phase22.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+All 36 delivery checks passed with competing writes. Reuse a single connection for repeated status reads with `appliance-cli status --count 10`. Seven fresh-status p95 checks missed their limits. The station harness is ready for bench review. Live deployment remains pending.
+
+## Earlier releases
+
+**Phase 21 bounded API workers**
 
 [Phase 21 results](PHASE21.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50391118997) · [Verify release](verify-phase21.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/4357300cc073186880d064c7c202091aa62af3ae/phase21) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Deploy Apps and Network together. The line API reuses workers with a new authorization context for every socket. Instant loopback can wake a pending lookup on commit. The measured polling and lock counts fell. Shared-host timing remains under review.
-
-## Earlier releases
 
 **Phase 20 request timing**
 
