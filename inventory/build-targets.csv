@@ -1,0 +1,230 @@
+Build,Target,Type,Groups,Layers,Dependencies,Configured inputs
+G,ale-engine,EXECUTABLE,ENGINE,L1A/L2A,openale_rx,src/ale_engine.cpp
+G,ale-link,EXECUTABLE,LINK,L2B,openale_rx,src/ale_link.cpp
+G,ale-multi,EXECUTABLE,ALEPHY,L1B,openale_rx,src/ale_multi.cpp
+G,ale-rx,EXECUTABLE,ALEPHY,L1B,openale_rx,src/ale_rx.cpp
+G,ale-scan,EXECUTABLE,SCAN,L2A,openale_rx,src/ale_scan.cpp
+G,ale3g-decode,EXECUTABLE,3G,L1B,,src/ale3g_decode.cpp
+G,ale3g-detect,EXECUTABLE,3G,L1B,,src/ale3g_detect.cpp
+G,ale3g-gen,EXECUTABLE,3G,L1B,,src/ale3g_gen.cpp
+G,ale_aqc_audio_test,EXECUTABLE,ALEPHY,L1B,openale_rx,tests/ale_aqc_audio_test.cpp
+G,ale_aqc_test,EXECUTABLE,LINK,L2B,,tests/ale_aqc_test.cpp
+G,ale_link_test,EXECUTABLE,LINK,L2B,openale_rx,tests/ale_link_test.cpp
+G,ale_signal_sinad_test,EXECUTABLE,LQA,L2B,openale_rx,tests/ale_signal_sinad_test.cpp
+G,ale_stage1_test,EXECUTABLE,ALEPHY,L1B,openale_rx,tests/ale_stage1_test.cpp
+G,appc,STATIC_LIBRARY,APPC,L1B,,"third_party/m110b-appc/src/appc_rx.cpp, third_party/m110b-appc/src/appc_tx.cpp, third_party/m110b-appc/src/dsp.cpp, third_party/m110b-appc/src/fec.cpp, third_party/m110b-appc/src/tables.cpp, third_party/m110b-appc/src/wav.cpp"
+G,appc_rx,EXECUTABLE,APPC,L1B,appc,third_party/m110b-appc/tools/appc_rx.cpp
+G,appc_test,EXECUTABLE,APPC,L1B,appc,"third_party/m110b-appc/tests/test_appc.cpp, third_party/m110b-appc/src/channel.cpp"
+G,appc_tx,EXECUTABLE,APPC,L1B,appc,"third_party/m110b-appc/tools/appc_tx.cpp, third_party/m110b-appc/src/channel.cpp"
+G,cat_audio_test,EXECUTABLE,RADIO,L0,,tests/cat_audio_test.cpp
+G,control_socket_test,EXECUTABLE,ENGINE,L1A/L2A,,tests/control_socket_test.cpp
+G,decode_route_unit,EXECUTABLE,CAP,L1A/L2A,,tests/decode_route_unit.cpp
+G,openale_rx,STATIC_LIBRARY,ALEPHY LQA,L1B | L2B,,"third_party/openALE/src/Codec/ale_decoder.cpp, third_party/openALE/src/Codec/ale_encoder.cpp, third_party/openALE/src/FEC/ale_fec_codec.cpp, third_party/openALE/src/FEC/golay.cpp, third_party/openALE/src/FEC/word_interleaver.cpp, third_party/openALE/src/LQA/lqa_report.cpp, third_party/openALE/src/Modem/ale2g_modem.cpp, third_party/openALE/src/Modem/spectrum_analyser.cpp, third_party/openALE/src/Modem/word_grid_tracker.cpp, third_party/openALE/src/PAL/logger.cpp, third_party/openALE/src/Word/address_encoder.cpp, third_party/openALE/src/Word/ale_sequence.cpp, third_party/openALE/src/Word/ale_word.cpp"
+G,rsp2-record,EXECUTABLE,RADIO,L0,,src/rsp2_record.cpp
+G,rsp2_record_test,EXECUTABLE,RADIO,L0,,tests/rsp2_record_test.cpp
+G,rtlsdr_test,EXECUTABLE,RADIO,L0,,tests/rtlsdr_test.cpp
+G,s5066-channel,EXECUTABLE,SIM,L1B/L2C,,src/s5066_channel.cpp
+G,s5066-node,EXECUTABLE,ARQ,L2C,,src/s5066_node.cpp
+G,s5066_appa_test,EXECUTABLE,APPA,L1B/L2C,,tests/s5066_appa_test.cpp
+G,s5066_dts_test,EXECUTABLE,ARQ,L2C,,tests/s5066_dts_test.cpp
+G,s5066_sis_test,EXECUTABLE,ARQ,L2C,,tests/s5066_sis_test.cpp
+P,appliance-cli,EXECUTABLE,API,API/L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tools/appliance_cli.cpp
+P,appliance-core,EXECUTABLE,RUNTIME,Management,"pna_ale, pna_core, pna_core_startup",src/appliance-core/src/main.cpp
+P,pna-aes,MODULE_LIBRARY,SEC,L6,"pna_ale, pna_core",src/appliance-core/modules/pna_aes_entry.cpp
+P,pna-cipher-check,EXECUTABLE,SEC,L6,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tools/cipher_check.cpp
+P,pna-keymaster,EXECUTABLE,SEC,L6,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tools/keymaster.cpp
+P,pna_ale,STATIC_LIBRARY,API CAP CONTROL DB GUIDE LINK NET QUEUE RADIO RUNTIME SEC SIS TUNER,API/L7 | L0 | L1A/L2A | L2A | L2B | L2C/L3 | L3 | L4 | L6 | L7 | Management | Shared storage,,"src/appliance-core/src/json.cpp, src/appliance-core/src/sha256.cpp, src/appliance-core/src/sha1.cpp, src/appliance-core/src/run_program.cpp, src/appliance-core/src/net.cpp, src/appliance-core/src/frame.cpp, src/appliance-core/src/frequency_text.cpp, src/appliance-core/src/config.cpp, src/appliance-core/src/services.cpp, src/appliance-core/src/records.cpp, src/appliance-core/src/settings.cpp, src/appliance-core/src/first_start.cpp, src/appliance-core/src/channels.cpp, src/appliance-core/src/link_monitor.cpp, src/appliance-core/src/s5066.cpp, src/appliance-core/src/s5066_client.cpp, src/appliance-core/src/gale_key.cpp, src/appliance-core/src/line_server.cpp, src/appliance-core/src/ale_host.cpp, src/appliance-core/src/station_view.cpp, src/appliance-core/src/tuner.cpp, src/appliance-core/src/flac.cpp, src/appliance-core/src/api_channels.cpp, src/appliance-core/src/api_station.cpp, src/appliance-core/src/api_help.cpp, src/appliance-core/src/web_server.cpp, src/appliance-core/src/api_ale.cpp, src/appliance-core/src/api_key.cpp, src/appliance-core/src/api_steps.cpp, src/appliance-core/src/api_audio.cpp, src/appliance-core/src/ale_api.cpp, src/appliance-core/src/store_mode.cpp, src/appliance-core/src/guide.cpp, src/appliance-core/src/help_ask.cpp, ../bP/builtin_pages.cpp"
+P,pna_core,STATIC_LIBRARY,ADAPTER API APPA BBS BUNDLE DB FILE FORMAT FORMS GUIDE HARNESS LOG MSG NET PARTS QUEUE RUNTIME SEC,API/L7 | Cross-layer | L1B/L2C | L2C/L3 | L3 | L4 | L6 | L6/L7 | L7 | Management | Shared storage,pna_ale,"src/appliance-core/src/store.cpp, src/appliance-core/src/loopback_modem.cpp, src/appliance-core/src/core.cpp, src/appliance-core/src/api_server.cpp, src/appliance-core/src/greybeard_modem.cpp, src/appliance-core/src/acp127.cpp, src/appliance-core/src/filemsg.cpp, src/appliance-core/src/acp126.cpp, src/appliance-core/src/acp201.cpp, src/appliance-core/src/compose.cpp, src/appliance-core/src/received.cpp, src/appliance-core/src/ops.cpp, src/appliance-core/src/api_ops.cpp, src/appliance-core/src/crypto.cpp, src/appliance-core/src/digest.cpp, src/appliance-core/src/keys.cpp, src/appliance-core/src/codress.cpp, src/appliance-core/src/station.cpp, src/appliance-core/src/bundle.cpp, src/appliance-core/src/parts.cpp, src/appliance-core/src/forms.cpp, src/appliance-core/src/api_forms.cpp, ../bP/builtin_forms.cpp, src/appliance-core/src/api_guide.cpp, src/appliance-core/src/training.cpp, ../bP/builtin_samples.cpp, src/appliance-core/src/table.cpp, src/appliance-core/src/mars_import.cpp, src/appliance-core/src/appa.cpp, src/appliance-core/src/appa_modem.cpp, src/appliance-core/src/cipher_slot.cpp, src/appliance-core/src/cipher_check.cpp, src/appliance-core/src/bbs.cpp, src/appliance-core/src/api_bbs.cpp, src/appliance-core/src/route.cpp, src/appliance-core/src/api_roundtrip.cpp, src/appliance-core/src/api_inbox.cpp, src/appliance-core/modules/pna_aes.cpp, src/appliance-core/src/forms_guide.cpp, src/appliance-core/src/first_start_core.cpp"
+P,pna_core_startup,OBJECT_LIBRARY,RUNTIME,Management,,src/appliance-core/src/core_startup.cpp
+P,test_acp127,EXECUTABLE,FORMAT,L6,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_acp127.cpp
+P,test_acp127_ops,EXECUTABLE,FORMAT,L6,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_acp127_ops.cpp
+P,test_ale_call,EXECUTABLE,LINK,L2B,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_ale_call.cpp
+P,test_ale_only,EXECUTABLE,LINK,L2B,pna_ale,src/appliance-core/tests/test_ale_only.cpp
+P,test_all_captures,EXECUTABLE,CAP,L1A/L2A,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_all_captures.cpp
+P,test_appa,EXECUTABLE,APPA,L1B/L2C,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_appa.cpp
+P,test_appa_m110,EXECUTABLE,APPA,L1B/L2C,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_appa_m110.cpp
+P,test_audio_levels,EXECUTABLE,RADIO,L0,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_audio_levels.cpp
+P,test_badday,EXECUTABLE,QUEUE,L4,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_badday.cpp
+P,test_bbs,EXECUTABLE,BBS,L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_bbs.cpp
+P,test_bbs_migrate,EXECUTABLE,BBS,L7,"pna_ale, pna_core, pna_core_startup, appliance-core",src/appliance-core/tests/test_bbs_migrate.cpp
+P,test_bbs_worlds,EXECUTABLE,BBS,L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_bbs_worlds.cpp
+P,test_broken_module,MODULE_LIBRARY,SEC,L6,,src/appliance-core/tests/modules/broken_module.c
+P,test_capture_audio,EXECUTABLE,CAP,L1A/L2A,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_capture_audio.cpp
+P,test_channels_record,EXECUTABLE,NET,L3,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_channels_record.cpp
+P,test_cipher_slot,EXECUTABLE,SEC,L6,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_cipher_slot.cpp
+P,test_codress,EXECUTABLE,SEC,L6,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_codress.cpp
+P,test_compose,EXECUTABLE,MSG,L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_compose.cpp
+P,test_config,EXECUTABLE,RUNTIME,Management,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_config.cpp
+P,test_core,EXECUTABLE,QUEUE,L4,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_core.cpp
+P,test_core_api,EXECUTABLE,API,API/L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_core_api.cpp
+P,test_cp_link,EXECUTABLE,ADAPTER,L2C/L3,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_cp_link.cpp
+P,test_crypto,EXECUTABLE,SEC,L6,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_crypto.cpp
+P,test_firststart,EXECUTABLE,RUNTIME,Management,"pna_ale, pna_core, pna_core_startup, appliance-core, appliance-cli",src/appliance-core/tests/test_firststart.cpp
+P,test_flac,EXECUTABLE,CAP,L1A/L2A,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_flac.cpp
+P,test_forms,EXECUTABLE,FORMS,L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_forms.cpp
+P,test_frame,EXECUTABLE,QUEUE,L4,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_frame.cpp
+P,test_gale_key,EXECUTABLE,CONTROL,L2A,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_gale_key.cpp
+P,test_greybeard,EXECUTABLE,ADAPTER,L2C/L3,"pna_ale, pna_core, pna_core_startup, appliance-core",src/appliance-core/tests/test_greybeard.cpp
+P,test_groundzero,EXECUTABLE,HARNESS,Cross-layer,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_groundzero.cpp
+P,test_guide,EXECUTABLE,GUIDE,L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_guide.cpp
+P,test_help_ask,EXECUTABLE,GUIDE,L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_help_ask.cpp
+P,test_import,EXECUTABLE,NET,L3,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_import.cpp
+P,test_inbox,EXECUTABLE,MSG,L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_inbox.cpp
+P,test_key_cnsa,EXECUTABLE,SEC,L6,"pna_ale, pna_core, pna_core_startup, pna-keymaster, test_text_module",src/appliance-core/tests/test_key_cnsa.cpp
+P,test_link,EXECUTABLE,LINK,L2B,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_link.cpp
+P,test_no_service_names,EXECUTABLE,NET,L3,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_no_service_names.cpp
+P,test_ops,EXECUTABLE,LOG,L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_ops.cpp
+P,test_parts,EXECUTABLE,PARTS,L4,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_parts.cpp
+P,test_qsl_any,EXECUTABLE,QUEUE,L4,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_qsl_any.cpp
+P,test_receipt_address,EXECUTABLE,QUEUE,L4,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_receipt_address.cpp
+P,test_receipt_back,EXECUTABLE,QUEUE,L4,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_receipt_back.cpp
+P,test_received,EXECUTABLE,MSG,L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_received.cpp
+P,test_receivers_status,EXECUTABLE,CONTROL,L2A,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_receivers_status.cpp
+P,test_recordings,EXECUTABLE,CAP,L1A/L2A,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_recordings.cpp
+P,test_recordings_map,EXECUTABLE,CAP,L1A/L2A,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_recordings_map.cpp
+P,test_records,EXECUTABLE,DB,Shared storage,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_records.cpp
+P,test_roundtrip,EXECUTABLE,HARNESS,Cross-layer,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_roundtrip.cpp
+P,test_route_next,EXECUTABLE,NET,L3,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_route_next.cpp
+P,test_rx_log,EXECUTABLE,CAP,L1A/L2A,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_rx_log.cpp
+P,test_rx_service_link,EXECUTABLE,LINK,L2B,"pna_ale, pna_core, pna_core_startup, appliance-core, appliance-cli",src/appliance-core/tests/test_rx_service_link.cpp
+P,test_s5066,EXECUTABLE,SIS,L2C/L3,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_s5066.cpp
+P,test_scanner_trim,EXECUTABLE,CONTROL,L2A,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_scanner_trim.cpp
+P,test_sched,EXECUTABLE,NET,L3,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_sched.cpp
+P,test_send_payload_mode,EXECUTABLE,QUEUE,L4,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_send_payload_mode.cpp
+P,test_services_s2,EXECUTABLE,NET,L3,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_services_s2.cpp
+P,test_settings,EXECUTABLE,RUNTIME,Management,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_settings.cpp
+P,test_setup_status,EXECUTABLE,RUNTIME,Management,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_setup_status.cpp
+P,test_sis_controller,EXECUTABLE,SIS,L2C/L3,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_sis_controller.cpp
+P,test_standing_busy,EXECUTABLE,CONTROL,L2A,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_standing_busy.cpp
+P,test_station,EXECUTABLE,SEC,L6,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_station.cpp
+P,test_station_shapes,EXECUTABLE,SEC,L6,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_station_shapes.cpp
+P,test_station_view,EXECUTABLE,RUNTIME,Management,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_station_view.cpp
+P,test_steps,EXECUTABLE,CONTROL,L2A,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_steps.cpp
+P,test_template_module,MODULE_LIBRARY,SEC,L6,,src/appliance-core/sdk/cipher_template.c
+P,test_templates,EXECUTABLE,MSG,L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_templates.cpp
+P,test_text_module,MODULE_LIBRARY,SEC,L6,,src/appliance-core/tests/modules/text_module.c
+P,test_training,EXECUTABLE,GUIDE,L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_training.cpp
+P,test_tuner,EXECUTABLE,TUNER,L0,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_tuner.cpp
+P,test_web,EXECUTABLE,API,API/L7,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_web.cpp
+P,test_worlds,EXECUTABLE,DB,Shared storage,"pna_ale, pna_core, pna_core_startup",src/appliance-core/tests/test_worlds.cpp
+M,harris_score,EXECUTABLE,110A,L1B,,third_party/m110-modem/test/harris/harris_score.cpp
+M,hfchansim,EXECUTABLE,SIM,L1B/L2C,,third_party/m110-modem/hfchansim/main.cpp
+M,m110_lan,EXECUTABLE,APPA,L1B/L2C,m110a_modem,third_party/m110-modem/m110_lan/main.cpp
+M,m110a_modem,STATIC_LIBRARY,110A,L1B,,"third_party/m110-modem/api/modem_tx.cpp, third_party/m110-modem/api/modem_rx.cpp"
+M,m110a_rx,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/m110a_rx/main.cpp
+M,m110a_server,EXECUTABLE,110A,L1B,m110a_modem,"third_party/m110-modem/server/main.cpp, third_party/m110-modem/server/tcp_server_base.cpp"
+M,m110a_tx,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/m110a_tx/main.cpp
+M,m110d_chan,EXECUTABLE,110D,L1B,,third_party/m110-modem/m110d_chan/main.cpp
+M,m110d_rx,EXECUTABLE,110D,L1B,,third_party/m110-modem/m110d_rx/main.cpp
+M,m110d_tx,EXECUTABLE,110D,L1B,,third_party/m110-modem/m110d_tx/main.cpp
+M,m75_ber,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/m75/ber.cpp
+M,m75_fading_check,EXECUTABLE,110A,L1B,,third_party/m110-modem/test/m75/fading_check.cpp
+M,m75_wav_rx,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/m75/wav_rx.cpp
+M,melp1200_fields,EXECUTABLE,VOICE,L6/L7,melp_synth,third_party/m110-modem/src/melp_synth/melp1200_main.cpp
+M,melp_synth,STATIC_LIBRARY,VOICE,L6/L7,,"third_party/m110-modem/src/melp_synth/melp_synth.cpp, third_party/m110-modem/src/melp_synth/melp1200.cpp"
+M,melp_synth_cli,EXECUTABLE,VOICE,L6/L7,melp_synth,third_party/m110-modem/src/melp_synth/main.cpp
+M,modem_tx_wav,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/tx/modem_tx_wav.cpp
+M,rx_block_errors,EXECUTABLE,APPA,L1B/L2C,m110a_modem,third_party/m110-modem/test/lan/rx_block_errors.cpp
+M,stream_vs_whole,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/rx/stream_vs_whole.cpp
+M,test_appa_proto,EXECUTABLE,APPA,L1B/L2C,,third_party/m110-modem/test/lan/test_appa_proto.cpp
+M,test_appd_preamble,EXECUTABLE,110D,L1B,,third_party/m110-modem/test/110d/test_appd_preamble.cpp
+M,test_block_gate,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_block_gate.cpp
+M,test_decode_quality,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_decode_quality.cpp
+M,test_dfe_context,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_dfe_context.cpp
+M,test_grid_step,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_grid_step.cpp
+M,test_iq_file_source,EXECUTABLE,DSP,L1A,,third_party/m110-modem/test/test_iq_file_source.cpp
+M,test_iq_loopback,EXECUTABLE,DSP,L1A,,third_party/m110-modem/test/test_iq_loopback.cpp
+M,test_late_start,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_late_start.cpp
+M,test_m75,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_m75.cpp
+M,test_melp_synth,EXECUTABLE,VOICE,L6/L7,melp_synth,third_party/m110-modem/test/melp_synth/test_melp_synth.cpp
+M,test_mode_detect,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_mode_detect.cpp
+M,test_modem_tx,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_modem_tx.cpp
+M,test_multipath_acq,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_multipath_acq.cpp
+M,test_preamble_countdown,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_preamble_countdown.cpp
+M,test_preamble_frames,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_preamble_frames.cpp
+M,test_sample_source,EXECUTABLE,DSP,L1A,,third_party/m110-modem/test/test_sample_source.cpp
+M,test_serial_acquisition,EXECUTABLE,110A,L1B,,third_party/m110-modem/test/test_serial_acquisition.cpp
+M,test_signal_end,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_signal_end.cpp
+M,test_stanag4591_tables,EXECUTABLE,VOICE,L6/L7,melp_synth,third_party/m110-modem/test/melp_synth/test_stanag4591_tables.cpp
+M,test_table_xi_modes,EXECUTABLE,110A,L1B,m110a_modem,third_party/m110-modem/test/test_table_xi_modes.cpp
+M,wid0_ber_fixture,EXECUTABLE,110D,L1B,,third_party/m110-modem/test/110d/wid0_ber_fixture.cpp
+C,appc,STATIC_LIBRARY,APPC,L1B,,"third_party/m110b-appc/src/dsp.cpp, third_party/m110b-appc/src/wav.cpp, third_party/m110b-appc/src/fec.cpp, third_party/m110b-appc/src/tables.cpp, third_party/m110b-appc/src/appc_tx.cpp, third_party/m110b-appc/src/appc_rx.cpp, third_party/m110b-appc/src/channel.cpp"
+C,appc_rx,EXECUTABLE,APPC,L1B,appc,third_party/m110b-appc/tools/appc_rx.cpp
+C,appc_sim,EXECUTABLE,APPC,L1B,appc,third_party/m110b-appc/tools/appc_sim.cpp
+C,appc_tx,EXECUTABLE,APPC,L1B,appc,third_party/m110b-appc/tools/appc_tx.cpp
+C,test_appc,EXECUTABLE,APPC,L1B,appc,third_party/m110b-appc/tests/test_appc.cpp
+V,c2dec,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/c2dec.c
+V,c2demo,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/demo/c2demo.c
+V,c2enc,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/c2enc.c
+V,c2sim,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/src/c2sim.c, third_party/m110-modem/extern/codec2/src/sd.c"
+V,ch,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/ch.c
+V,codec2,SHARED_LIBRARY,VOICE,L6/L7,generate_codebook,"third_party/m110-modem/extern/codec2/src/dump.c, third_party/m110-modem/extern/codec2/src/lpc.c, third_party/m110-modem/extern/codec2/src/nlp.c, third_party/m110-modem/extern/codec2/src/postfilter.c, third_party/m110-modem/extern/codec2/src/sine.c, third_party/m110-modem/extern/codec2/src/codec2.c, third_party/m110-modem/extern/codec2/src/codec2_fft.c, third_party/m110-modem/extern/codec2/src/cohpsk.c, third_party/m110-modem/extern/codec2/src/codec2_fifo.c, third_party/m110-modem/extern/codec2/src/fdmdv.c, third_party/m110-modem/extern/codec2/src/fm.c, third_party/m110-modem/extern/codec2/src/fsk.c, third_party/m110-modem/extern/codec2/src/fmfsk.c, third_party/m110-modem/extern/codec2/src/kiss_fft.c, third_party/m110-modem/extern/codec2/src/kiss_fftr.c, third_party/m110-modem/extern/codec2/src/linreg.c, third_party/m110-modem/extern/codec2/src/interp.c, third_party/m110-modem/extern/codec2/src/lsp.c, third_party/m110-modem/extern/codec2/src/mbest.c, third_party/m110-modem/extern/codec2/src/newamp1.c, third_party/m110-modem/extern/codec2/src/ofdm.c, third_party/m110-modem/extern/codec2/src/ofdm_mode.c, third_party/m110-modem/extern/codec2/src/phase.c, third_party/m110-modem/extern/codec2/src/quantise.c, third_party/m110-modem/extern/codec2/src/pack.c, third_party/m110-modem/extern/codec2/src/golay23.c, third_party/m110-modem/extern/codec2/src/freedv_api.c, third_party/m110-modem/extern/codec2/src/freedv_1600.c, third_party/m110-modem/extern/codec2/src/freedv_700.c, third_party/m110-modem/extern/codec2/src/freedv_2020.c, third_party/m110-modem/extern/codec2/src/freedv_fsk.c, third_party/m110-modem/extern/codec2/src/freedv_vhf_framing.c, third_party/m110-modem/extern/codec2/src/freedv_data_channel.c, third_party/m110-modem/extern/codec2/src/varicode.c, third_party/m110-modem/extern/codec2/src/modem_stats.c, third_party/m110-modem/extern/codec2/src/mpdecode_core.c, third_party/m110-modem/extern/codec2/src/phi0.c, third_party/m110-modem/extern/codec2/src/gp_interleaver.c, third_party/m110-modem/extern/codec2/src/interldpc.c, third_party/m110-modem/extern/codec2/src/filter.c, third_party/m110-modem/extern/codec2/src/HRA_112_112.c, third_party/m110-modem/extern/codec2/src/HRA_56_56.c, third_party/m110-modem/extern/codec2/src/HRAb_396_504.c, third_party/m110-modem/extern/codec2/src/H_256_768_22.c, third_party/m110-modem/extern/codec2/src/H_256_512_4.c, third_party/m110-modem/extern/codec2/src/HRAa_1536_512.c, third_party/m110-modem/extern/codec2/src/H_128_256_5.c, third_party/m110-modem/extern/codec2/src/H_2064_516_sparse.c, third_party/m110-modem/extern/codec2/src/H_4096_8192_3d.c, third_party/m110-modem/extern/codec2/src/H_16200_9720.c, third_party/m110-modem/extern/codec2/src/H_1024_2048_4f.c, third_party/m110-modem/extern/codec2/src/H_212_158.c, third_party/m110-modem/extern/codec2/src/ldpc_codes.c, third_party/m110-modem/extern/codec2/src/lpcnet_freq.c, third_party/m110-modem/extern/codec2/src/reliable_text.c"
+V,cohpsk_demod,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/src/cohpsk_demod.c, third_party/m110-modem/extern/codec2/src/octave.c"
+V,cohpsk_get_test_bits,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/cohpsk_get_test_bits.c
+V,cohpsk_mod,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/cohpsk_mod.c
+V,cohpsk_put_test_bits,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/src/cohpsk_put_test_bits.c, third_party/m110-modem/extern/codec2/src/octave.c"
+V,compare_floats,EXECUTABLE,VOICE,L6/L7,,third_party/m110-modem/extern/codec2/unittest/compare_floats.c
+V,compare_ints,EXECUTABLE,VOICE,L6/L7,,third_party/m110-modem/extern/codec2/unittest/compare_ints.c
+V,deframer,EXECUTABLE,VOICE,L6/L7,,third_party/m110-modem/extern/codec2/src/deframer.c
+V,fdmdv_demod,EXECUTABLE,VOICE,L6/L7,,"third_party/m110-modem/extern/codec2/src/fdmdv_demod.c, third_party/m110-modem/extern/codec2/src/fdmdv.c, third_party/m110-modem/extern/codec2/src/kiss_fft.c, third_party/m110-modem/extern/codec2/src/octave.c, third_party/m110-modem/extern/codec2/src/modem_stats.c, third_party/m110-modem/extern/codec2/src/codec2_fft.c, third_party/m110-modem/extern/codec2/src/kiss_fftr.c"
+V,fdmdv_get_test_bits,EXECUTABLE,VOICE,L6/L7,,"third_party/m110-modem/extern/codec2/src/fdmdv_get_test_bits.c, third_party/m110-modem/extern/codec2/src/fdmdv.c, third_party/m110-modem/extern/codec2/src/kiss_fft.c, third_party/m110-modem/extern/codec2/src/codec2_fft.c, third_party/m110-modem/extern/codec2/src/kiss_fftr.c"
+V,fdmdv_mod,EXECUTABLE,VOICE,L6/L7,,"third_party/m110-modem/extern/codec2/src/fdmdv_mod.c, third_party/m110-modem/extern/codec2/src/fdmdv.c, third_party/m110-modem/extern/codec2/src/kiss_fft.c, third_party/m110-modem/extern/codec2/src/codec2_fft.c, third_party/m110-modem/extern/codec2/src/kiss_fftr.c"
+V,fdmdv_put_test_bits,EXECUTABLE,VOICE,L6/L7,,"third_party/m110-modem/extern/codec2/src/fdmdv_put_test_bits.c, third_party/m110-modem/extern/codec2/src/fdmdv.c, third_party/m110-modem/extern/codec2/src/kiss_fft.c, third_party/m110-modem/extern/codec2/src/codec2_fft.c, third_party/m110-modem/extern/codec2/src/kiss_fftr.c"
+V,framer,EXECUTABLE,VOICE,L6/L7,,third_party/m110-modem/extern/codec2/src/framer.c
+V,freedv_700d_comprx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/unittest/freedv_700d_comprx.c
+V,freedv_700d_comptx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/unittest/freedv_700d_comptx.c
+V,freedv_700d_rx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/demo/freedv_700d_rx.c
+V,freedv_700d_tx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/demo/freedv_700d_tx.c
+V,freedv_data_raw_rx,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/src/freedv_data_raw_rx.c, third_party/m110-modem/extern/codec2/src/octave.c"
+V,freedv_data_raw_tx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/freedv_data_raw_tx.c
+V,freedv_data_rx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/freedv_data_rx.c
+V,freedv_data_tx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/freedv_data_tx.c
+V,freedv_datac0c1_rx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/demo/freedv_datac0c1_rx.c
+V,freedv_datac0c1_tx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/demo/freedv_datac0c1_tx.c
+V,freedv_datac1_rx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/demo/freedv_datac1_rx.c
+V,freedv_datac1_tx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/demo/freedv_datac1_tx.c
+V,freedv_mixed_rx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/freedv_mixed_rx.c
+V,freedv_mixed_tx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/freedv_mixed_tx.c
+V,freedv_rx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/freedv_rx.c
+V,freedv_tx,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/freedv_tx.c
+V,fsk_demod,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/src/fsk_demod.c, third_party/m110-modem/extern/codec2/src/modem_probe.c, third_party/m110-modem/extern/codec2/src/octave.c"
+V,fsk_get_test_bits,EXECUTABLE,VOICE,L6/L7,,third_party/m110-modem/extern/codec2/src/fsk_get_test_bits.c
+V,fsk_mod,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/fsk_mod.c
+V,fsk_put_test_bits,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/fsk_put_test_bits.c
+V,generate_codebook,EXECUTABLE,VOICE,L6/L7,,third_party/m110-modem/extern/codec2/src/generate_codebook.c
+V,golay23,EXECUTABLE,VOICE,L6/L7,,third_party/m110-modem/extern/codec2/src/golay23.c
+V,golay23_runtime_tables,EXECUTABLE,VOICE,L6/L7,,third_party/m110-modem/extern/codec2/src/golay23.c
+V,ldpc_dec,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/ldpc_dec.c
+V,ldpc_enc,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/ldpc_enc.c
+V,ldpc_noise,EXECUTABLE,VOICE,L6/L7,,third_party/m110-modem/extern/codec2/src/ldpc_noise.c
+V,mksine,EXECUTABLE,VOICE,L6/L7,,third_party/m110-modem/extern/codec2/unittest/mksine.c
+V,ofdm_demod,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/src/ofdm_demod.c, third_party/m110-modem/extern/codec2/src/octave.c"
+V,ofdm_get_test_bits,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/ofdm_get_test_bits.c
+V,ofdm_mod,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/ofdm_mod.c
+V,ofdm_put_test_bits,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/ofdm_put_test_bits.c
+V,t16_8,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/unittest/t16_8.c, third_party/m110-modem/extern/codec2/src/fdmdv.c, third_party/m110-modem/extern/codec2/src/kiss_fft.c"
+V,t16_8_short,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/unittest/t16_8_short.c, third_party/m110-modem/extern/codec2/src/fdmdv.c, third_party/m110-modem/extern/codec2/src/kiss_fft.c"
+V,t48_8,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/unittest/t48_8.c, third_party/m110-modem/extern/codec2/src/fdmdv.c, third_party/m110-modem/extern/codec2/src/kiss_fft.c"
+V,t48_8_short,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/unittest/t48_8_short.c, third_party/m110-modem/extern/codec2/src/fdmdv.c, third_party/m110-modem/extern/codec2/src/kiss_fft.c"
+V,tcohpsk,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/unittest/tcohpsk.c, third_party/m110-modem/extern/codec2/src/cohpsk.c, third_party/m110-modem/extern/codec2/src/octave.c"
+V,tesno_est,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/unittest/tesno_est.c
+V,tfdmdv,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/unittest/tfdmdv.c, third_party/m110-modem/extern/codec2/src/fdmdv.c, third_party/m110-modem/extern/codec2/src/kiss_fft.c, third_party/m110-modem/extern/codec2/src/octave.c"
+V,tfifo,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/unittest/tfifo.c, third_party/m110-modem/extern/codec2/src/codec2_fifo.c"
+V,tfmfsk,EXECUTABLE,VOICE,L6/L7,,"third_party/m110-modem/extern/codec2/unittest/tfmfsk.c, third_party/m110-modem/extern/codec2/src/octave.c, third_party/m110-modem/extern/codec2/src/modem_probe.c"
+V,tfreedv_2400A_rawdata,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/unittest/tfreedv_2400A_rawdata.c
+V,tfreedv_2400B_rawdata,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/unittest/tfreedv_2400B_rawdata.c
+V,tfreedv_800XA_rawdata,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/unittest/tfreedv_800XA_rawdata.c
+V,tfreedv_data_channel,EXECUTABLE,VOICE,L6/L7,,"third_party/m110-modem/extern/codec2/unittest/tfreedv_data_channel.c, third_party/m110-modem/extern/codec2/src/freedv_data_channel.c"
+V,tfsk,EXECUTABLE,VOICE,L6/L7,,"third_party/m110-modem/extern/codec2/unittest/tfsk.c, third_party/m110-modem/extern/codec2/src/kiss_fft.c, third_party/m110-modem/extern/codec2/src/kiss_fftr.c, third_party/m110-modem/extern/codec2/src/octave.c, third_party/m110-modem/extern/codec2/src/modem_probe.c"
+V,tfsk_llr,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/unittest/tfsk_llr.c
+V,thash,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/unittest/thash.c
+V,tnewamp1,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/unittest/tnewamp1.c, third_party/m110-modem/extern/codec2/src/quantise.c, third_party/m110-modem/extern/codec2/src/newamp1.c, third_party/m110-modem/extern/codec2/src/mbest.c, third_party/m110-modem/extern/codec2/src/kiss_fft.c, third_party/m110-modem/extern/codec2/src/sine.c, third_party/m110-modem/extern/codec2/src/nlp.c, third_party/m110-modem/extern/codec2/src/dump.c, third_party/m110-modem/extern/codec2/src/octave.c"
+V,tofdm,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/unittest/tofdm.c, third_party/m110-modem/extern/codec2/src/octave.c"
+V,tofdm_acq,EXECUTABLE,VOICE,L6/L7,codec2,"third_party/m110-modem/extern/codec2/unittest/tofdm_acq.c, third_party/m110-modem/extern/codec2/src/octave.c"
+V,tollr,EXECUTABLE,VOICE,L6/L7,,third_party/m110-modem/extern/codec2/src/tollr.c
+V,tqam16,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/unittest/tqam16.c
+V,tquisk_filter,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/unittest/tquisk_filter.c
+V,tvq_mbest,EXECUTABLE,VOICE,L6/L7,,third_party/m110-modem/extern/codec2/unittest/tvq_mbest.c
+V,vhf_deframe_c2,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/vhf_deframe_c2.c
+V,vhf_frame_c2,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/src/vhf_frame_c2.c
+V,vq_mbest,EXECUTABLE,VOICE,L6/L7,codec2,third_party/m110-modem/extern/codec2/unittest/vq_mbest.c

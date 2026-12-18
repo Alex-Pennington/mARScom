@@ -1,0 +1,49 @@
+Group,Layer,Proposed family,Audit question
+RADIO,L0,station,"CAT round trip, readback mismatch and lost input by driver"
+HEAD,L0/L2A,station,Head command to audio delay and interlock outcomes
+KEY,L0/L2A,station,"Grant, key, audio onset and release intervals including refusals"
+TUNER,L0,station,"Tune completion, bypass rate and timeout per hardware profile"
+CLOCK,L0/L1A,station,"Offset, drift, uncertainty and unavailable clock fraction"
+DSP,L1A,modem,"CPU per audio second, sample loss and group delay per stream"
+CAP,L1A/L2A,station,"Missing samples, backlog, persistence and decode lag"
+ENGINE,L1A/L2A,station,"Front end lag, resume losses and backfill duration"
+ALEPHY,L1B,link,Word detection and false alarms per noise hour
+3G,L1B,link,"Detection, typing, CRC and latency per burst type"
+110A,L1B,modem,"Bit and frame errors, acquisition time and CPU by rate and interleave"
+APPC,L1B,modem,False acceptance and exact frames by rate and held-out set
+110D,L1B,modem,Clean and impaired frame error rates by WID and interleave
+VOICE,L6/L7,apps,"Codec delay, lost frames and speech continuity by profile"
+SCAN,L2A,station,"Dwell, retune delay, missed calls and scan load"
+CONTROL,L2A,station,"Claim queue, contention, rejection and release by service"
+LINK,L2B,link,"Setup time, success per attempted call and holding time"
+RLSU,L2B,link,Fixed-channel RLSU setup time and retry reasons
+LQA,L2B,link,Quality estimate age and calibration against subsequent outcomes
+ARQ,L2C,link,"CAS setup, useful bytes per second, retransmits and expiry"
+APPA,L1B/L2C,modem,"Data socket delay, resets and block errors"
+SIS,L2C/L3,network,"Bind, request, local send, remote confirm, rejection and unknown totals"
+SIM,L1B/L2C,audit,"Seed and realized loss, fade and turnaround versus requested"
+ADAPTER,L2C/L3,network,"Driver dispatch, completion and timeout by backend"
+NET,L3,network,"Route lookup, no-route rate, service rejection and fallback"
+PROP,L3,legacy,Prediction error against time-matched observations
+QUEUE,L4,network,"Queue age by precedence, attempts, duplicates and receipt delay"
+PARTS,L4,network,Completion per original object and repeated part bytes
+SESSION,L5,apps,"Session duration, interruption and recovery by workflow"
+SEC,L6,apps,Transform duration and refusal classes without keys or content
+FORMAT,L6,apps,"Parse errors, byte expansion and CPU per format"
+MSG,L7,apps,"Compose to durable inbox, invalid and duplicate deliveries"
+FILE,L7,apps,Verified bytes per second and successful reassemblies
+CHAT,L7,apps,Line delivery and receipt time by conversation
+BBS,L7,apps,"Accepted, forwarded and expired items per route"
+FORMS,L7,apps,Validation and submission time by template family
+GUIDE,L7,apps,Lookup time and isolation of training from real traffic
+LOG,L7,apps,Report time by history size and missing records
+CP,L7,legacy,Legacy interoperability and message turnaround separately
+MAP,L7,legacy,Roster sync and rendering time separately
+DB,Shared storage,apps,"Transaction wait, commit time and contention"
+API,API/L7,apps,"Command latency, errors and reply contract coverage"
+UI,UI/L7,web,"Input to rendered result, reconnects and stale state"
+RUNTIME,Management,apps,"Cold start, configuration rejection and recovery"
+OPS,Management,station,"Deploy time, version consistency and rollback"
+HARNESS,Cross-layer,audit,"Skip reasons, fixture identity and repeatability"
+AUDIT,Cross-layer,audit,"Overhead, completeness, dropped events and clock alignment"
+BUNDLE,L6/L7,apps,"Startup data import, validation and refusal rates"
