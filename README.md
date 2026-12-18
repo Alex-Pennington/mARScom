@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-**HF station and message appliance · Phase 22 ACK scheduling and status**
+**HF station and message appliance · Phase 23 CPU placement**
+
+[Phase 23 results](PHASE23.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50399081828) · [Verify](verify-phase23.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Moving competing writers off the application CPUs improved fresh-status p95 passes from 0/12 to 9/12. The optional Linux launcher leaves existing services untouched. Eight timing reviews remain across baseline replay and split placement.
+
+## Earlier releases
+
+**Phase 22 ACK scheduling and status**
 
 [Phase 22 report](PHASE22.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50396176669) · [Verify](verify-phase22.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 All 36 delivery checks passed with competing writes. Reuse a single connection for repeated status reads with `appliance-cli status --count 10`. Seven fresh-status p95 checks missed their limits. The station harness is ready for bench review. Live deployment remains pending.
-
-## Earlier releases
 
 **Phase 21 bounded API workers**
 
