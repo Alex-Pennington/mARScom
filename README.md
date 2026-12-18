@@ -1,12 +1,18 @@
 # mARScom
 
-**HF station and message appliance · Phase 17 SQLite WAL timing**
+**HF station and message appliance · Phase 18 inbox timing**
+
+[Phase 18 results](PHASE18.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50375651697) · [Verify release](verify-phase18.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/7f12cf2f94bb083028ee6eee0a314f909b45cae9/phase18) · [Ranked issues](PRIORITIES.md)
+
+Deploy Apps and Network together. The BBS now commits passive message IDs with the scan position. Commands, replies and routing still require a durable claim before acting. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) tracks the remaining validation.
+
+## Earlier releases
+
+**Phase 17 SQLite WAL timing**
 
 [Phase 17 results](PHASE17.md) · [Verify release](verify-phase17.sh) · [Storage handoff](STORAGE-RUNNER.md) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/009691c41238fdc28890c95feb24c4ddc63fcf6f/phase17) · [Ranked issues](PRIORITIES.md)
 
 The two-disk comparison passed 53/54 timing checks. Both writer placements passed all 18. The CPU-only inbox miss keeps [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) open. [Hardware validation](https://github.com/Alex-Pennington/mARScom-station/issues/34) stays with the bench agent.
-
-## Earlier releases
 
 **Phase 16 shared-host timing**
 
