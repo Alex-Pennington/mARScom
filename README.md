@@ -1,10 +1,16 @@
 # mARScom
 
-**HF station and message appliance · Phase 12 timing isolation and bench handoff**
+**HF station and message appliance · Phase 13 inbox latency and issue priorities**
+
+[Phase 13 results](PHASE13.md) · [Verify release](verify-phase13.sh) · [First seven checks](PRIORITIES.md) · [Ranked backlog](inventory/priorities.csv) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/blob/d812886a3f8e90cdd1eccf01801ec9a9c234107c/phase13/README.md)
+
+The revised instant loopback passed the 20.82 ms O inbox p95 limit in six isolated batches and two network replays. All 93 inherited issues have a child-repository priority label, a rank and a rationale. The [bench handoff](https://github.com/Alex-Pennington/mARScom-station/issues/34) remains separate.
+
+## Earlier releases
 
 [Phase 12 results](PHASE12.md) · [Verify release](verify-phase12.sh) · [93 inherited issues](inventory/parent-issues.csv) · [Isolated timing](https://github.com/Alex-Pennington/mARScom-audit/blob/df8919364b29deac1e1e7d6a5e27c3b539100d51/phase12/README.md) · [Bench agent handoff](https://github.com/Alex-Pennington/mARScom-station/issues/34)
 
-All three timing medians passed on both hosted VMs. All 73 native tests and five simulated end-to-end cases passed. Physical acceptance is pending. [Intermittent inbox latency](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains under review.
+All three timing medians passed on both hosted VMs. All 73 native tests and five simulated end-to-end cases passed. Physical acceptance is pending. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) was investigated in Phase 13.
 
 [Phase 11 findings](PHASE11.md) · [Run verification](verify-phase11.sh) · [92 timing comparisons](https://github.com/Alex-Pennington/mARScom-audit/blob/bf2b91905824753696b75c2dca1dc1ccdb3f57ce/phase11/report/reviews.csv) · [410 inventory entries](https://github.com/Alex-Pennington/mARScom-audit/blob/bf2b91905824753696b75c2dca1dc1ccdb3f57ce/phase11/report/inventory.csv) · [Controller results](https://github.com/Alex-Pennington/mARScom-audit/blob/bf2b91905824753696b75c2dca1dc1ccdb3f57ce/phase11/evidence/final/browser.json)
 
