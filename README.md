@@ -1,14 +1,22 @@
 # mARScom
 
-**HF station and message appliance · Phase 14 safety and authorization**
+**HF station and message appliance · Phase 15 loopback timing**
+
+[Phase 15 results](PHASE15.md) · [Dedicated runner](https://github.com/Alex-Pennington/mARScom/actions/runs/50363604175) · [Verify release](verify-phase15.sh) · [Performance evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/19410fc8124589713e7b5d52645d114204e6a607/phase15) · [Ranked issues](PRIORITIES.md)
+
+All six batches met the three original ACP127-O p95 limits on a dedicated VM. The worst enqueue, inbox and frame ACK times at p95 were 1.65, 5.22 and 5.88 ms. All three timings still required review on the shared host, including after simulation stopped. Keep timing gates on an isolated runner and deploy the pinned Apps and Network revisions together.
+
+All 73 native tests and five simulated end-to-end cases passed. The [bench agent](https://github.com/Alex-Pennington/mARScom-station/issues/34) owns physical validation.
+
+## Earlier releases
+
+**Phase 14 safety and authorization**
 
 [Seven P0 findings](PHASE14.md) · [Verify release](verify-phase14.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/99c07c76af85b9c8e57ab31f359c6f8d1111f798/phase14) · [Ranked backlog](PRIORITIES.md)
 
 Transport receipts now expire with their service grant. Orderwires keep their selected service. The Station changes protect decoder output and preserve the originating service in radio-head logs. Protected member provisioning requires a checked card and a private plan. Follow the [first-pack procedure](https://github.com/Alex-Pennington/mARScom-apps/blob/46df89421c03d00e4f8dbac5054fd4b6bc66d091/appliance/docs/crypto.md#first-mars-startup-pack) before deploying the new Apps and Network revisions together.
 
-All 73 native tests and five simulated end-to-end cases passed. Three timing reviews remain in [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6). [Physical validation](https://github.com/Alex-Pennington/mARScom-station/issues/34) remains with the bench agent.
-
-## Earlier releases
+All 73 native tests and five simulated end-to-end cases passed. Phase 15 investigated the three timing reviews in [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6). [Physical validation](https://github.com/Alex-Pennington/mARScom-station/issues/34) remains with the bench agent.
 
 [Phase 13 results](PHASE13.md) · [Verify release](verify-phase13.sh) · [First seven checks](PRIORITIES.md) · [Ranked backlog](inventory/priorities.csv) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/blob/d812886a3f8e90cdd1eccf01801ec9a9c234107c/phase13/README.md)
 
