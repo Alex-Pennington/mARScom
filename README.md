@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-**HF station and message appliance · Phase 24 ACK observation and status**
+**HF station and message appliance · Phase 25 polling latency**
+
+[Phase 25 findings](PHASE25.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/944d38888b89ed3dcfd4e4f1ba94b0160e87ae76/phase25) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50405064177) · [Verify](verify-phase25.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Across 8,480 simulated polls, 46 took at least 10 ms. Receiver arrival waits led 22, SQLite led 16, mutex acquisition led seven and reply construction led one. All 418 baseline outcomes and five browser scenarios passed. One enqueue timing exception keeps strict qualification open. Phase 24 application and network pins remain unchanged.
+
+## Earlier releases
+
+**Phase 24 ACK observation and status**
 
 [Phase 24 findings](PHASE24.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/17037595a6afdf7caf2a55b006622a150d420295/phase24) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50402803041) · [Verify](verify-phase24.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Fresh status passed 12/12 p95 checks with separate CPUs, 11/12 with lower-priority writers and 4/12 with ordinary sharing. All 418 baseline outcomes and five simulated browser scenarios passed. Strict timing remains open with one status miss and 15 delivery misses. Build Apps and Network together.
-
-## Earlier releases
 
 **Phase 23 CPU placement**
 
