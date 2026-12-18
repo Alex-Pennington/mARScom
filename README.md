@@ -1,12 +1,18 @@
 # mARScom
 
-**HF station and message appliance · Phase 20 request timing**
+**HF station and message appliance · Phase 21 bounded API workers**
+
+[Phase 21 results](PHASE21.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50391118997) · [Verify release](verify-phase21.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/4357300cc073186880d064c7c202091aa62af3ae/phase21) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Deploy Apps and Network together. The line API reuses workers with a new authorization context for every socket. Instant loopback can wake a pending lookup on commit. The measured polling and lock counts fell. Shared-host timing remains under review.
+
+## Earlier releases
+
+**Phase 20 request timing**
 
 [Phase 20 findings](PHASE20.md) · [Trace data and methods](https://github.com/Alex-Pennington/mARScom-audit/tree/25bf15b2d5574f14b8afd90d9ba7246296006b08/phase20) · [Verify release](verify-phase20.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) · [Ranked issues](PRIORITIES.md)
 
 The Phase 19 release matched 418 baseline outcomes and passed all five simulated browser cases. Concurrent storage tests passed 20/36 timing checks. The new diagnostic build separates API handoff, core lock acquisition, SQLite and scheduling delays. Status measurements use a separate connection comparison. Strict timing qualification remains open.
-
-## Earlier releases
 
 **Phase 19 shared-host timing**
 
