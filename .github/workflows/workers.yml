@@ -1,0 +1,63 @@
+name: Phase 21 worker comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/workers.yml', 'workers-assembly.sh']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install jsonschema==4.26.0 numpy==2.3.5 scipy==1.17.0 pyserial==3.5 matplotlib
+      - name: Install SQLite headers
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - name: Verify baseline and assemble both releases
+        run: |
+          bash verify-phase20.sh "$RUNNER_TEMP/m21"
+          cd "$RUNNER_TEMP/m21"
+          bash "$GITHUB_WORKSPACE/workers-assembly.sh"
+      - name: Build both binaries before timing
+        run: |
+          cd "$RUNNER_TEMP/m21"
+          for variant in prior candidate; do
+            mkdir "$variant"
+            ln -s ../G ../contracts "$variant/"
+            src=P
+            if [[ $variant == prior ]]; then src=phase20-host; fi
+            ln -s "../$src" "$variant/P"
+            cmake -S "$src/src/appliance-core" -B "$variant/bP" -DCMAKE_BUILD_TYPE=Release
+            cmake --build "$variant/bP" --target appliance-core -j4
+          done
+      - name: Verify worker isolation and saturation
+        run: |
+          cd "$RUNNER_TEMP/m21"
+          python3 -B mARScom-apps/verification/workers.py candidate
+          python3 -B mARScom-audit/phase19/test_dispatch.py candidate
+      - name: Six batches per release, one job and two CPUs
+        run: |
+          cd "$RUNNER_TEMP/m21"
+          export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+          python3 -B mARScom-audit/phase16/shared.py prior candidate > hosted.jsonl
+          sed 's/^/TIMING_DATA /' hosted.jsonl
+          taskset -c 0,1 python3 -B mARScom-audit/phase21/status_load.py prior candidate > status.jsonl
+          sed 's/^/STATUS_DATA /' status.jsonl
+          python3 -B mARScom-audit/phase16/shared.py hosted.jsonl
+          python3 -B mARScom-audit/phase19/status.py --check status.jsonl prior candidate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: worker-loopback
+          path: |
+            ${{ runner.temp }}/m21/*.jsonl
