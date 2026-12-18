@@ -22,8 +22,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
-      PHASE25_FULL: ${{ (github.event_name == 'schedule' || inputs.full) && '1' || '0' }}
-      PHASE25_STRICT: ${{ inputs.strict && '1' || '0' }}
+      PHASE26_FULL: ${{ (github.event_name == 'schedule' || inputs.full) && '1' || '0' }}
+      PHASE26_STRICT: ${{ inputs.strict && '1' || '0' }}
       GALE_CHROME: /usr/bin/google-chrome
       JOBS: '3'
     steps:
@@ -39,15 +39,15 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install jsonschema==4.26.0 numpy==2.3.5 scipy==1.17.0 pyserial==3.5 matplotlib
       - name: Install live test tools
-        if: env.PHASE25_FULL == '1'
+        if: env.PHASE26_FULL == '1'
         run: sudo apt-get update && sudo apt-get install -y codec2 qtbase5-dev libqt5serialport5-dev libsqlite3-dev libexpat1-dev libssl-dev zlib1g-dev
       - name: Verify release and evaluate timing gates
-        run: bash verify-phase25.sh "$RUNNER_TEMP/m10"
+        run: bash verify-phase26.sh "$RUNNER_TEMP/m10"
       - name: Show decisions
         # Keep the recorded shared-host review visible on normal release checks.
         if: always()
         run: |
-          echo "See PHASE25.md and Network #6 for polling handler measurements and timing exceptions." >> "$GITHUB_STEP_SUMMARY"
+          echo "See PHASE26.md and Network #6 for admission, receiver wakeup and release timing results." >> "$GITHUB_STEP_SUMMARY"
           for report in archived archived/extension report report/extension; do
             file="$RUNNER_TEMP/m10/$report/summary.json"
             if test -f "$file"; then

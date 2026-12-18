@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-**HF station and message appliance · Phase 25 polling latency**
+**HF station and message appliance · Phase 26 receiver wakeups and enqueue**
+
+[Phase 26 findings](PHASE26.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/b84102d93eccce2527407434c60e403e26e7786f/phase26) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50409835124) · [Verify](verify-phase26.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Receivers now wake by message ID and inbox setup runs at database startup. Local batch enqueue p95 peaked at 9.128 ms, down from 10.639 ms. Split and batch passed all 72 delivery checks. All 418 baseline outcomes and five browser scenarios passed. Strict timing remains open for replay status p95. Shared controls also recorded timing misses.
+
+## Earlier releases
+
+**Phase 25 polling latency**
 
 [Phase 25 findings](PHASE25.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/944d38888b89ed3dcfd4e4f1ba94b0160e87ae76/phase25) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50405064177) · [Verify](verify-phase25.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Across 8,480 simulated polls, 46 took at least 10 ms. Receiver arrival waits led 22, SQLite led 16, mutex acquisition led seven and reply construction led one. All 418 baseline outcomes and five browser scenarios passed. One enqueue timing exception keeps strict qualification open. Phase 24 application and network pins remain unchanged.
-
-## Earlier releases
 
 **Phase 24 ACK observation and status**
 
