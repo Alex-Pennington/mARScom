@@ -42,3 +42,5 @@ The suite incorporates all 45 changed paths between 9e790b61 and 76d5c2b. The na
 | Browser walk logic and screenshots | 50 passed, 1 skipped |
 
 Use a Python environment with pyserial, NumPy, SciPy and the suite's other test dependencies installed in the interpreter used by isolated Python. The fake deployment tests now inspect a private simulated process table. The harness handles Linux kernels lacking the optional task children file by checking direct parent IDs for adopted processes. The public suite builds without a private codec. The timing fixtures for the video tests contain no media.
+
+All 298 receiver cases passed across the partitioned suite and a targeted rerun. The existing-directory fixture now sets the intended mode explicitly. The case passed under both 0077 and 0022 umasks. This only changes the private test directory.
