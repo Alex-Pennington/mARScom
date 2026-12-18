@@ -1,10 +1,14 @@
 # mARScom
 
-**HF station and message appliance · Phase 5 network extraction**
+**HF station and message appliance · Phase 6 application extraction**
+
+[Phase 6 results](PHASE6.md) · [Verify the appliance](verify-phase6.sh) · [Apps source](https://github.com/Alex-Pennington/mARScom-apps/tree/421b3b262cc6340e469294d2eb60db34161f29f6) · [Timing comparison](https://github.com/Alex-Pennington/mARScom-apps/blob/421b3b262cc6340e469294d2eb60db34161f29f6/verification/results/comparison.csv)
+
+Apps, Network and Contracts now build the appliance from the child repositories. Apps owns sessions, ACP messaging, file transfers, BBS, forms, voice payloads, storage and the API host. All 73 native checks passed and 418 replay outcomes matched Phase 1. Loopback tail latency remains variable. Two voice tests require an external MELPe library.
 
 [Phase 5 results](PHASE5.md) · [Verify the network](verify-phase5.sh) · [Network source](https://github.com/Alex-Pennington/mARScom-network/tree/730857ecd998bf0bbda4864ed631f9a1e559637b) · [Timing comparison](https://github.com/Alex-Pennington/mARScom-network/blob/730857ecd998bf0bbda4864ed631f9a1e559637b/verification/results/comparison.csv)
 
-Network now supplies route selection, net control, queues, retries, delivery policy and both SIS clients. The standalone library builds independently. The full dispatch and receipt workflows run inside the pinned Phoenix host with a single database owner. Both replays matched all 418 baseline outcomes. Loopback inbox timing remains variable.
+Network supplies route selection, net control, queues, retries, delivery policy and both SIS clients. The standalone library builds independently. The Phase 6 Apps host runs dispatch and receipt workflows with a single database owner. Both replays matched all 418 baseline outcomes. Loopback inbox timing remains variable.
 
 [Phase 4 results](PHASE4.md) · [Verify the station](verify-phase4.sh) · [Station source](https://github.com/Alex-Pennington/mARScom-station/tree/ab233348b419a9954728949ba1c287df97cfa933)
 
@@ -37,7 +41,7 @@ The [Phase 1 report](PHASE1.md) records measured results for Greybeard, Phoenix 
 | [mARScom-link](https://github.com/Alex-Pennington/mARScom-link) | L1B, L2B–L2C | ALE, link quality and STANAG 5066 |
 | [mARScom-station](https://github.com/Alex-Pennington/mARScom-station) | L0, L2A | Radio hardware, scheduling, scanning, station control and safety interlocks |
 | [mARScom-network](https://github.com/Alex-Pennington/mARScom-network) | L3–L4 | Routing, network control, queues, retries, delivery and SIS clients |
-| [mARScom-apps](https://github.com/Alex-Pennington/mARScom-apps) | L5–L7 | Sessions, message formats, BBS, forms and voice |
+| [mARScom-apps](https://github.com/Alex-Pennington/mARScom-apps) | L5–L7 | Sessions, ACP, file transfers, BBS, forms, voice, storage and API host |
 | [mARScom-web](https://github.com/Alex-Pennington/mARScom-web) | UI | Operator terminal and browser tests |
 
 ## Historical source inputs
