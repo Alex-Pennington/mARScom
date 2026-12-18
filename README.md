@@ -1,10 +1,14 @@
 # mARScom
 
-**HF station and message appliance · Phase 7 operator interface**
+**HF station and message appliance · Phase 8 integrated station tests**
+
+[Phase 8 results](PHASE8.md) · [Verify the stack](verify-phase8.sh) · [Controller evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/8857145fd151764d0bcd6452c4ff2084145ec45e/phase8/results) · [Timing comparison](https://github.com/Alex-Pennington/mARScom-audit/blob/8857145fd151764d0bcd6452c4ff2084145ec45e/phase8/replay/comparison.csv)
+
+Two browser operators exchanged messages and receipts through simulated 110A audio. A third station received a forwarded message. All seven protected operations left open in Phase 7 passed with the controller, and a missing controller still blocked sending. All 73 native checks passed. Both network replays matched all 418 Phase 1 outcomes. Loopback timing remains a separate performance concern.
 
 [Phase 7 results](PHASE7.md) · [Verify Web](verify-phase7.sh) · [Web source](https://github.com/Alex-Pennington/mARScom-web/tree/23cd9e0dd1f41e620827d933984db76621ea59cd) · [Browser timings](https://github.com/Alex-Pennington/mARScom-web/blob/23cd9e0dd1f41e620827d933984db76621ea59cd/verification/browser-times.csv)
 
-Web now owns the operator interface, browser client, generated bindings and browser suites. All six production files matched the Phase 6 build byte for byte. The two-station walk passed in both directions using line API sends. Seven historical UI flows still need verification with a station controller.
+Web now owns the operator interface, browser client, generated bindings and browser suites. All six production files matched the Phase 6 build byte for byte. The two-station walk passed in both directions using line API sends. The seven protected flows that required a controller are covered in Phase 8.
 
 [Phase 6 results](PHASE6.md) · [Verify the appliance](verify-phase6.sh) · [Apps source](https://github.com/Alex-Pennington/mARScom-apps/tree/421b3b262cc6340e469294d2eb60db34161f29f6) · [Timing comparison](https://github.com/Alex-Pennington/mARScom-apps/blob/421b3b262cc6340e469294d2eb60db34161f29f6/verification/results/comparison.csv)
 
