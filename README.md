@@ -1,10 +1,14 @@
 # mARScom
 
-**HF station and message appliance · Phase 8 integrated station tests**
+**HF station and message appliance · Phase 9 loopback latency fix**
 
-[Phase 8 results](PHASE8.md) · [Verify the stack](verify-phase8.sh) · [Controller evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/8857145fd151764d0bcd6452c4ff2084145ec45e/phase8/results) · [Timing comparison](https://github.com/Alex-Pennington/mARScom-audit/blob/8857145fd151764d0bcd6452c4ff2084145ec45e/phase8/replay/comparison.csv)
+[Phase 9 results](PHASE9.md) · [Verify the stack](verify-phase9.sh) · [Network](https://github.com/Alex-Pennington/mARScom-network/tree/666586fe42e57ff54a366a5343c86ec6de0ab712) · [Apps](https://github.com/Alex-Pennington/mARScom-apps/tree/2c3132bf495842ddd3faa3c7066713915745e20a) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/1e909c04d5bf4497d5e2edc2e2158ef6d44dfd14/phase9)
 
-Two browser operators exchanged messages and receipts through simulated 110A audio. A third station received a forwarded message. All seven protected operations left open in Phase 7 passed with the controller, and a missing controller still blocked sending. All 73 native checks passed. Both network replays matched all 418 Phase 1 outcomes. Loopback timing remains a separate performance concern.
+Zero-airtime practice stations now wake the scheduler when messages and ACKs are ready. Across two runs, inbox medians were **7.7–10.5 ms** across all four precedences, below the Phase 1 range of 60.8–63.9 ms. Both runs matched all 418 expected outcomes. The native tests, contracts and simulated controller suite passed. Radio and rate-limited link timing is unchanged.
+
+[Phase 8 results](PHASE8.md) · [Verify Phase 8](verify-phase8.sh) · [Controller evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/8857145fd151764d0bcd6452c4ff2084145ec45e/phase8/results) · [Timing comparison](https://github.com/Alex-Pennington/mARScom-audit/blob/8857145fd151764d0bcd6452c4ff2084145ec45e/phase8/replay/comparison.csv)
+
+Two browser operators exchanged messages and receipts through simulated 110A audio. A third station received a forwarded message. All seven protected operations left open in Phase 7 passed with the controller, and a missing controller still blocked sending. All 73 native checks passed. Both network replays matched all 418 Phase 1 outcomes. Phase 9 addresses the loopback delay observed here.
 
 [Phase 7 results](PHASE7.md) · [Verify Web](verify-phase7.sh) · [Web source](https://github.com/Alex-Pennington/mARScom-web/tree/23cd9e0dd1f41e620827d933984db76621ea59cd) · [Browser timings](https://github.com/Alex-Pennington/mARScom-web/blob/23cd9e0dd1f41e620827d933984db76621ea59cd/verification/browser-times.csv)
 
@@ -12,11 +16,11 @@ Web now owns the operator interface, browser client, generated bindings and brow
 
 [Phase 6 results](PHASE6.md) · [Verify the appliance](verify-phase6.sh) · [Apps source](https://github.com/Alex-Pennington/mARScom-apps/tree/421b3b262cc6340e469294d2eb60db34161f29f6) · [Timing comparison](https://github.com/Alex-Pennington/mARScom-apps/blob/421b3b262cc6340e469294d2eb60db34161f29f6/verification/results/comparison.csv)
 
-Apps, Network and Contracts now build the appliance from the child repositories. Apps owns sessions, ACP messaging, file transfers, BBS, forms, voice payloads, storage and the API host. All 73 native checks passed and 418 replay outcomes matched Phase 1. Loopback tail latency remains variable. Two voice tests require an external MELPe library.
+Apps, Network and Contracts now build the appliance from the child repositories. Apps owns sessions, ACP messaging, file transfers, BBS, forms, voice payloads, storage and the API host. All 73 native checks passed and 418 replay outcomes matched Phase 1. Loopback tail latency varied in Phase 6. Two voice tests require an external MELPe library.
 
 [Phase 5 results](PHASE5.md) · [Verify the network](verify-phase5.sh) · [Network source](https://github.com/Alex-Pennington/mARScom-network/tree/730857ecd998bf0bbda4864ed631f9a1e559637b) · [Timing comparison](https://github.com/Alex-Pennington/mARScom-network/blob/730857ecd998bf0bbda4864ed631f9a1e559637b/verification/results/comparison.csv)
 
-Network supplies route selection, net control, queues, retries, delivery policy and both SIS clients. The standalone library builds independently. The Phase 6 Apps host runs dispatch and receipt workflows with a single database owner. Both replays matched all 418 baseline outcomes. Loopback inbox timing remains variable.
+Network supplies route selection, net control, queues, retries, delivery policy and both SIS clients. The standalone library builds independently. The Phase 6 Apps host runs dispatch and receipt workflows with a single database owner. Both replays matched all 418 baseline outcomes. Loopback inbox timing varied in Phase 5.
 
 [Phase 4 results](PHASE4.md) · [Verify the station](verify-phase4.sh) · [Station source](https://github.com/Alex-Pennington/mARScom-station/tree/ab233348b419a9954728949ba1c287df97cfa933)
 
