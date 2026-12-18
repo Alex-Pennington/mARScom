@@ -1,14 +1,20 @@
 # mARScom
 
-**HF station and message appliance · Phase 16 shared-host timing**
+**HF station and message appliance · Phase 17 SQLite WAL timing**
+
+[Phase 17 results](PHASE17.md) · [Verify release](verify-phase17.sh) · [Storage handoff](STORAGE-RUNNER.md) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/f3348ec75f5a5be5c84a41e91296f8764e60f7b2/phase17) · [Ranked issues](PRIORITIES.md)
+
+The CPU and same-disk controls are complete. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open until the competing writer can be moved to a second independent durable disk. The application and network pins are unchanged. [Hardware validation](https://github.com/Alex-Pennington/mARScom-station/issues/34) stays with the bench agent.
+
+## Earlier releases
+
+**Phase 16 shared-host timing**
 
 [Phase 16 results](PHASE16.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50366632254) · [Verify release](verify-phase16.sh) · [Shared-host check](shared-check.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/740f0e2f7c6f01363c0ca947a9e505126c45dd2d/phase16) · [Ranked issues](PRIORITIES.md)
 
 The hosted comparison passed all 18 ACP127-O checks with a competing CPU and disk writer. The new build made 13.7% fewer sync calls. Heavy simultaneous compilation and simulation still caused delays. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) tracks those spikes. Use the shared-host check to schedule timing runs around large jobs.
 
 Deploy the pinned Apps and Network revisions together. The [bench agent](https://github.com/Alex-Pennington/mARScom-station/issues/34) owns physical validation.
-
-## Earlier releases
 
 **Phase 15 loopback timing**
 
