@@ -1,6 +1,10 @@
 # mARScom
 
-**HF station and message appliance · Phase 10 automated performance audits**
+**HF station and message appliance · Phase 11 audit coverage and timing investigation**
+
+[Phase 11 findings](PHASE11.md) · [Run verification](verify-phase11.sh) · [92 timing comparisons](https://github.com/Alex-Pennington/mARScom-audit/blob/bf2b91905824753696b75c2dca1dc1ccdb3f57ce/phase11/report/reviews.csv) · [410 inventory entries](https://github.com/Alex-Pennington/mARScom-audit/blob/bf2b91905824753696b75c2dca1dc1ccdb3f57ce/phase11/report/inventory.csv) · [Controller results](https://github.com/Alex-Pennington/mARScom-audit/blob/bf2b91905824753696b75c2dca1dc1ccdb3f57ce/phase11/evidence/final/browser.json)
+
+**83 timing flags cleared, six varied and three reproduced.** C6400VL, C8000VS and the audio levels test remain above their review limits. All 60 coverage gaps have documented outcomes, including 52 timed probes. The revised loopback host and deployment maps passed the native, simulated controller and contract checks.
 
 [Phase 10 results](PHASE10.md) · [Run verification](verify-phase10.sh) · [Timing decisions](https://github.com/Alex-Pennington/mARScom-audit/blob/de4c280456a07ab40b55279e77beb894406227f1/phase10/report/measurements.csv) · [Layer totals](https://github.com/Alex-Pennington/mARScom-audit/blob/de4c280456a07ab40b55279e77beb894406227f1/phase10/report/layers.csv) · [Coverage gaps](https://github.com/Alex-Pennington/mARScom-audit/blob/de4c280456a07ab40b55279e77beb894406227f1/phase10/report/coverage.csv)
 
