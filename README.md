@@ -1,8 +1,15 @@
 # mARScom
 
-**HF station and message appliance · Phase 0 engineering index**
+**HF station and message appliance · Phase 1 offline performance baselines**
 
-This index connects the radio, link, network and application software to its interfaces, test suites and performance evidence. Start with the [audit findings](AUDIT.md), then use the [child repository plan](REPOSITORIES.md) to decide what can move. The two source trees remain authoritative during Phase 0.
+The [Phase 1 report](PHASE1.md) records measured results for Greybeard, Phoenix and their direct SIS link. The [Phase 0 inventory](#find-the-evidence) maps source, modes and test coverage. Both original source trees remain authoritative during measurement.
+
+| Published reference | Scope |
+|---|---|
+| [Contracts v1](https://github.com/Alex-Pennington/mARScom-contracts/tree/effe483367bea0bcb7e43208eca92d50540f915d) | Timing endpoints, delivery vocabulary and proposed usage shape |
+| [Performance results](https://github.com/Alex-Pennington/mARScom-audit/tree/d4773f981cb9cbda72a91287ea0699f128a37e71) | Repeatable offline runner, manifests, raw observations and controls |
+| [Mode and scenario summary](https://github.com/Alex-Pennington/mARScom-audit/blob/d4773f981cb9cbda72a91287ea0699f128a37e71/baseline/summary.csv) | Success counts, failures and latency by profile |
+| [Remaining audit work](https://github.com/Alex-Pennington/mARScom-audit/blob/d4773f981cb9cbda72a91287ea0699f128a37e71/status.md) | Disposition of the 19 Phase 0 findings |
 
 ## Child repositories
 
@@ -24,9 +31,11 @@ This index connects the radio, link, network and application software to its int
 | G | greybeard-ale-public | main | [9e790b61](https://github.com/Alex-Pennington/greybeard-ale-public/tree/9e790b613d5d88330b50681082e6b70f83ca57d8) | 2,733 |
 | P | phoenix_nest_mars | feat/appliance-core | [f1e2d402](https://github.com/Alex-Pennington/phoenix_nest_mars/tree/f1e2d4024907cf46389875acc77d6846b5e70cc2) | 630 |
 
-Greybeard is a public snapshot. Phoenix directs appliance work to this feature branch. These revisions are an inventory pair with two known compatibility check failures. They have not been certified together.
+Greybeard is a public snapshot. Phoenix directs appliance work to this feature branch. These revisions passed the direct SIS pilot. The web API and guide copies still differ. This pair has no full appliance certification.
 
 ## Find the evidence
+
+The following tables preserve the Phase 0 snapshot. The historical baseline table predates the Phase 1 measurements.
 
 | Question | Index | Scope |
 |---|---|---|
