@@ -1,10 +1,14 @@
 # mARScom
 
-**HF station and message appliance · Phase 3 modem and link extraction**
+**HF station and message appliance · Phase 4 station extraction**
+
+[Phase 4 results](PHASE4.md) · [Verify the station](verify-phase4.sh) · [Station source](https://github.com/Alex-Pennington/mARScom-station/tree/ab233348b419a9954728949ba1c287df97cfa933)
+
+Station now owns radio control, scanning, scheduling, capture and keying interlocks. The release passed offline replay and simulated hardware checks with one CAT timing case requiring a rerun. Live hardware remains unverified.
 
 [Phase 3 release](PHASE3.md) · [Verify the release](verify-phase3.sh) · [Performance comparison](https://github.com/Alex-Pennington/mARScom-audit/blob/866fc71b1bbe9be2492261bf0d712834c1f22abe/phase3/comparison.csv)
 
-The [modem](https://github.com/Alex-Pennington/mARScom-modem/tree/7af038701620950b579d2b71e99e17654d2c4c6d) and [link](https://github.com/Alex-Pennington/mARScom-link/tree/c4c69c2120fc21d30ba5d6a089dfb80958f46666) projects build from their own source. The link project uses the modem's DSP and Appendix A headers. Station control and Phoenix network services remain in the integration fixtures.
+The [modem](https://github.com/Alex-Pennington/mARScom-modem/tree/7af038701620950b579d2b71e99e17654d2c4c6d) and [link](https://github.com/Alex-Pennington/mARScom-link/tree/c4c69c2120fc21d30ba5d6a089dfb80958f46666) projects build from their own source. The link project uses the modem's DSP and Appendix A headers. Phoenix network services remain in the integration fixture.
 
 [Phase 2 release and revisions](PHASE2.md) · [Verify the assembled pair](verify-phase2.sh) · [Interface profiles](https://github.com/Alex-Pennington/mARScom-contracts/blob/498c5256d43d988aa976c94b81f7e1b0a1f2ba42/v1/interfaces.json)
 
@@ -27,7 +31,7 @@ The [Phase 1 report](PHASE1.md) records measured results for Greybeard, Phoenix 
 | [mARScom-audit](https://github.com/Alex-Pennington/mARScom-audit) | Cross-layer | Benchmark runners, metrics and regression evidence |
 | [mARScom-modem](https://github.com/Alex-Pennington/mARScom-modem) | L1A–L1B | Signal processing and modem waveforms |
 | [mARScom-link](https://github.com/Alex-Pennington/mARScom-link) | L1B, L2B–L2C | ALE, link quality and STANAG 5066 |
-| [mARScom-station](https://github.com/Alex-Pennington/mARScom-station) | L0, L2A | Radio hardware, scanning and station control |
+| [mARScom-station](https://github.com/Alex-Pennington/mARScom-station) | L0, L2A | Radio hardware, scheduling, scanning, station control and safety interlocks |
 | [mARScom-network](https://github.com/Alex-Pennington/mARScom-network) | L3–L4 | Routing, queues, retries and delivery policy |
 | [mARScom-apps](https://github.com/Alex-Pennington/mARScom-apps) | L5–L7 | Sessions, message formats, BBS, forms and voice |
 | [mARScom-web](https://github.com/Alex-Pennington/mARScom-web) | UI | Operator terminal and browser tests |
