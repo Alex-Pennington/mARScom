@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-**HF station and message appliance · Phase 23 CPU placement**
+**HF station and message appliance · Phase 24 ACK observation and status**
+
+[Phase 24 findings](PHASE24.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/17037595a6afdf7caf2a55b006622a150d420295/phase24) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50402803041) · [Verify](verify-phase24.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Fresh status passed 12/12 p95 checks with separate CPUs, 11/12 with lower-priority writers and 4/12 with ordinary sharing. All 418 baseline outcomes and five simulated browser scenarios passed. Strict timing remains open with one status miss and 15 delivery misses. Build Apps and Network together.
+
+## Earlier releases
+
+**Phase 23 CPU placement**
 
 [Phase 23 results](PHASE23.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50399081828) · [Verify](verify-phase23.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Moving competing writers off the application CPUs improved fresh-status p95 passes from 0/12 to 9/12. The optional Linux launcher leaves existing services untouched. Eight timing reviews remain across baseline replay and split placement.
-
-## Earlier releases
 
 **Phase 22 ACK scheduling and status**
 
