@@ -5,7 +5,7 @@ dest=${1:?supply a new directory}
 PHASE16_FULL=0 bash "$index/verify-phase16.sh" "$dest"
 cd "$dest"
 audit=mARScom-audit
-git -C "$audit" checkout -q --detach f3348ec75f5a5be5c84a41e91296f8764e60f7b2
+git -C "$audit" checkout -q --detach 009691c41238fdc28890c95feb24c4ddc63fcf6f
 runner=$audit/phase17
 python3 -B mARScom-network/verification/replay.py . "$audit" "$runner/evidence/replay"
 python3 -B "$runner/test_storage.py"

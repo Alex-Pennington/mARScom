@@ -2,9 +2,9 @@
 
 **HF station and message appliance · Phase 17 SQLite WAL timing**
 
-[Phase 17 results](PHASE17.md) · [Verify release](verify-phase17.sh) · [Storage handoff](STORAGE-RUNNER.md) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/f3348ec75f5a5be5c84a41e91296f8764e60f7b2/phase17) · [Ranked issues](PRIORITIES.md)
+[Phase 17 results](PHASE17.md) · [Verify release](verify-phase17.sh) · [Storage handoff](STORAGE-RUNNER.md) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/009691c41238fdc28890c95feb24c4ddc63fcf6f/phase17) · [Ranked issues](PRIORITIES.md)
 
-The CPU and same-disk controls are complete. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open until the competing writer can be moved to a second independent durable disk. The application and network pins are unchanged. [Hardware validation](https://github.com/Alex-Pennington/mARScom-station/issues/34) stays with the bench agent.
+The two-disk comparison passed 53/54 timing checks. Both writer placements passed all 18. The CPU-only inbox miss keeps [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) open. [Hardware validation](https://github.com/Alex-Pennington/mARScom-station/issues/34) stays with the bench agent.
 
 ## Earlier releases
 
