@@ -1,14 +1,20 @@
 # mARScom
 
-**HF station and message appliance · Phase 18 inbox timing**
+**HF station and message appliance · Phase 19 shared-host timing**
+
+[Phase 19 results](PHASE19.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50385411457) · [Verify release](verify-phase19.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/f16943fd9ac9f2bd5c0fde997810fb22ffde113b/phase19) · [Ranked issues](PRIORITIES.md)
+
+Instant loopback now commits each dispatch attempt and its event together. Phase 19 passed 36/36 initial storage checks and 18/18 hosted checks. A final local comparison with a writer sharing a CPU passed 17/18. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open for intermittent host delays. Strict timing review remains outstanding.
+
+## Earlier releases
+
+**Phase 18 inbox timing**
 
 [Phase 18 results](PHASE18.md) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50375651697) · [Verify release](verify-phase18.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/eafb3301dbbd1392b645499cf28186c3e61a6bcf/phase18) · [Ranked issues](PRIORITIES.md)
 
 **[Independent two-disk verification](PHASE18.md#independent-two-disk-verification) passed 54/54 checks**, up from 53/54. Trials 16–22 accounted for 5 of the 36 slowest inbox observations selected across batches, down from 35.
 
 Deploy Apps and Network together. The BBS now commits passive message IDs with the scan position. Commands, replies and routing still require a durable claim before acting. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open for shared-host timing failures.
-
-## Earlier releases
 
 **Phase 17 SQLite WAL timing**
 
