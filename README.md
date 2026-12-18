@@ -2,7 +2,20 @@
 
 **HF station and message appliance · Phase 0 engineering index**
 
-This index connects the radio, link, network and application software to its interfaces, test suites and performance evidence. Start with the [audit findings](AUDIT.md), then use the [child repository plan](REPOSITORIES.md) to decide what can move. All child names are proposals. The two source trees remain authoritative.
+This index connects the radio, link, network and application software to its interfaces, test suites and performance evidence. Start with the [audit findings](AUDIT.md), then use the [child repository plan](REPOSITORIES.md) to decide what can move. The two source trees remain authoritative during Phase 0.
+
+## Child repositories
+
+| Repository | Layer | Planned responsibility |
+|---|---|---|
+| [mARScom-contracts](https://github.com/Alex-Pennington/mARScom-contracts) | Shared | Interface schemas and conformance vectors |
+| [mARScom-audit](https://github.com/Alex-Pennington/mARScom-audit) | Cross-layer | Benchmark runners, metrics and regression evidence |
+| [mARScom-modem](https://github.com/Alex-Pennington/mARScom-modem) | L1A–L1B | Signal processing and modem waveforms |
+| [mARScom-link](https://github.com/Alex-Pennington/mARScom-link) | L1B, L2B–L2C | ALE, link quality and STANAG 5066 |
+| [mARScom-station](https://github.com/Alex-Pennington/mARScom-station) | L0, L2A | Radio hardware, scanning and station control |
+| [mARScom-network](https://github.com/Alex-Pennington/mARScom-network) | L3–L4 | Routing, queues, retries and delivery policy |
+| [mARScom-apps](https://github.com/Alex-Pennington/mARScom-apps) | L5–L7 | Sessions, message formats, BBS, forms and voice |
+| [mARScom-web](https://github.com/Alex-Pennington/mARScom-web) | UI | Operator terminal and browser tests |
 
 ## Source revisions
 

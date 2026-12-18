@@ -2,20 +2,20 @@
 
 [Alex-Pennington/mARScom](https://github.com/Alex-Pennington/mARScom) is the main index. Keep the two current implementations in place while collecting baselines. The index should record each child's owner, supported layers, contract versions, tested commits, build command, evidence link and release status. Define an appliance release by a tested set of revisions, never by several floating branches.
 
-## Creation sequence
+## Migration sequence
 
-These are proposed GitHub names under Alex-Pennington. No child exists as a result of this inventory. A family in the CSV files denotes a functional destination. It does not authorize copying or moving that file.
+All eight repositories exist under Alex-Pennington. The sequence below describes when to start work in each. A family in the CSV files denotes a functional destination. It does not authorize copying or moving that file.
 
-| When to create | Proposed repository | Owns | Gate before moving implementation |
+| When to start | Repository | Owns | Gate before moving implementation |
 |---|---|---|---|
-| After reviewing Phase 0 | mARScom-contracts | Versioned interface schemas, result vocabulary and sanitized conformance vectors | Agree on authoritative status.usage shape, API compatibility policy, and SIS local completion semantics |
-| At the start of Phase 1 | mARScom-audit | Test catalog, reproducible manifests, offline runners, metric aggregation and comparisons | Import existing rows with provenance. Run against both original trees without duplicating protocol code |
-| After baseline | mARScom-modem | DSP, modem adapters, 110A, Appendix C and D, modem-side Appendix A and channel tests | Replay scores, timing and imported license records preserved |
-| After baseline | mARScom-link | ALE word and burst paths, link state, LQA, 5066 node, CAS, DTS, ARQ and server SIS | Byte vectors, link-state replay, impairment and throughput comparisons agree |
-| After link contracts | mARScom-station | Hardware, clock, scanner, capture, scheduling, controller, interlocks, radio head and deployment | Fake hardware, control socket, refusal and recovery tests pass without a second radio authority |
-| After SIS parity | mARScom-network | HFNC, address and routing policy, driver adapters, queue, precedence, retries and receipt policy | Both SIS transports and simulated failure paths reconcile across versions |
-| After queue boundary | mARScom-apps | Sessions, ACP, message and file workflows, BBS, voice payloads, forms, store and API host | Isolated storage, migration, training and end-to-end message tests pass |
-| After API and guide parity | mARScom-web | Operator terminal, client, browser tests and generated bindings | Both copy checks pass and stub, real-core and roundtrip flows agree |
+| After reviewing Phase 0 | [mARScom-contracts](https://github.com/Alex-Pennington/mARScom-contracts) | Versioned interface schemas, result vocabulary and sanitized conformance vectors | Agree on authoritative status.usage shape, API compatibility policy, and SIS local completion semantics |
+| At the start of Phase 1 | [mARScom-audit](https://github.com/Alex-Pennington/mARScom-audit) | Test catalog, reproducible manifests, offline runners, metric aggregation and comparisons | Import existing rows with provenance. Run against both original trees without duplicating protocol code |
+| After baseline | [mARScom-modem](https://github.com/Alex-Pennington/mARScom-modem) | DSP, modem adapters, 110A, Appendix C and D, modem-side Appendix A and channel tests | Replay scores, timing and imported license records preserved |
+| After baseline | [mARScom-link](https://github.com/Alex-Pennington/mARScom-link) | ALE word and burst paths, link state, LQA, 5066 node, CAS, DTS, ARQ and server SIS | Byte vectors, link-state replay, impairment and throughput comparisons agree |
+| After link contracts | [mARScom-station](https://github.com/Alex-Pennington/mARScom-station) | Hardware, clock, scanner, capture, scheduling, controller, interlocks, radio head and deployment | Fake hardware, control socket, refusal and recovery tests pass without a second radio authority |
+| After SIS parity | [mARScom-network](https://github.com/Alex-Pennington/mARScom-network) | HFNC, address and routing policy, driver adapters, queue, precedence, retries and receipt policy | Both SIS transports and simulated failure paths reconcile across versions |
+| After queue boundary | [mARScom-apps](https://github.com/Alex-Pennington/mARScom-apps) | Sessions, ACP, message and file workflows, BBS, voice payloads, forms, store and API host | Isolated storage, migration, training and end-to-end message tests pass |
+| After API and guide parity | [mARScom-web](https://github.com/Alex-Pennington/mARScom-web) | Operator terminal, client, browser tests and generated bindings | Both copy checks pass and stub, real-core and roundtrip flows agree |
 
 Keep the legacy Phoenix CP, SMLinux and propagation code in Phoenix until there is a separate migration case. Keep original licenses and import revisions with code. The modem import record identifies the Greybeard copy as the maintained tree. Do not restart from the frozen upstream project. Keep external reference codecs outside public children.
 
