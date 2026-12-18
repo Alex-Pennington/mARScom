@@ -1,6 +1,10 @@
 # mARScom
 
-**HF station and message appliance · Phase 6 application extraction**
+**HF station and message appliance · Phase 7 operator interface**
+
+[Phase 7 results](PHASE7.md) · [Verify Web](verify-phase7.sh) · [Web source](https://github.com/Alex-Pennington/mARScom-web/tree/23cd9e0dd1f41e620827d933984db76621ea59cd) · [Browser timings](https://github.com/Alex-Pennington/mARScom-web/blob/23cd9e0dd1f41e620827d933984db76621ea59cd/verification/browser-times.csv)
+
+Web now owns the operator interface, browser client, generated bindings and browser suites. All six production files matched the Phase 6 build byte for byte. The two-station walk passed in both directions using line API sends. Seven historical UI flows still need verification with a station controller.
 
 [Phase 6 results](PHASE6.md) · [Verify the appliance](verify-phase6.sh) · [Apps source](https://github.com/Alex-Pennington/mARScom-apps/tree/421b3b262cc6340e469294d2eb60db34161f29f6) · [Timing comparison](https://github.com/Alex-Pennington/mARScom-apps/blob/421b3b262cc6340e469294d2eb60db34161f29f6/verification/results/comparison.csv)
 
@@ -42,7 +46,7 @@ The [Phase 1 report](PHASE1.md) records measured results for Greybeard, Phoenix 
 | [mARScom-station](https://github.com/Alex-Pennington/mARScom-station) | L0, L2A | Radio hardware, scheduling, scanning, station control and safety interlocks |
 | [mARScom-network](https://github.com/Alex-Pennington/mARScom-network) | L3–L4 | Routing, network control, queues, retries, delivery and SIS clients |
 | [mARScom-apps](https://github.com/Alex-Pennington/mARScom-apps) | L5–L7 | Sessions, ACP, file transfers, BBS, forms, voice, storage and API host |
-| [mARScom-web](https://github.com/Alex-Pennington/mARScom-web) | UI | Operator terminal and browser tests |
+| [mARScom-web](https://github.com/Alex-Pennington/mARScom-web) | UI | Kiosk, terminal overlay, browser client, generated bindings and tests · [Phase 7](PHASE7.md) |
 
 ## Historical source inputs
 
