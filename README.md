@@ -1,12 +1,18 @@
 # mARScom
 
-**HF station and message appliance · Phase 13 inbox latency and issue priorities**
+**HF station and message appliance · Phase 14 safety and authorization**
+
+[Seven P0 findings](PHASE14.md) · [Verify release](verify-phase14.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/99c07c76af85b9c8e57ab31f359c6f8d1111f798/phase14) · [Ranked backlog](PRIORITIES.md)
+
+Transport receipts now expire with their service grant. Orderwires keep their selected service. The Station changes protect decoder output and preserve the originating service in radio-head logs. Protected member provisioning requires a checked card and a private plan. Follow the [first-pack procedure](https://github.com/Alex-Pennington/mARScom-apps/blob/46df89421c03d00e4f8dbac5054fd4b6bc66d091/appliance/docs/crypto.md#first-mars-startup-pack) before deploying the new Apps and Network revisions together.
+
+All 73 native tests and five simulated end-to-end cases passed. Three timing reviews remain in [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6). [Physical validation](https://github.com/Alex-Pennington/mARScom-station/issues/34) remains with the bench agent.
+
+## Earlier releases
 
 [Phase 13 results](PHASE13.md) · [Verify release](verify-phase13.sh) · [First seven checks](PRIORITIES.md) · [Ranked backlog](inventory/priorities.csv) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/blob/d812886a3f8e90cdd1eccf01801ec9a9c234107c/phase13/README.md)
 
 The revised instant loopback passed the 20.82 ms O inbox p95 limit in six isolated batches and two network replays. All 93 inherited issues have a child-repository priority label, a rank and a rationale. The [bench handoff](https://github.com/Alex-Pennington/mARScom-station/issues/34) remains separate.
-
-## Earlier releases
 
 [Phase 12 results](PHASE12.md) · [Verify release](verify-phase12.sh) · [93 inherited issues](inventory/parent-issues.csv) · [Isolated timing](https://github.com/Alex-Pennington/mARScom-audit/blob/df8919364b29deac1e1e7d6a5e27c3b539100d51/phase12/README.md) · [Bench agent handoff](https://github.com/Alex-Pennington/mARScom-station/issues/34)
 

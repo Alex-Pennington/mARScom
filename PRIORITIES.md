@@ -15,6 +15,8 @@ Within each tier the rank favors direct operator impact and work that unblocks o
 
 ## First seven checks
 
+[Phase 14 software dispositions](PHASE14.md) cover all seven reports below. Counts and ranks here preserve the original triage snapshot. Physical validation remains with [the bench agent](https://github.com/Alex-Pennington/mARScom-station/issues/34).
+
 | Rank | Child issue | Evidence required |
 | ---: | --- | --- |
 | 1 | [Network #5](https://github.com/Alex-Pennington/mARScom-network/issues/5) | In simulation, grant and revoke machine mode around held receipts. Verify that a grant cannot drain unauthorized traffic and revocation blocks the next key. |
