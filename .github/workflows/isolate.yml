@@ -1,0 +1,41 @@
+name: Isolated timing
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/isolate.yml']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2]
+    env:
+      REPLICA: ${{ matrix.replica }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install jsonschema==4.26.0 numpy==2.3.5 scipy==1.17.0 pyserial==3.5
+      - name: Verify pinned sources and original references
+        run: bash verify-phase11.sh "$RUNNER_TEMP/m12"
+      - name: Build then run serial trials on one CPU
+        run: |
+          cd "$RUNNER_TEMP/m12"
+          git -C mARScom-audit checkout -q --detach d73f956e1d52af7e26a77a9a0d1369a8922b4247
+          bash mARScom-audit/phase12/bench.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: timing-${{ matrix.replica }}
+          path: ${{ runner.temp }}/m12/timing.json
+          if-no-files-found: error
