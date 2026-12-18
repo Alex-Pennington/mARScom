@@ -14,7 +14,7 @@ get_revision() {
 }
 get_revision mARScom-audit 0f0e8f18a868325005c776de454a07e2cc0c3588 mARScom-audit
 get_revision mARScom-contracts 498c5256d43d988aa976c94b81f7e1b0a1f2ba42 contracts
-get_revision mARScom-network f251ff68f10417cf8d92782cf055252561f585a0 mARScom-network
-get_revision mARScom-apps a0517e2827982afff10ec3b0adcbc970c2c4e8f8 mARScom-apps
+get_revision mARScom-network 6556be41e62cd5f164dd2ad51f503a979278d738 mARScom-network
+get_revision mARScom-apps df6e9ad72dd582b82190f712194af9ceb88db048 mARScom-apps
 python3 -B mARScom-apps/assemble.py mARScom-network contracts P/src/appliance-core
 cmp mARScom-apps/appliance/src/store.cpp mARScom-network/src/store.cpp

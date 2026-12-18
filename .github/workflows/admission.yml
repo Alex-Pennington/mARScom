@@ -23,7 +23,8 @@ jobs:
           bash prepare-admission.sh "$RUNNER_TEMP/m26"
           cd "$RUNNER_TEMP/m26"
           cmake -S P/src/appliance-core -B bP -DCMAKE_BUILD_TYPE=Release
-          cmake --build bP --target appliance-core -j4
+          cmake --build bP --target appliance-core test_core -j4
+          ctest --test-dir bP -R "^test_core$" --output-on-failure
           python3 -B mARScom-apps/verification/placement.py
           python3 -B mARScom-audit/phase25/calibrate.py
           python3 -B mARScom-audit/phase25/probe.py . probe
