@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-**HF station and message appliance · Phase 27 startup and durable commit timing**
+**HF station and message appliance · Phase 28 delivery timing**
+
+[Phase 28 findings](PHASE28.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/9ba1e727ba93b872a640b9ba86ef4ff875a1948a/phase28) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50416903942) · [Verify](verify-phase28.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+The audit now follows enqueue, receiver and ACK commits for the same message. WAL sync accounted for at least half the elapsed time in eight of nine priority O diagnostic ACK observations above 100 ms. All 418 baseline outcomes and five simulated browser scenarios passed. Five hosted delivery timing reviews keep strict qualification open. Product pins remain at Phase 26.
+
+## Earlier releases
+
+**Phase 27 startup and durable commit timing**
 
 [Phase 27 findings](PHASE27.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/bc31ab5eb8741a199b3a6c86602fcae3519f9ff3/phase27) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50411879190) · [Verify](verify-phase27.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Replay status p95 returned to 0.524 ms. Shared CPU scheduling delayed fresh requests, while some slow WAL syncs showed very little scheduler wait. All 418 baseline outcomes and five browser scenarios passed. Eight timing reviews keep strict qualification open. Product revisions remain at Phase 26.
-
-## Earlier releases
 
 **Phase 26 receiver wakeups and enqueue**
 
