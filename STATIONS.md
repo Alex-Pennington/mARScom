@@ -52,3 +52,9 @@ The suite incorporates all 45 changed paths between 9e790b61 and 76d5c2b. The na
 Use a Python environment with pyserial, NumPy, SciPy and the suite's other test dependencies installed in the interpreter used by isolated Python. The fake deployment tests now inspect a private simulated process table. The harness handles Linux kernels lacking the optional task children file by checking direct parent IDs for adopted processes. The public suite builds without a private codec. The timing fixtures for the video tests contain no media.
 
 All 298 receiver cases passed across the partitioned suite and a targeted rerun. The existing-directory fixture now sets the intended mode explicitly. The case passed under both 0077 and 0022 umasks. This only changes the private test directory.
+
+## Phase 32 offline source check
+
+Before building, run `python3 -IB check-candidate.py candidate` from this index on a fresh assembly. The [published identity](station-candidate.json) binds the station commit, tree, parent, pin list, overlay list and assembled core source. The core fingerprint includes relative file names, executable flags and file contents. Generated files in the core directory or changes reported by Git in the station checkout cause rejection. Keep builds out of tree.
+
+This offline comparison does not grant deployment authority, authenticate a downloaded index, validate private station inputs or verify an installed binary. It makes no SSH calls. The bench lead retains station control. The requested change from the legacy deployment ancestry check to suite-pin authorization remains pending. The existing fresh deploy also selects a separate core branch, so checking only the station HEAD is insufficient.
