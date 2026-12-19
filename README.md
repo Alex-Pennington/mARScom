@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-**HF station and message appliance · Phase 29 dispatch and callback timing**
+**HF station and message appliance · Phase 30 ACK mutex contention and shared-host status**
+
+[Findings](PHASE30.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/3d6efe6179d4d9b52dd5d6d3fa077c7b74b45bbf/phase30) · [CPU placement](shared-host.sh) · [Verify](verify-phase30.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Split CPU placement passed 12/12 status and 36/36 delivery checks. ACK core lock acquisitions fell from six to one per simulated frame. All 418 baseline outcomes and five simulated browser cases passed. Strict qualification failed with nine reviews across idle scheduling and two-CPU compact placement. Network #6 remains open. Station promotion and bench T0 remain pending.
+
+## Earlier releases
+
+**Phase 29 dispatch and callback timing**
 
 [Phase 29 findings](PHASE29.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/dfd7b10eeb346396c026835348e356bc2d054c2a/phase29) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50420141742) · [Verify](verify-phase29.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Strict timing passed this run. All 418 baseline outcomes, five browser scenarios and 108 delivery p95 checks passed. Across 7,200 handoffs the probe identified time spent in sender commits and acquiring the core lock during ACK callbacks. Shared CPU controls missed 11 of 12 status p95 checks. Network #6 remains open and product pins are unchanged.
-
-## Earlier releases
 
 **Phase 28 delivery timing**
 
