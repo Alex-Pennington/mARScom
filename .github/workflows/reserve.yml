@@ -8,6 +8,11 @@ permissions:
   contents: read
 jobs:
   compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [hosted, repeat]
+    name: ${{ matrix.sample }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -32,4 +37,4 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/m31"
           python3 -B mARScom-audit/phase31/collect.py mARScom-apps/appliance/packaging/cpu-plan.py . probe "$GITHUB_WORKSPACE/shared-host.sh" > reserve.jsonl
-          gzip -c reserve.jsonl | base64 | sed 's/^/RESERVE31 /'
+          gzip -c reserve.jsonl | base64 | sed 's/^/RESERVE31-${{ matrix.sample }} /'

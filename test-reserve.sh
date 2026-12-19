@@ -6,11 +6,11 @@ core=${1:?supply the assembled core source directory}
 launch() {
     taskset -c 0,1 bash "$index/shared-host.sh" "$core" reserve "$@"
 }
-launch foreground python3 -c '
+launch foreground -- python3 -c '
 import os
 assert os.sched_getaffinity(0)=={0,1}
 assert os.sched_getscheduler(0)==os.SCHED_OTHER'
-launch background python3 -c '
+launch background -- python3 -c '
 import os
 assert os.sched_getaffinity(0)=={1}
 assert os.sched_getscheduler(0)==os.SCHED_BATCH and os.nice(0)>=10'

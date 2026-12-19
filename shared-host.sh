@@ -5,6 +5,11 @@ if [[ $# -lt 4 ]]; then
     echo "Usage: $0 CORE_SOURCE split|compact|reserve foreground|background COMMAND [args...]" >&2
     exit 2
 fi
+# Accept the same optional command separator as cpu-plan.py.
+if [[ $4 == -- ]]; then
+    if [[ $# -lt 5 ]]; then exit 2; fi
+    set -- "$1" "$2" "$3" "${@:5}"
+fi
 plan="$1/packaging/cpu-plan.py"
 flags=()
 case "$2" in
