@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-**HF station and message appliance · Phase 28 delivery timing**
+**HF station and message appliance · Phase 29 dispatch and callback timing**
+
+[Phase 29 findings](PHASE29.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/dfd7b10eeb346396c026835348e356bc2d054c2a/phase29) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50420141742) · [Verify](verify-phase29.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Strict timing passed this run. All 418 baseline outcomes, five browser scenarios and 108 delivery p95 checks passed. Across 7,200 handoffs the probe identified time spent in sender commits and acquiring the core lock during ACK callbacks. Shared CPU controls missed 11 of 12 status p95 checks. Network #6 remains open and product pins are unchanged.
+
+## Earlier releases
+
+**Phase 28 delivery timing**
 
 [Phase 28 findings](PHASE28.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/9ba1e727ba93b872a640b9ba86ef4ff875a1948a/phase28) · [Hosted comparison](https://github.com/Alex-Pennington/mARScom/actions/runs/50416903942) · [Verify](verify-phase28.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 The audit now follows enqueue, receiver and ACK commits for the same message. WAL sync accounted for at least half the elapsed time in eight of nine priority O diagnostic ACK observations above 100 ms. All 418 baseline outcomes and five simulated browser scenarios passed. Five hosted delivery timing reviews keep strict qualification open. Product pins remain at Phase 26.
-
-## Earlier releases
 
 **Phase 27 startup and durable commit timing**
 
