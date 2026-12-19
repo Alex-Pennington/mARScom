@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
+**Phase 35 · Shared CPU status latency**
+
+[Findings](PHASE35.md) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/fcfcc09a6a9d6acb1836094165cd71480e036d2a/phase35) · [Verify](verify-phase35.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Paced background jobs passed 288/288 timing checks. Worst status p95 was 1.111 ms against 1.946 ms. Background compute throughput fell 14–36%. Nine unpaced status checks missed, so Network #6 remains open. Baselines, contracts and five simulated E2E cases passed. The bench agent leads T6 through Issue #1.
+
+## Earlier releases
+
 **Phase 34 · Loaded priority P and CPU isolation**
 
 [Findings](PHASE34.md) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/2dcbed1416e0b1bd182abffc9a8fca1d208387db/phase34) · [Isolated launcher](isolated-host.sh) · [Verify](verify-phase34.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 All 192 loaded priority P checks passed. The opt-in launcher uses compact, split3 or dual3, each with 432/432 passes across nine runs. Network #6 stays open for 17 status misses on overlapping CPUs. All 418 baseline outcomes, 73 native tests and five simulated browser scenarios passed. The bench agent leads T6 through issue 1.
-
-## Earlier releases
 
 **Phase 33 · Network timing and priority P**
 
