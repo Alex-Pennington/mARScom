@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
+**Phase 34 · Loaded priority P and CPU isolation**
+
+[Findings](PHASE34.md) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/2dcbed1416e0b1bd182abffc9a8fca1d208387db/phase34) · [Isolated launcher](isolated-host.sh) · [Verify](verify-phase34.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+All 192 loaded priority P checks passed. The opt-in launcher uses compact, split3 or dual3, each with 432/432 passes across nine runs. Network #6 stays open for 17 status misses on overlapping CPUs. All 418 baseline outcomes, 73 native tests and five simulated browser scenarios passed. The bench agent leads T6 through issue 1.
+
+## Earlier releases
+
 **Phase 33 · Network timing and priority P**
 
 [Findings](PHASE33.md) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/7752b405b5d21163111f488d95b0ee48c73d6178/phase33) · [Check a local placement](qualified-host.sh) · [Verify](verify-phase33.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Across six runs, compact, split3 and dual3 each passed 288/288 timing checks. The follow-up priority P replay p95 was 2.306 ms against an 11.793 ms limit. One shared idle batch exceeded the P limit under load. Network #6 remains open with 37 follow-up reviews across the five other layouts. Use the [confirmation checks](PHASE33.md#confirmation-run) before selecting a layout. All 418 baseline outcomes, 73 native tests and five simulated browser scenarios passed. The station and core release IDs are unchanged.
-
-## Earlier releases
 
 **Phase 32 · Shared-host timing and paired station harness**
 
