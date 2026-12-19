@@ -1,0 +1,44 @@
+name: Phase 46 durable write reuse
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/writes46.yml', 'prepare-writes46.sh']
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [hosted, repeat]
+    name: ${{ matrix.sample }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install jsonschema==4.26.0
+      - name: Build release
+        run: |
+          bash prepare-writes46.sh "$RUNNER_TEMP/m46"
+          cd "$RUNNER_TEMP/m46"
+          cmake -S P/src/appliance-core -B bP -DCMAKE_BUILD_TYPE=Release
+          cmake --build bP --target appliance-core test_core test_bbs_migrate -j4
+          ctest --test-dir bP -R "^(test_core|test_bbs_migrate)$" --output-on-failure
+          python3 -B mARScom-apps/verification/placement.py
+          uname -r
+          cc -Wall -Wextra -Werror mARScom-apps/appliance/packaging/short-slice.c -o short-slice
+          python3 -B mARScom-apps/verification/test_slice.py ./short-slice
+          bash "$GITHUB_WORKSPACE/test-reserve.sh" P/src/appliance-core
+      - name: Measure completed writer work and foreground latency
+        run: |
+          cd "$RUNNER_TEMP/m46"
+          python3 -B mARScom-audit/phase46reads/lookup.py .
+          python3 -B mARScom-audit/phase46/probe.py . probe
+          python3 -B mARScom-audit/phase46/collect.py . mARScom-apps/appliance "$GITHUB_WORKSPACE/shared-host.sh" ./short-slice probe > reserve.jsonl
+          gzip -c reserve.jsonl | base64 | sed 's/^/RATE46-${{ matrix.sample }} /'
