@@ -2,13 +2,25 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
+**[Issue 3 · Modem-only engineering test](https://github.com/Alex-Pennington/mARScom/issues/3)**
+
+[Bench handoff and telemetry](STATIONS.md#issue-3--engineering-e17) · [Release receipt](station-candidate.json) · [Coordination](https://github.com/Alex-Pennington/mARScom/issues/1)
+
+Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) is a future conformance target.
+
+**Phase 39 · Status handler and worker timing**
+
+[Findings](PHASE39.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/9883c5fcb92765b5e24d5b20ad3256ada971655b/phase39) · [Verify](verify-phase39.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Individual qualification failed. The direct client passed all 288 batch checks but three of 4,800 calls exceeded the reference locally. All 418 replay outcomes matched with no timing reviews. Contracts and five simulated browser cases passed.
+
+## Earlier releases
+
 **Phase 38 · Correlated status timing**
 
 [Findings](PHASE38.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/c73d7ced006811db7c36a584552c0ea833aaaf5e/phase38) · [Verify](verify-phase38.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Individual qualification failed. The wider foreground placement reduced local spikes from seven to one in 1,600 calls per arm. All 12,800 diagnostic calls matched across client and server. Baseline replay, contracts and five simulated browser cases passed. The placement remains opt-in and T6 stays with the bench agent.
-
-## Earlier releases
 
 **Phase 37 · Individual status latency**
 
