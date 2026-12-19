@@ -8,13 +8,19 @@
 
 Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) is a future conformance target.
 
+**Phase 41 · SQLite steps, preemption and startup**
+
+[Findings](PHASE41.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/f88a264292db559a8c5e326e63afa2c99cd28454/phase41) · [Verify](verify-phase41.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Timing qualification failed. Nine of 4,800 direct status requests exceeded the reference locally, eight after the first poll. All 418 replay outcomes matched without timing reviews. Contracts and five simulated browser cases passed.
+
+## Earlier releases
+
 **Phase 40 · SQLite statement reuse**
 
 [Findings](PHASE40.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/91ce1c5c16eb51d78ba35c07b694fa97cc2cbddd/phase40) · [Verify](verify-phase40.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Qualification failed. Statement reuse cut median handler CPU time by 53%. Four of 4,800 direct calls exceeded the reference locally. All 418 outcomes matched with one inbox timing review. Contracts and all five simulated browser cases passed. Station pins remain unchanged.
-
-## Earlier releases
 
 **Phase 39 · Status handler and worker timing**
 
