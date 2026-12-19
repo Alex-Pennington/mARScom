@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
+**Phase 33 · Network timing and priority P**
+
+[Findings](PHASE33.md) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/f5c1c551f447d91be490b5100164c7edb0eaa1e5/phase33) · [Check a local placement](qualified-host.sh) · [Verify](verify-phase33.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Five CPU layouts passed every check across three runs. Priority P enqueue replay p95 was 2.919 ms against an 11.793 ms limit. Network #6 remains open with 22 misses across the other three layouts. All 418 baseline outcomes, 73 native tests and five simulated browser scenarios passed. The station and core release IDs are unchanged.
+
+## Earlier releases
+
 **Phase 32 · Shared-host timing and paired station harness**
 
 [Results and throughput](PHASE32.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/e2b09e7058b24e1541471fd1d3301a04fb602903/phase32) · [Verify](verify-phase32.sh) · [Prepare the suite](prepare-suite.sh) · [Ownership map](station-files.txt)
 
 All 21 prior reviews were reconstructed. Hosted alternatives passed 480/480 checks. Strict qualification remains open with 47 timing misses and one replay review. All 418 baseline outcomes and five simulated browser scenarios passed. Station and core are now built together from pinned suite inputs. Bench validation is pending.
-
-## Earlier releases
 
 **Phase 31 two-CPU scheduling**
 
