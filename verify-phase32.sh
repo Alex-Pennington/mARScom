@@ -8,7 +8,15 @@ git -C mARScom-network checkout -q --detach 7fc4008890a1d983450c3761a83bff8e629d
 mv P phase31-host
 python3 -B mARScom-apps/assemble.py mARScom-network contracts P/src/appliance-core
 diff -qr phase31-host/src/appliance-core/src P/src/appliance-core/src
-python3 -B contracts/check.py station P
+# Historical replay ends here. Rebuild from the published layer owners.
+bash "$index/prepare-suite.sh" suite32 greybeard-ale-public phoenix_nest_mars
+diff -qr P/src/appliance-core suite32/station-core/P/src/appliance-core
+test -L pair/G
+mv pair/G pair/phase30-G
+ln -s ../suite32/station pair/G
+python3 -B contracts/check.py pair/G P
+bash "$index/suite-harness.sh" suite32 plan t0 t1
+(cd suite32/station && mkdir -p .t/tmp && TMPDIR=$PWD/.t/tmp python3 -IB tests/test_fresh_station.py SuiteSync OneStationT2)
 bash "$index/test-reserve.sh" P/src/appliance-core
 audit=mARScom-audit
 git -C "$audit" checkout -q --detach e2b09e7058b24e1541471fd1d3301a04fb602903
