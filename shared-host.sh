@@ -2,7 +2,7 @@
 # Launch one cooperating Linux process. No system-wide or existing task changes.
 set -euo pipefail
 if [[ $# -lt 4 ]]; then
-    echo "Usage: $0 CORE_SOURCE split|compact|reserve|compact-idle foreground|background COMMAND [args...]" >&2
+    echo "Usage: $0 CORE_SOURCE split|split3|compact|reserve|compact-idle foreground|background COMMAND [args...]" >&2
     exit 2
 fi
 # Accept the same optional command separator as cpu-plan.py.
@@ -14,6 +14,7 @@ plan="$1/packaging/cpu-plan.py"
 flags=()
 case "$2" in
     split) front=0,1; back=2,3 ;;
+    split3) front=0; back=1,2 ;;
     compact) front=0; back=1 ;;
     compact-idle)
         front=0; back=1
@@ -33,7 +34,7 @@ if os.sched_getaffinity(0)!={0,1}:
 os.execvp(sys.argv[1],sys.argv[1:])' "$@"
         fi
         flags=(--batch) ;;
-    *) echo "Expected split, compact, reserve or compact-idle" >&2; exit 2 ;;
+    *) echo "Expected split, split3, compact, reserve or compact-idle" >&2; exit 2 ;;
 esac
 role=$3
 shift 3

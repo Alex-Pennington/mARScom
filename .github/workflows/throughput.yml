@@ -1,4 +1,4 @@
-name: Phase 32 writer throughput
+name: Phase 32 writer CPU isolation
 on:
   workflow_dispatch:
   push:
@@ -35,5 +35,5 @@ jobs:
       - name: Measure completed writer work and foreground latency
         run: |
           cd "$RUNNER_TEMP/m32"
-          python3 -B mARScom-audit/phase32/collect.py . mARScom-apps/appliance "$GITHUB_WORKSPACE/shared-host.sh" > reserve.jsonl
+          python3 -B mARScom-audit/phase32/collect.py . mARScom-apps/appliance "$GITHUB_WORKSPACE/shared-host.sh" --wider > reserve.jsonl
           gzip -c reserve.jsonl | base64 | sed 's/^/RATE32-${{ matrix.sample }} /'
