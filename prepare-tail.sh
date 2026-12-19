@@ -12,7 +12,7 @@ get_revision() {
     download_source -C "$path" fetch --quiet --depth=1 "https://github.com/Alex-Pennington/$repo.git" "$revision"
     git -C "$path" checkout -q --detach "$revision"
 }
-get_revision mARScom-audit f2109404a7b06954a22298cfc3de5dcc6e716366 mARScom-audit
+get_revision mARScom-audit 4c41d9f35913eb8d69153becc0e98fcd6265c408 mARScom-audit
 get_revision mARScom-contracts 498c5256d43d988aa976c94b81f7e1b0a1f2ba42 contracts
 get_revision mARScom-network 7fc4008890a1d983450c3761a83bff8e629d77d1 mARScom-network
 get_revision mARScom-apps 4cdf6be4d044fdff71729c973eebda289fb015a3 mARScom-apps
