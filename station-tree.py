@@ -43,6 +43,9 @@ subprocess.run([sys.executable,'-B','mARScom-apps/assemble.py','mARScom-network'
 git(core,'add','-f','-A','--','src/appliance-core')
 git(core,'commit','-qm','Assemble mARScom appliance core')
 git(core,'branch','marscom-release','HEAD')
+# The appliance tree is unchanged. Give only the new station revision a new timestamp.
+for who in ('AUTHOR','COMMITTER'):
+    os.environ[f'GIT_{who}_DATE']='@1797668643 +0000'
 targets=set()
 for line in (index/'station-files.txt').read_text().splitlines():
     owner,name,target=line.split()
