@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-**HF station and message appliance · Phase 30 ACK mutex contention and shared-host status**
+**HF station and message appliance · Phase 31 two-CPU scheduling**
+
+[Findings](PHASE31.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/26d1440b66ec62089691c4da52b1368654b726eb/phase31) · [Launcher](shared-host.sh) · [Verify](verify-phase31.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Compact-idle passed 90/90 timing checks across three runs. All 418 baseline outcomes, 73 native tests and five browser scenarios passed. Strict qualification across all configurations failed with 21 reviews. Network #6 remains open. The preset is opt-in for deferrable writers and leaves station settings unchanged.
+
+## Earlier releases
+
+**Phase 30 ACK mutex contention and shared-host status**
 
 [Findings](PHASE30.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/3d6efe6179d4d9b52dd5d6d3fa077c7b74b45bbf/phase30) · [CPU placement](shared-host.sh) · [Verify](verify-phase30.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Split CPU placement passed 12/12 status and 36/36 delivery checks. ACK core lock acquisitions fell from six to one per simulated frame. All 418 baseline outcomes and five simulated browser cases passed. Strict qualification failed with nine reviews across idle scheduling and two-CPU compact placement. Network #6 remains open. Station promotion and bench T0 remain pending.
-
-## Earlier releases
 
 **Phase 29 dispatch and callback timing**
 
