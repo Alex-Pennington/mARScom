@@ -17,6 +17,8 @@ case "$2" in
             # The regular planner requires disjoint masks, even for the unused role.
             exec python3 -B -c '
 import os,sys
+if not {0,1} <= os.sched_getaffinity(0):
+    sys.exit("reserve requires CPUs 0 and 1 in the inherited mask")
 os.sched_setaffinity(0,{0,1})
 if os.sched_getaffinity(0)!={0,1}:
     sys.exit("reserve requires CPUs 0 and 1")
