@@ -36,3 +36,17 @@ if taskset -c 0,1 bash "$index/shared-host.sh" "$core" split3 foreground true 2>
     echo "accepted fewer than three CPUs" >&2
     exit 1
 fi
+if taskset -c 2 true 2>/dev/null; then
+    for policy in dual3 dual3-idle; do
+        bash "$index/shared-host.sh" "$core" "$policy" foreground -- python3 -c '
+import os
+assert os.sched_getaffinity(0)=={0,1} and os.sched_getscheduler(0)==os.SCHED_OTHER'
+        bash "$index/shared-host.sh" "$core" "$policy" background -- python3 -c '
+import os,sys
+assert os.sched_getaffinity(0)=={2}
+assert os.sched_getscheduler(0)==(os.SCHED_IDLE if sys.argv[1]=="dual3-idle" else os.SCHED_OTHER)' "$policy"
+    done
+fi
+if taskset -c 0,1 bash "$index/shared-host.sh" "$core" dual3 foreground -- true 2>/dev/null; then
+    exit 1
+fi

@@ -1,0 +1,20 @@
+#!/bin/bash
+# Minimal disposable checkout for the CPU placement runner. No radio services.
+set -euo pipefail
+index=$(CDPATH='' cd "$(dirname "$0")" && pwd)
+. "$index/download-source.sh"
+dest=${1:?supply a new workspace directory}
+mkdir "$dest"
+cd "$dest"
+get_revision() {
+    local repo=$1 revision=$2 path=$3
+    git init -q "$path"
+    download_source -C "$path" fetch --quiet --depth=1 "https://github.com/Alex-Pennington/$repo.git" "$revision"
+    git -C "$path" checkout -q --detach "$revision"
+}
+get_revision mARScom-audit ca817d9a74c04997dfcd4b987b0196206b4f9d84 mARScom-audit
+get_revision mARScom-contracts 498c5256d43d988aa976c94b81f7e1b0a1f2ba42 contracts
+get_revision mARScom-network 7fc4008890a1d983450c3761a83bff8e629d77d1 mARScom-network
+get_revision mARScom-apps e352b6995d94202ca7fcdd01e126e88cf8f154b2 mARScom-apps
+python3 -B mARScom-apps/assemble.py mARScom-network contracts P/src/appliance-core
+cmp mARScom-apps/appliance/src/store.cpp mARScom-network/src/store.cpp
