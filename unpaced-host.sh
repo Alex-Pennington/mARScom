@@ -2,7 +2,7 @@
 # Set placement only for the new command. Never change a running station.
 set -euo pipefail
 if (( $# < 5 )); then
-    echo "usage: $0 APPLIANCE_DIR SLICE_BINARY spread|separate|dual|split foreground|client|server|writer0|writer1 COMMAND [args...]" >&2
+    echo "usage: $0 APPLIANCE_DIR SLICE_BINARY spread|separate|dual|split|wide foreground|client|server|writer0|writer1 COMMAND [args...]" >&2
     exit 2
 fi
 apps=$1
@@ -14,6 +14,7 @@ case "$layout" in
     spread) front=0,1 ;;
     separate) front=2 ;;
     dual|split) front=2,3 ;;
+    wide) front=2,3,4 ;;
     *) echo "invalid layout" >&2; exit 2 ;;
 esac
 if [[ $layout != spread || $role == foreground ]]; then

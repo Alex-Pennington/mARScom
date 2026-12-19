@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
+**Phase 38 · Correlated status timing**
+
+[Findings](PHASE38.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/c73d7ced006811db7c36a584552c0ea833aaaf5e/phase38) · [Verify](verify-phase38.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Individual qualification failed. The wider foreground placement reduced local spikes from seven to one in 1,600 calls per arm. All 12,800 diagnostic calls matched across client and server. Baseline replay, contracts and five simulated browser cases passed. The placement remains opt-in and T6 stays with the bench agent.
+
+## Earlier releases
+
 **Phase 37 · Individual status latency**
 
 [Findings](PHASE37.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/141c2714cb21be22cb09f91d77e21c5dd539de6c/phase37) · [Verify](verify-phase37.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Individual qualification failed. The four-CPU dual layout passed 288/288 batch checks but four of 4,800 calls exceeded the status reference locally. Both replays matched all 418 outcomes. The original O frame ACK timing review remains visible. Contracts and five simulated browser cases passed. T6 stays with the bench lead.
-
-## Earlier releases
 
 **Phase 36 · Unpaced shared CPU status latency**
 
