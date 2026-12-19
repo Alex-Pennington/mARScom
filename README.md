@@ -8,13 +8,19 @@
 
 Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) is a future conformance target.
 
+**Phase 43 · BBS startup, receipt counts and delivery commits**
+
+[Findings](PHASE43.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/e8764df2b0be046e928dd1d8610cbc170b94221e/phase43) · [Verify](verify-phase43.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+The BBS startup regression test passed and receipt counts now use the receipt index. The audit reconstructed all 43 prior delivery misses. Eight delivery gates and two status p95 gates missed locally. Timing qualification failed. All 418 replay outcomes, contracts and five simulated browser cases passed.
+
+## Earlier releases
+
 **Phase 42 · Status locks, SQLite cursor work and BBS startup**
 
 [Findings](PHASE42.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/625aafdb0c57eeac2b24c9121a58b27615b215ff/phase42) · [Verify](verify-phase42.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Timing qualification failed. Two cold replies waited on the shared BBS registry during peer startup. Seven direct release calls exceeded the limit later, and 43 delivery checks missed their gates. All 418 baseline outcomes, contracts and five simulated browser cases passed.
-
-## Earlier releases
 
 **Phase 41 · SQLite steps, preemption and startup**
 
