@@ -8,13 +8,19 @@
 
 Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) is a future conformance target.
 
+**Phase 46 · Polling, route CPU and SQLite durability**
+
+[Findings](PHASE46.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/6baf42dce5897dbece5bd5780cd2b1b9b94b2b20/phase46) · [Verify](verify-phase46.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+One local enqueue gate and 18 individual status requests missed their limits. Both hosted runs passed. The slowest inbox observation required one GET with no retry sleep. Address-book lookup dominated the slowest route by CPU. WAL sync took most of the time in 12,492 of 12,800 local transactions. All 418 replay outcomes, contracts and five simulated browser cases passed.
+
+## Earlier releases
+
 **Phase 45 · Socket timing, routing and post-lock delivery**
 
 [Findings](PHASE45.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/38d0b534d213e645dcdc43c6a72bd5ca6a08ccdb/phase45) · [Verify](verify-phase45.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Timing qualification failed locally on two delivery checks and 19 individual status requests. Both hosted runs passed. Traces separate runnable waits during sends, CPU time in route selection and delays after receiver commit. All 418 replay outcomes, contracts and five simulated browser cases passed.
-
-## Earlier releases
 
 **Phase 44 · API admission, worker scheduling and dispatch**
 
