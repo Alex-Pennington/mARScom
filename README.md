@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
+**Phase 37 · Individual status latency**
+
+[Findings](PHASE37.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/141c2714cb21be22cb09f91d77e21c5dd539de6c/phase37) · [Verify](verify-phase37.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Individual qualification failed. The four-CPU dual layout passed 288/288 batch checks but four of 4,800 calls exceeded the status reference locally. Both replays matched all 418 outcomes. The original O frame ACK timing review remains visible. Contracts and five simulated browser cases passed. T6 stays with the bench lead.
+
+## Earlier releases
+
 **Phase 36 · Unpaced shared CPU status latency**
 
 [Findings](PHASE36.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/fbf4f9ab403b27c319e1f598375d1eae7d4585dc/phase36) · [Launcher](unpaced-host.sh) · [Verify](verify-phase36.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 The opt-in spread configuration passed 288/288 timing checks with unpaced writers. Worst status p95 was 1.853 ms against 1.946 ms. Network #6 stays open for default-layout misses and individual spikes. All 418 baseline outcomes, contracts and five simulated browser cases passed. T6 remains with the bench lead.
-
-## Earlier releases
 
 **Phase 35 · Shared CPU status latency**
 
