@@ -2,15 +2,29 @@
 # Launch one cooperating Linux process. No system-wide or existing task changes.
 set -euo pipefail
 if [[ $# -lt 4 ]]; then
-    echo "Usage: $0 CORE_SOURCE split|compact foreground|background COMMAND [args...]" >&2
+    echo "Usage: $0 CORE_SOURCE split|compact|reserve foreground|background COMMAND [args...]" >&2
     exit 2
 fi
 plan="$1/packaging/cpu-plan.py"
+flags=()
 case "$2" in
     split) front=0,1; back=2,3 ;;
     compact) front=0; back=1 ;;
-    *) echo "Expected split or compact" >&2; exit 2 ;;
+    reserve)
+        front=0,1; back=1
+        if [[ $3 == foreground ]]; then
+            shift 3
+            # The regular planner requires disjoint masks, even for the unused role.
+            exec python3 -B -c '
+import os,sys
+os.sched_setaffinity(0,{0,1})
+if os.sched_getaffinity(0)!={0,1}:
+    sys.exit("reserve requires CPUs 0 and 1")
+os.execvp(sys.argv[1],sys.argv[1:])' "$@"
+        fi
+        flags=(--batch) ;;
+    *) echo "Expected split, compact or reserve" >&2; exit 2 ;;
 esac
 role=$3
 shift 3
-exec python3 -B "$plan" --foreground "$front" --background "$back" "$role" -- "$@"
+exec python3 -B "$plan" --foreground "$front" --background "$back" "${flags[@]}" "$role" -- "$@"
