@@ -2,7 +2,46 @@
 
 [Evidence and reproduction](https://github.com/Alex-Pennington/mARScom-audit/tree/f5c1c551f447d91be490b5100164c7edb0eaa1e5/phase33) · [Hosted runs](https://github.com/Alex-Pennington/mARScom/actions/runs/50432229299) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) · [Bench coordination](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-**Keep Network #6 open.** Five CPU layouts met all six timing limits on every run. The remaining three produced 22 reviews. The priority P replay regression did not recur, but an isolated slow durable commit remains visible in a separate probe. No production scheduling defaults, SQLite settings, thresholds, delivery rules or station pins changed.
+## Confirmation run
+
+[Follow-up evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/7752b405b5d21163111f488d95b0ee48c73d6178/phase33/confirmation) · [Hosted runs](https://github.com/Alex-Pennington/mARScom/actions/runs/50433922070) · [Repeat-run checks](https://github.com/Alex-Pennington/mARScom-audit/blob/7752b405b5d21163111f488d95b0ee48c73d6178/phase33/README.md#phase-33-confirmation)
+
+**Network #6 remains open.** Only compact, split3 and dual3 passed all six runs. The follow-up recorded 37 timing reviews. The earlier 22 remain visible below. Each series measured 192 batches and 1,152 decisions. Selection requires all 288 decisions per layout across both series, no quota throttling and disjoint CPU masks.
+
+| Layout | Initial reviews | Confirmation reviews | Combined passes |
+|---|---:|---:|---:|
+| compact | 0 | 0 | 288/288 |
+| split3 | 0 | 0 | 288/288 |
+| dual3 | 0 | 0 | 288/288 |
+| compact-idle | 0 | 1 | 287/288 |
+| dual3-idle | 0 | 5 | 283/288 |
+| split | 2 | 3 | 283/288 |
+| reserve | 4 | 6 | 278/288 |
+| idle | 16 | 22 | 250/288 |
+
+### What recurred
+
+The original 22 reviews included 16 hosted idle status misses and three local reserve status misses. The three remaining decisions were inbox on reserve and inbox plus ACK on split. The split failures involved the same two messages. Trial 3 spent 26.809 ms between enqueue and inbox observation. Trial 12 spent 25.595 ms at enqueue. Their final ACK observations followed the inbox by just 2.114 and 1.557 ms.
+
+In the follow-up, the shared idle layout missed 15 of 16 hosted status p95 checks. It also missed priority P enqueue in hosted batch 7. Trials 4 and 16 took 31.508 and 20.347 ms, respectively. These loaded requests have no per-transaction trace. The WAL observation below came from a separate diagnostic run. Both hosted runs recorded delivery reviews on dual3-idle, which had passed in the initial series.
+
+The fresh unloaded priority P replay passed with median 1.303 ms and p95 **2.306 ms** against limits of 4.687 and 11.793 ms. All 418 outcomes matched, as did the layer, API, guide, controller, scanner and SIS contracts. All 73 native, two standalone Network and five simulated browser tests passed. No station release, CPU defaults or SQLite durability settings changed.
+
+### Requiring repeatable evidence
+
+Use the updated [launcher](qualified-host.sh) with the final Audit checkout. Run the crossover twice on the target software host and collect a separate Network replay from the same build. The example checks a background process without changing a running service.
+
+```sh
+bash qualified-host.sh --confirm second.jsonl replay ../mARScom-audit sample first.jsonl dual3 background python3 -c 'import os; print(os.sched_getaffinity(0))'
+```
+
+Confirmation rejects repeated batches, a mismatched appliance binary, damaged replay data, outcome drift, failed priority P replay limits and layouts that miss any check locally or across the published series. It cannot attest log age or host identity. The original single-run option remains available for exploration. Use the confirmation results above for deployment decisions.
+
+---
+
+## Initial series
+
+The initial series kept Network #6 open. Five CPU layouts met all six timing limits on every run. The remaining three produced 22 reviews. The priority P replay regression did not recur, but an isolated slow durable commit remains visible in a separate probe. No production scheduling defaults, SQLite settings, thresholds, delivery rules or station pins changed.
 
 ## The previous 47 reviews
 
@@ -33,7 +72,7 @@ Each of three runs rotates eight layouts in eight balanced blocks. Each layout g
 
 The hosted idle control missed all 16 status p95 gates. Reserve missed three local status gates and one inbox gate. Split missed one local inbox and one ACK gate. No quota throttles were recorded. Rates describe the two synthetic writers, not traffic capacity.
 
-## Choosing a layout
+## Initial layout comparison
 
 For two CPUs, try compact. With three, split3 delivered the most writer throughput among passing layouts. Try dual3 when two foreground CPUs are needed. It delivered about half the local buffer processing throughput of split3. Use idle scheduling only for deferrable writers. Successful trials do not guarantee future timing on a shared host.
 
@@ -51,4 +90,4 @@ The launcher refuses overlapping layouts, mismatched binary hashes, incomplete r
 
 Run `bash verify-phase33.sh release33` with a new destination. Set PHASE33_FULL=1 to rebuild and run the software suites. PHASE33_STRICT=1 rejects reviews, including the shared CPU controls. Evidence verification can pass while strict timing fails.
 
-All 73 native tests and both standalone Network tests passed. Layer, API, 47 guide pages, scanner, controller, SIS, placement, worker, queue, rollback, admission and dispatch checks passed. The five simulated browser cases covered missing-controller refusal, two-way messaging, kiosk grants, routing through a relay and protected traffic. Six audit tests passed. CI requires both dual3 variants to pass every archived timing check. Hardware work stays with the bench agent.
+All 73 native tests and both standalone Network tests passed. Layer, API, 47 guide pages, scanner, controller, SIS, placement, worker, queue, rollback, admission and dispatch checks passed. The five simulated browser cases covered missing-controller refusal, two-way messaging, kiosk grants, routing through a relay and protected traffic. Six audit tests passed. The initial CI check covered both dual3 variants in the first series. Follow-up CI also checks compact, split3 and dual3 across all six runs. Hardware work stays with the bench agent.

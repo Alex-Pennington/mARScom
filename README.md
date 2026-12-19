@@ -4,9 +4,9 @@
 
 **Phase 33 · Network timing and priority P**
 
-[Findings](PHASE33.md) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/f5c1c551f447d91be490b5100164c7edb0eaa1e5/phase33) · [Check a local placement](qualified-host.sh) · [Verify](verify-phase33.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+[Findings](PHASE33.md) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/7752b405b5d21163111f488d95b0ee48c73d6178/phase33) · [Check a local placement](qualified-host.sh) · [Verify](verify-phase33.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
-Five CPU layouts passed every check across three runs. Priority P enqueue replay p95 was 2.919 ms against an 11.793 ms limit. Network #6 remains open with 22 misses across the other three layouts. All 418 baseline outcomes, 73 native tests and five simulated browser scenarios passed. The station and core release IDs are unchanged.
+Across six runs, compact, split3 and dual3 each passed 288/288 timing checks. The follow-up priority P replay p95 was 2.306 ms against an 11.793 ms limit. One shared idle batch exceeded the P limit under load. Network #6 remains open with 37 follow-up reviews across the five other layouts. Use the [confirmation checks](PHASE33.md#confirmation-run) before selecting a layout. All 418 baseline outcomes, 73 native tests and five simulated browser scenarios passed. The station and core release IDs are unchanged.
 
 ## Earlier releases
 

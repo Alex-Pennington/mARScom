@@ -5,15 +5,21 @@ dest=${1:?supply a new directory}
 PHASE32_FULL=0 PHASE32_STRICT=0 bash "$index/verify-phase32.sh" "$dest"
 cd "$dest"
 audit=mARScom-audit
-git -C "$audit" checkout -q --detach f5c1c551f447d91be490b5100164c7edb0eaa1e5
+git -C "$audit" checkout -q --detach 7752b405b5d21163111f488d95b0ee48c73d6178
 runner=$audit/phase33
 python3 -B mARScom-network/verification/replay.py . "$audit" "$runner/evidence/replay"
+python3 -B mARScom-network/verification/replay.py . "$audit" "$runner/confirmation/replay"
 python3 -B "$runner/test_results.py"
+python3 -B "$runner/confirm_results.py"
 python3 -B "$runner/verify.py"
-# Require both new layouts to pass every archived batch, including priority P.
+# Preserve the first series and separately enforce the layouts that held up in both.
 for layout in dual3 dual3-idle; do
     python3 -B "$runner/qualify.py" --cpus 3 --allow-idle --require "$layout" \
         "$runner"/evidence/{local,hosted,repeat}.jsonl
+done
+for layout in compact split3 dual3; do
+    python3 -B "$runner/qualify.py" --cpus 3 --require "$layout" \
+        "$runner"/{evidence,confirmation}/{local,hosted,repeat}.jsonl
 done
 if [[ ${PHASE33_FULL:-0} == 1 ]]; then
     python3 -B "$audit/phase25/calibrate.py"
@@ -41,5 +47,8 @@ if [[ ${PHASE33_FULL:-0} == 1 ]]; then
     fi
 fi
 if [[ ${PHASE33_STRICT:-0} == 1 ]]; then
-    python3 -B "$runner/verify.py" --strict
+    rc=0
+    python3 -B "$runner/verify.py" --strict || rc=1
+    python3 -B "$runner/confirm_results.py" --strict || rc=1
+    exit "$rc"
 fi
