@@ -1,5 +1,6 @@
 """Create a local descendant of the station release. Never deploy or push."""
 from pathlib import Path
+import os
 import shutil
 import subprocess
 import sys
@@ -34,6 +35,12 @@ for before, after in files.items():
     out.parent.mkdir(exist_ok=True, parents=True)
     shutil.copy2(after, out)
     git(dest, "add", "--", before)
+# Stable commit identity across clean offline assemblies.
+epoch = max(int(git(base / line.split()[0], "show", "-s", "--format=%ct", "HEAD"))
+            for line in Path(__file__).with_name("station-pins.txt").read_text().splitlines())
+for who in ("AUTHOR", "COMMITTER"):
+    os.environ.update({f"GIT_{who}_DATE": f"@{epoch} +0000", f"GIT_{who}_NAME": "mARScom",
+                       f"GIT_{who}_EMAIL": "build@localhost"})
 git(dest, "-c", "user.name=mARScom", "-c", "user.email=build@localhost",
-    "commit", "-qm", "Assemble mARScom station candidate")
+    "-c", "commit.gpgSign=false", "commit", "-qm", "Assemble mARScom station candidate")
 print(git(dest, "rev-parse", "HEAD"))

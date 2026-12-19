@@ -83,3 +83,10 @@ station tools/test_slot.py tools/test_slot.py
 station tools/t1_inputs.py tools/t1_inputs.py
 station tests/test_gale_voice.py tests/test_gale_voice.py
 station tests/test_slot_boundaries.py tests/test_slot_boundaries.py
+web e2e/tuner-sim.ts apps/gale-web/e2e/tuner-sim.ts
+web docs/ui-review/walk-tasks.classic.md apps/gale-web/docs/ui-review/walk-tasks.classic.md
+web docs/ui-review/walk-tasks.classic.json apps/gale-web/docs/ui-review/walk-tasks.classic.json
+web docs/ui-review/walk-tasks.new.md apps/gale-web/docs/ui-review/walk-tasks.new.md
+web docs/ui-review/walk-tasks.new.json apps/gale-web/docs/ui-review/walk-tasks.new.json
+web docs/references/cisa/NIFOG-2.02-2025-01.pdf apps/gale-web/docs/references/cisa/NIFOG-2.02-2025-01.pdf
+web docs/references/cisa/AUXFOG-1.1.pdf apps/gale-web/docs/references/cisa/AUXFOG-1.1.pdf
