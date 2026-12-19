@@ -8,6 +8,12 @@
 
 Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) is a future conformance target.
 
+**Phase 46 follow-up · Durable writes and host timing**
+
+[Results](WRITES46.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/181e6049c4faa96f0f3b52c773f0797e51e4fe1b/phase46writes) · [Verify](verify-writes46.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Write statement reuse reduced SQL preparation. The replay passed all 418 outcomes and timing checks. Shared-host qualification failed. A fixed-response loopback control also exceeded the individual status limit locally. In a separate hosted diagnostic, WAL sync took 649 ms on one ACK. Bench pins remain unchanged.
+
 **Phase 46 follow-up · Targeted message reads**
 
 [Results](READS46.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/27d201eea3a294c3f7cb56a2575014a7f3404558/phase46reads) · [Verify](verify-reads46.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
