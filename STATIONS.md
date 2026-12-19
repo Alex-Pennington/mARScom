@@ -4,6 +4,12 @@
 
 The index composes and identifies a release. Edit the owning child, review the diff, then refresh the pins and reproduce the pair twice before publishing a new receipt. Never edit generated checkouts. Station owns controller commands, menu, preflight, station tests and the fresh gate. Audit owns cross-layer CI and integration tests. Web owns browser fixtures and walks. Modem, Link, Apps and Contracts supply their own sources and checks. Apps assembles the appliance with Network and Contracts. Historical audit replay uses the frozen Phase 30 recipe.
 
+## Ownership checks
+
+The assembly covers all 305 tracked files under station `tests/` and six `scripts/test_*` entries. A missing test owner or duplicate destination fails assembly. Some station test tools require other layers at run time. Their owners store these in `integration/` or Audit’s `harness/` and the index restores their run paths. Keep native layer tests runnable independently. Keep cross-layer orchestration in Audit. Legacy support files outside the map still come from the two frozen base commits.
+
+Phase 32 preserves the timestamp of the first paired assembly so moving identical files between owners keeps both generated IDs stable. For a new release, record the new assembly epoch in station-tree.py, compare both trees and parent IDs, then regenerate the receipt and verify a fresh build from the published pins.
+
 ## Build and verify
 
 Use Linux with Git, Python 3.12 and Node. Start from the index checkout. Supply an unused directory outside system temp and two local public clones containing the exact base objects listed in the receipt. The previous Phase 21 workspace provides these read-only inputs. Neither legacy repository is fetched, updated or pushed. The generated trees retain legacy support files and station paths. No Saga checkout supplies the test core.

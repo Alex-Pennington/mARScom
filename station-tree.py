@@ -29,7 +29,8 @@ for repo,sha in pins.items():
         sys.exit('wrong or dirty assembly source: '+repo)
 if station.exists() or core.parent.exists():
     sys.exit('assemble in a fresh workspace')
-epoch=max(int(git(base/repo,'show','-s','--format=%ct','HEAD')) for repo in pins)
+# Keep the original assembly timestamp when ownership changes but both trees match.
+epoch=1797646372
 for who in ('AUTHOR','COMMITTER'):
     os.environ.update({f'GIT_{who}_DATE':f'@{epoch} +0000', f'GIT_{who}_NAME':'mARScom',
                        f'GIT_{who}_EMAIL':'build@localhost'})
@@ -56,6 +57,9 @@ for line in (index/'station-files.txt').read_text().splitlines():
     dst.parent.mkdir(parents=True,exist_ok=True)
     shutil.copy2(src,dst)
 git(station,'add','-f','--',*sorted(targets))
+tests=set(git(station,'ls-files','tests','scripts/test_*').splitlines())
+if tests - targets:
+    sys.exit('tests missing from the suite owner map: '+str(sorted(tests-targets)))
 git(station,'commit','-qm','Assemble mARScom station and test harness')
 for dest in (station,core):
     print(dest.name,git(dest,'rev-parse','HEAD'),git(dest,'rev-parse','HEAD^{tree}'))
