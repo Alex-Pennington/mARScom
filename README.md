@@ -8,6 +8,12 @@
 
 Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) is a future conformance target.
 
+**Phase 46 · Consecutive release checks**
+
+[Results](CONFIRM46.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/4b25fd70a70339492ffa8b9b6672511bbed12680/phase46confirm) · [Local launcher](confirm46.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Two hosted runners passed twice each with no misses in 768 batch checks and 12,800 individual status calls. The shared local VM failed both passes and both clean-build checks. Timing remains unqualified.
+
 **Phase 46 follow-up · Durable writes and host timing**
 
 [Results](WRITES46.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/181e6049c4faa96f0f3b52c773f0797e51e4fe1b/phase46writes) · [Verify](verify-writes46.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)

@@ -5,7 +5,7 @@ dest=${1:?supply a new directory}
 PHASE46_FULL=0 PHASE46_STRICT=0 PHASE46_CANDIDATE=0 bash "$index/verify-reads46.sh" "$dest"
 cd "$dest"
 audit=mARScom-audit
-git -C "$audit" checkout -q --detach 181e6049c4faa96f0f3b52c773f0797e51e4fe1b
+git -C "$audit" checkout -q --detach 4b25fd70a70339492ffa8b9b6672511bbed12680
 git -C mARScom-apps checkout -q --detach 8a606962a2cab4b7afe012457d631b4f7bead03c
 git -C mARScom-network checkout -q --detach bf680a63ca1c7f000a8689b59bb75b1474f5c692
 mv P reads46-host
@@ -15,6 +15,15 @@ python3 -B contracts/check.py pair/G P
 node mARScom-web/scripts/core-api.mjs check contracts
 node mARScom-web/scripts/core-guide.mjs check mARScom-apps
 runner=$audit/phase46writes
+python3 -B "$audit/phase46confirm/test_confirm.py"
+python3 -B "$audit/phase46confirm/verify.py" | tee confirmation46.txt
+if grep -q '^Consecutive release qualification FAIL' confirmation46.txt; then
+    echo "::warning::Consecutive release timing failed. See CONFIRM46.md and Network #6."
+fi
+if [[ -n ${GITHUB_STEP_SUMMARY:-} ]]; then
+    echo '### Phase 46 consecutive release checks' >> "$GITHUB_STEP_SUMMARY"
+    sed 's/^/    /' confirmation46.txt >> "$GITHUB_STEP_SUMMARY"
+fi
 python3 -B "$audit/phase46host/test_control.py"
 python3 -B "$audit/phase46host/verify.py"
 python3 -B mARScom-network/verification/replay.py . "$audit" "$runner/evidence/replay"
@@ -57,5 +66,6 @@ if [[ ${PHASE46_FULL:-0} == 1 ]]; then
     fi
 fi
 if [[ ${PHASE46_STRICT:-0} == 1 ]]; then
+    python3 -B "$audit/phase46confirm/verify.py" --strict
     python3 -B "$runner/verify.py" --strict
 fi
