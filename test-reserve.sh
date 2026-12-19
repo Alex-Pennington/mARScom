@@ -18,3 +18,9 @@ if taskset -c 1 bash "$index/shared-host.sh" "$core" reserve foreground true; th
     echo "accepted an incomplete mask" >&2
     exit 1
 fi
+taskset -c 0,1 bash "$index/shared-host.sh" "$core" compact-idle foreground -- python3 -c '
+import os
+assert os.sched_getaffinity(0)=={0} and os.sched_getscheduler(0)==os.SCHED_OTHER'
+taskset -c 0,1 bash "$index/shared-host.sh" "$core" compact-idle background -- python3 -c '
+import os
+assert os.sched_getaffinity(0)=={1} and os.sched_getscheduler(0)==os.SCHED_IDLE'

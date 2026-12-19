@@ -33,8 +33,8 @@ jobs:
           python3 -B mARScom-apps/verification/placement.py
           bash "$GITHUB_WORKSPACE/test-reserve.sh" P/src/appliance-core
           python3 -B mARScom-audit/phase28/probe.py . probe
-      - name: Measure idle, compact and reserve placements
+      - name: Measure idle, compact and compact-idle placements
         run: |
           cd "$RUNNER_TEMP/m31"
-          python3 -B mARScom-audit/phase31/collect.py mARScom-apps/appliance/packaging/cpu-plan.py . probe "$GITHUB_WORKSPACE/shared-host.sh" > reserve.jsonl
+          python3 -B mARScom-audit/phase31/collect.py mARScom-apps/appliance/packaging/cpu-plan.py . probe "$GITHUB_WORKSPACE/shared-host.sh" --followup > reserve.jsonl
           gzip -c reserve.jsonl | base64 | sed 's/^/RESERVE31-${{ matrix.sample }} /'
