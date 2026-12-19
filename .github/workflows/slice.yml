@@ -38,5 +38,5 @@ jobs:
       - name: Measure completed writer work and foreground latency
         run: |
           cd "$RUNNER_TEMP/m36"
-          python3 -B mARScom-audit/phase36/confirm.py . mARScom-apps/appliance "$GITHUB_WORKSPACE/shared-host.sh" ./short-slice > reserve.jsonl
+          python3 -B mARScom-audit/phase36/low.py . mARScom-apps/appliance "$GITHUB_WORKSPACE/shared-host.sh" ./short-slice > reserve.jsonl
           gzip -c reserve.jsonl | base64 | sed 's/^/RATE36-${{ matrix.sample }} /'
