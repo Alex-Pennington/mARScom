@@ -8,6 +8,12 @@
 
 Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) is a future conformance target.
 
+**Phase 46 follow-up · Targeted message reads**
+
+[Results](READS46.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/27d201eea3a294c3f7cb56a2575014a7f3404558/phase46reads) · [Verify](verify-reads46.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
+
+Single-message GET with seeded history fell from 15.805 to 1.436 ms. The candidate passed both hosted runs and all batch gates in the interleaved comparison. Individual local status spikes, seven local delivery misses and one replay timing miss keep qualification open. All 418 functional outcomes, contracts and five simulated browser cases passed.
+
 **Phase 46 · Polling, route CPU and SQLite durability**
 
 [Findings](PHASE46.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/6baf42dce5897dbece5bd5780cd2b1b9b94b2b20/phase46) · [Verify](verify-phase46.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
