@@ -48,6 +48,9 @@ def check(base):
             raise ValueError('station '+field+' mismatch')
     if git(station,'status','--porcelain','--untracked-files=normal'):
         raise ValueError('station checkout changed')
+    sys.path.insert(0,str(station/"tools"))
+    import suite_release
+    suite_release.check(station,expected)
     if source_id(base/'station-core/P/src/appliance-core')!=expected['core']:
         raise ValueError('assembled core source mismatch')
     print('Offline source match',expected['commit'],expected['core'])

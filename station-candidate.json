@@ -1,8 +1,12 @@
 {
-  "station-pins.txt": "7a8450e21215faf9ca0d99282854861f11c9658ce6b2718473e018aa62c6cb3f",
-  "station-files.txt": "8ed1ea93942ae027b6769f6ac3538f5f0e8c1f07755afc6cb622c6384364744b",
-  "commit": "fe2aabf08dfdaa7aef43b7d87ff56957dd71fc8e",
-  "tree": "d410eb8dc6458e3cb4c5f219a20a8f0cf3aedba8",
+  "station-pins.txt": "29a9e56a4b14b6598f1eb8f342711e31d5b8227b22f38169e671e23888ce23cb",
+  "station-files.txt": "592b2ae7922cc7aefff7bf414d84d7d7356753e00c57d015482d159beff5f5b4",
+  "format": "marscom-pair-1",
+  "core": "20902e9dfca9d2e61e07be1b036c9ee898140d6a901e9c36ca9e12cff570ba7c",
+  "commit": "335d34760e886fc0f02373475e523b163a4ad64b",
+  "tree": "582bf2688026289d266752b0f69a03ec727eaa5c",
   "base": "76d5c2b940365713f88582571730d332f2f2e8e6",
-  "core": "742fd84102b1c82b2f1dfae36f0257d91c7c7d8b289d13c750aad8d4ee2e6894"
+  "core_commit": "f9cc1a588a245bc530442c513eee299c85de14dd",
+  "core_tree": "4c9edb67b99c966105a7b104cbcfae9506bef838",
+  "core_base": "f1e2d4024907cf46389875acc77d6846b5e70cc2"
 }

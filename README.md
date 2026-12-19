@@ -2,13 +2,19 @@
 
 [Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-**HF station and message appliance · Phase 31 two-CPU scheduling**
+**Phase 32 · Shared-host timing and paired station harness**
+
+[Results and throughput](PHASE32.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/e2b09e7058b24e1541471fd1d3301a04fb602903/phase32) · [Verify](verify-phase32.sh) · [Prepare the suite](prepare-suite.sh) · [Ownership map](station-files.txt)
+
+All 21 prior reviews were reconstructed. Hosted alternatives passed 480/480 checks. Strict qualification remains open with 47 timing misses and one replay review. All 418 baseline outcomes and five simulated browser scenarios passed. Station and core are now built together from pinned suite inputs. Bench validation is pending.
+
+## Earlier releases
+
+**Phase 31 two-CPU scheduling**
 
 [Findings](PHASE31.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/26d1440b66ec62089691c4da52b1368654b726eb/phase31) · [Launcher](shared-host.sh) · [Verify](verify-phase31.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
 Compact-idle passed 90/90 timing checks across three runs. All 418 baseline outcomes, 73 native tests and five browser scenarios passed. Strict qualification across all configurations failed with 21 reviews. Network #6 remains open. The preset is opt-in for deferrable writers and leaves station settings unchanged.
-
-## Earlier releases
 
 **Phase 30 ACK mutex contention and shared-host status**
 
