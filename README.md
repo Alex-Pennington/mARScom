@@ -10,7 +10,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 **[Combined modem pin and Pi intake](PI-MODEM.md)**
 
-**Cluster-wide dispatch held.** [b3d937d](pi-modem-short.json) is the previous candidate. The merged runner supports stepped negative controls. The reviewed workload checker still rejects valid second and third steps. [Verification and handoff through Tyr](PI-MODEM.md#replacement-pin-review) cover the 274-task request.
+**Pi workload verified on x86-64.** [Modem 0b815b7 and checker cb703cf](pi-modem-short.json) passed the stepped-control review. [Tyr coordinates the 274 tasks](PI-MODEM.md#replacement-pin-review). Cluster execution awaits intake and single-node ARM64 qualification.
 
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 

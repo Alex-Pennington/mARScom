@@ -1,19 +1,23 @@
 {
   "workload": "modem-110-short",
   "source": "Alex-Pennington/mARScom-modem",
-  "commit": "b3d937da9f2b02acfc925d122881d8ab3ecbcac1",
+  "commit": "0b815b7f7cd5ca82fa38e40ed5570984657f7009",
   "inputs": {
     "lowmem": "a7594169f354b167c62ca47d1b573ba5b1f1f08b",
     "appc": "26c8ceb729b51e98808b576c08240e554d676d99",
-    "serial": "c0cf61470a3c5668b37ce5d0a7977084b445fd36"
+    "serial": "c0cf61470a3c5668b37ce5d0a7977084b445fd36",
+    "runner": "ee3b5c3ecb8ac11ab63e43c37da07a22689157e5",
+    "mmse_gate": "a242658d999186c5f3ae9a40a65ede65e201eb74"
   },
   "workload_reference": {
     "repo": "Alex-Pennington/greybeard-pi-cluster",
-    "commit": "1cacc5746b5d059eff5aaec45d5d065781924315",
+    "commit": "cb703cfa294757076502448b2cf0069df7b24495",
     "path": "workloads/mars-suite/modem-110-short",
     "sha256": {
-      "row_table.tsv": "b6433a239db257abe4a6e76987c671c79cb7f02999a8a18c23bad4bb46167d96",
-      "rows.txt": "e9bd3552c8eede1defe2db1e32b0c6ffd7e502938745c4167751400230d5f8ec"
+      "row_table.tsv": "95fdefbf69346fa6a708b1c3e87e07b208ff307383ca3809f2b1f2bc406ecce8",
+      "rows.txt": "e9bd3552c8eede1defe2db1e32b0c6ffd7e502938745c4167751400230d5f8ec",
+      "verify_task.py": "d55df230603456f858cc9435642b3e635acce3781b7f521664ca5a4b89a1f3a8",
+      "job.yaml": "2bb36772d63009f5988b7090b2e96bfc911dbb4cf59c5ff9d8753d85b36f0e3b"
     }
   },
   "tasks": {
@@ -23,5 +27,7 @@
     "short": 91
   },
   "conformance": false,
-  "request": "https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7887503210"
+  "request": "https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7887503210",
+  "intake": "https://github.com/Alex-Pennington/greybeard-pi-cluster/pull/1#issuecomment-7890418885",
+  "status": "pending_arm64_qualification"
 }
