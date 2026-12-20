@@ -11,13 +11,24 @@
   },
   "workload_reference": {
     "repo": "Alex-Pennington/greybeard-pi-cluster",
-    "commit": "cb703cfa294757076502448b2cf0069df7b24495",
+    "commit": "7787d3a2d6a05cc8308ddaf2b97316e606ffb06d",
     "path": "workloads/mars-suite/modem-110-short",
     "sha256": {
       "row_table.tsv": "95fdefbf69346fa6a708b1c3e87e07b208ff307383ca3809f2b1f2bc406ecce8",
       "rows.txt": "e9bd3552c8eede1defe2db1e32b0c6ffd7e502938745c4167751400230d5f8ec",
-      "verify_task.py": "d55df230603456f858cc9435642b3e635acce3781b7f521664ca5a4b89a1f3a8",
-      "job.yaml": "2bb36772d63009f5988b7090b2e96bfc911dbb4cf59c5ff9d8753d85b36f0e3b"
+      "verify_task.py": "1c03405fdb8da159d10833da3201bd08923b1bdda5e6a53a472414d37734a344",
+      "job.yaml": "f6ebe87e5edebf4b359569e04abf91c85bb342c295e66c392b18a4a442e372ab"
+    },
+    "schema_version": 2,
+    "bundle_sha256": "33e59bef9cf04dbcc89ca4cc5b1312bfa06db84b6eab67448d804a1e261eaef2",
+    "binary_sha256": {
+      "build/bM/bin/modem_tx_wav": "4d50212f73d3c2c80decb4717f30505fc808d0e7977836241987a9241fc90d2f",
+      "build/bM/bin/m110a_rx": "80f681eafb7b89c2ef2e13f947b48d98b49bb9ed364ad213945c238ffa20e7e2",
+      "build/bM/bin/m110d_tx": "f81e538811a6b03478ae2dead4fb6e204f09d666190e9b790f445d394bc7d6f3",
+      "build/bM/bin/m110d_rx": "d4b3b824067ca9337cbed5a953cb9a44875f03fe4af702643e30d6d6d371230d",
+      "build/dsp/appc_tx": "d245ca24904467bf4b72fd28ceb9024edd4ec3adea6550a7bbebf59def070ba3",
+      "build/dsp/appc_rx": "fe17a25dd49e6f4a14f2d55e97f961cfedb1986a7c2f77c2ee398afb6ff7c655",
+      "build/conformance/m110d_chan": "29b1bed8c2ab9c1afc4ebf238ce7a1a19f6ca8f02cbaf418a86e7c820d5e368e"
     }
   },
   "tasks": {
@@ -27,7 +38,11 @@
     "short": 91
   },
   "conformance": false,
-  "request": "https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7887503210",
-  "intake": "https://github.com/Alex-Pennington/greybeard-pi-cluster/pull/1#issuecomment-7890418885",
-  "status": "pending_arm64_qualification"
+  "request": "https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7890569459",
+  "intake": "https://github.com/Alex-Pennington/greybeard-pi-cluster/pull/1#issuecomment-7890703010",
+  "status": "pending_arm64_qualification",
+  "smoke_boards": 2,
+  "bundle_verified": false,
+  "dispatch_confirmed": false,
+  "job_id": null
 }

@@ -10,7 +10,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 **[Combined modem pin and Pi intake](PI-MODEM.md)**
 
-**Pi workload verified on x86-64.** [Modem 0b815b7 and checker cb703cf](pi-modem-short.json) passed the stepped-control review. [Tyr coordinates the 274 tasks](PI-MODEM.md#replacement-pin-review). Cluster execution awaits intake and single-node ARM64 qualification.
+**Pi schema v2 verified. ARM64 qualification pending.** [Modem 0b815b7 and workload 7787d3a](pi-modem-short.json) define 274 tasks. [Tyr’s intake update](PI-MODEM.md#replacement-pin-review) covers the emulated smoke check. Physical board results and a job ID are outstanding.
 
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 
