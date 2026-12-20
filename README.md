@@ -10,7 +10,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 **[Combined modem pin and Pi intake](PI-MODEM.md)**
 
-**Pi qualification 4/5. Primary pass on hold.** [Physical results](PI-MODEM.md#replacement-pin-review) agree with the x86 smoke digest. One impaired decode differed by 349 errors. [Independent comparison](https://github.com/Alex-Pennington/mARScom-audit/tree/30dad7e7d89163c33d2d2e0fb5ea8bb3d09a16a5/pi-short/full-110-55) tracks [modem #32](https://github.com/Alex-Pennington/mARScom-modem/issues/32).
+**Pi qualification 5/5. Cluster accepted 274/274 records.** [Primary results](PI-MODEM.md#replacement-pin-review) include 79 passing and 12 failing exploratory runs. [Aggregate audit](https://github.com/Alex-Pennington/mARScom-audit/tree/e933384397b25b6c5712b975244a931be4b9ac7b/pi-short/full-110-55) and x86 comparison are documented separately.
 
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 
