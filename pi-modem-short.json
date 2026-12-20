@@ -50,9 +50,11 @@
   "dispatch_authorized": false,
   "blocker_report": "https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7891343380",
   "replacement_candidate": {
-    "commit": "c8880cf4b40c0021c338d8da12c3b5821f65aaf4",
+    "commit": "c2ba4e16a9952eba8af83f41f15be6d0f5fa3bf2",
     "workload_commit": null,
     "short_manifest_sha256": null,
-    "peak_manifest_sha256": null
+    "peak_manifest_sha256": null,
+    "x86_64_reproducibility_verified": true,
+    "review": "https://github.com/Alex-Pennington/mARScom-audit/tree/ae9bdaabd30aa4283d2216923688b9575e67456d/pi-short/full-110-54"
   }
 }

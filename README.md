@@ -10,7 +10,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 **[Combined modem pin and Pi intake](PI-MODEM.md)**
 
-**Pi cluster intake blocked.** The 274-task run has no job ID. [Tyr’s update and local verification](PI-MODEM.md#replacement-pin-review) cover replacement modem `c8880cf`. Both replacement manifests, bundle verification and physical ARM64 qualification remain outstanding.
+**Pi modem reproducibility verified on x86-64.** [Candidate c2ba4e1](PI-MODEM.md#replacement-pin-review) fixes the resampler and serial IQ differences. The 274-task run remains blocked pending replacement manifests, bundle verification and physical ARM64 qualification.
 
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 

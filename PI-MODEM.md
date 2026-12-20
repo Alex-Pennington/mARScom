@@ -8,21 +8,9 @@
 
 Tyr reports that the boards lack both NumPy and SciPy. The old runner imports both and invokes system Git. Its bundle builder omits those dependencies. The replacement also needs retry instructions that match the cluster scheduler.
 
-[Candidate c8880cf](https://github.com/Alex-Pennington/mARScom-modem/commit/c8880cf4b40c0021c338d8da12c3b5821f65aaf4) merges 690fec5 into 0b815b7. Only runner code, tests and documentation changed. All seven existing x86-64 binary hashes matched. A local 110B-C-3200VL-awgn smoke run from a Git-free source export used Python 3.12 with site packages disabled and NumPy 2.3.5 linked under pylib. With no Git on PATH, `--modem-commit` and `--no-git-metadata`, it recorded the full candidate pin and decoded 96,000 bits without errors. The previous checker accepted the record with the expected commit explicitly set.
+[Tyr’s replacement modem](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7891686116) is [c2ba4e1](https://github.com/Alex-Pennington/mARScom-modem/commit/c2ba4e16a9952eba8af83f41f15be6d0f5fa3bf2). [Independent verification](https://github.com/Alex-Pennington/mARScom-audit/tree/ae9bdaabd30aa4283d2216923688b9575e67456d/pi-short/full-110-54) on AMD EPYC 9V74 reproduced the original 5/6 resampler and serial IQ digests under NumPy 2.1.3 and 2.3.5 with AVX-512F enabled and disabled. All four configurations passed ten stored vectors and three targeted tests each. A separate Git-free smoke check decoded 96,000 bits with zero errors. The revision removed the unused 7/3 test ratio from the comparison set.
 
-### CPU-dependent reference differences
-
-The SciPy-free suite on an AMD EPYC 9V74 with NumPy 2.3.5 yielded 85 passes, two failures and one skipped SciPy comparison. The 5/6 resampler hash began `c6ab49d4` instead of `a86cabde`. The serial IQ hash began `5432fb63` instead of `c78a23a1`. Both mismatches reproduced with NumPy 2.1.3. In the 5/6 fixture, 159 samples differed from SciPy 1.17.0 by at most 9.1 × 10⁻¹³. The bitwise checks still fail.
-
-From the candidate checkout with NumPy 2.1.3 and SciPy 1.17.0, run the following command with default CPU features and again with `NPY_DISABLE_CPU_FEATURES=AVX512F`. The default failed all three here. The diagnostic rerun passed all three. This isolates an x86 dispatch difference. ARM64 results remain unknown. Preserve the reference hashes and check both stored vectors on the pinned ARM64 runtime.
-
-```sh
-cd tests
-python3 -B -m unittest \
-  test_conformance_runner.NoScipy.test_resample_poly_equals_the_scipy_outputs \
-  test_conformance_runner.Streaming.test_iq_front_end_equals_the_one_pass_form \
-  test_conformance_runner.NoScipy.test_resample_poly_equals_scipy_when_scipy_is_there
-```
+The replacement short and peak manifests have not been published on [cluster PR #1](https://github.com/Alex-Pennington/greybeard-pi-cluster/pull/1). Tyr will include the stored-vector check in the peak job. Require its physical ARM64 receipt before expanding to the primary pass.
 
 ### Replacement intake
 
@@ -47,3 +35,21 @@ Tyr coordinates one primary pass after cluster intake and single-node qualificat
 The request covers 274 tasks with data and channel seeds 1/1. There is one smoke test and 91 rows each for zero impairment, known-bad and shortened exploratory runs. These are offline checks with conformance set to false. Full-length lines remain separate. No RF or deployment is requested.
 
 Qualify the reference memory tasks and flagged controls on one ARM64 node before expansion. Schema v2 requires the same smoke task on two distinct boards in sequential waves. Count it once among the 274 unique tasks. Keep the 512 MiB process-group guard, unused swap, one task per node, one CPU and local scratch. The earlier candidate’s largest x86-64 peak was 449.4 MiB. At 1.5 times peak rounded up, allow at least **675 MiB available** for initial qualification. Before expanding, require at least 1.5 times the measured ARM64 peak rounded up, while retaining the manifest minimum of 675 MiB. If the measured requirement is higher, enforce it before expanding.
+
+## Superseded candidate c8880cf
+
+[Candidate c8880cf](https://github.com/Alex-Pennington/mARScom-modem/commit/c8880cf4b40c0021c338d8da12c3b5821f65aaf4) merges 690fec5 into 0b815b7. Only runner code, tests and documentation changed. All seven existing x86-64 binary hashes matched. A local 110B-C-3200VL-awgn smoke run from a Git-free source export used Python 3.12 with site packages disabled and NumPy 2.3.5 linked under pylib. With no Git on PATH, `--modem-commit` and `--no-git-metadata`, it recorded the full candidate pin and decoded 96,000 bits without errors. The previous checker accepted the record with the expected commit explicitly set.
+
+### CPU-dependent reference differences
+
+The SciPy-free suite on an AMD EPYC 9V74 with NumPy 2.3.5 yielded 85 passes, two failures and one skipped SciPy comparison. The 5/6 resampler hash began `c6ab49d4` instead of `a86cabde`. The serial IQ hash began `5432fb63` instead of `c78a23a1`. Both mismatches reproduced with NumPy 2.1.3. In the 5/6 fixture, 159 samples differed from SciPy 1.17.0 by at most 9.1 × 10⁻¹³. These failures apply to c8880cf.
+
+From the candidate checkout with NumPy 2.1.3 and SciPy 1.17.0, run the following command with default CPU features and again with `NPY_DISABLE_CPU_FEATURES=AVX512F`. The default failed all three here. The diagnostic rerun passed all three. This isolates an x86 dispatch difference. The replacement was tested against these same two reference hashes.
+
+```sh
+cd tests
+python3 -B -m unittest \
+  test_conformance_runner.NoScipy.test_resample_poly_equals_the_scipy_outputs \
+  test_conformance_runner.Streaming.test_iq_front_end_equals_the_one_pass_form \
+  test_conformance_runner.NoScipy.test_resample_poly_equals_scipy_when_scipy_is_there
+```
