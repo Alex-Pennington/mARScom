@@ -8,6 +8,10 @@
 
 Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) is a future conformance target.
 
+**[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
+
+The NVMe station pair missed seven delivery checks. Moving the pair to SATA missed 17. In the NVMe diagnostic, 232 of 235 long WAL syncs occurred in one batch with little scheduler wait. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open.
+
 **[Phase 49 · Independent storage on Munin](PHASE49.md)**
 
 Separate writer storage passed 380/384 batch checks and all 6,400 status calls. Pass 2 missed four delivery limits in batch 17. The paired diagnostic found five misses on shared storage and one on separate storage. All scored delivery ranks were verified despite 29 incomplete trace sequences. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open.
