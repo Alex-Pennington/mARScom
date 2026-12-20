@@ -4,6 +4,26 @@
 
 **Network #6 remains open.** The two Gangleri passes on the live development station missed 26 delivery gates in 12 batches and 18 individual status calls in 16 batches. Only two batches had both kinds of miss. All status medians and p95s passed. The original [limits](CONFIRM46.md#batch-limits-and-misses) still apply.
 
+## Gangleri follow-up
+
+[Station report](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7885361699) · [Verified measurements summary](https://github.com/Alex-Pennington/mARScom-audit/blob/1c2033496f45bc44e55d63b9bdf4636c53836c15/phase47/gangleri-summary.json) · [Verification procedure](https://github.com/Alex-Pennington/mARScom-audit/tree/1c2033496f45bc44e55d63b9bdf4636c53836c15/phase47#gangleri-follow-up)
+
+Both passes failed. The same reported binary digest appears throughout both sessions. We checked all 64 new records, recalculated the release gates, matched the launcher decisions and exit 1, then reconstructed the independent 16-batch pilot. The station executable itself was unavailable for independent hashing. The new launcher ran without a delegated scope or permission workaround. Admission saw 2.574 and 2.702 busy cores out of six for release and pilot respectively. Live station services continued running.
+
+| Pass | O enqueue misses | O inbox misses | O ACK misses | P enqueue misses | Individual status misses | Peak status ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 5 | 4 | 2 | 13/3,200 | 7.697 |
+| 2 | 2 | 5 | 1 | 1 | 7/3,200 | 3.420 |
+
+All status median and p95 batches passed. Each client saw ten individual spikes. Compared with the first Gangleri run, batch misses fell from 26 to 22 and individual misses rose from 18 to 20. Worst O inbox p95 reached 208.798 ms and O ACK p95 reached 448.550 ms. The changes to setup and visibility did not resolve latency.
+
+| Gangleri pilot | Batch misses / 48 | Individual misses / 800 | Writer syncs/s | Hashes/s |
+|---|---:|---:|---:|---:|
+| Default | 5 | 1 | 85.10 | 12,649 |
+| Idle I/O | 0 | 2 | 91.96 | 13,850 |
+
+Four default misses occurred in a single batch, including a 325.237 ms ACK p95 overlapping a 40.939 ms competing write and sync. None of the three status spikes coincided with a logged write. The NVMe device used the **none** scheduler. A longer controlled comparison with per-call scheduler timing is needed before attributing delivery changes to I/O priority. Both pilot arms failed the individual gate.
+
 ## What the original measurements establish
 
 | Window | Batches with misses | Median peak competing write and sync in affected batches | Median peak in unaffected batches |
