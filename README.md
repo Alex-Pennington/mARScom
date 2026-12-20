@@ -10,7 +10,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 **[Combined modem pin and Pi intake](PI-MODEM.md)**
 
-**Pi modem reproducibility verified on x86-64.** [Candidate c2ba4e1](PI-MODEM.md#replacement-pin-review) fixes the resampler and serial IQ differences. The 274-task run remains blocked pending replacement manifests, bundle verification and physical ARM64 qualification.
+**First Pi smoke passed. Qualification retry pending.** [Registered modem workload](PI-MODEM.md#replacement-pin-review) uses 740c967. Physical receipts and a separate 274-task campaign ID are pending. Tyr leads cluster operations. [Audit and x86 comparison tools](https://github.com/Alex-Pennington/mARScom-audit/tree/9035e467192ffa3ce6c943b791c1da5576caf541/pi-short/full-110-55) are available.
 
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 
