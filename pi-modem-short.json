@@ -1,0 +1,27 @@
+{
+  "workload": "modem-110-short",
+  "source": "Alex-Pennington/mARScom-modem",
+  "commit": "b3d937da9f2b02acfc925d122881d8ab3ecbcac1",
+  "inputs": {
+    "lowmem": "a7594169f354b167c62ca47d1b573ba5b1f1f08b",
+    "appc": "26c8ceb729b51e98808b576c08240e554d676d99",
+    "serial": "c0cf61470a3c5668b37ce5d0a7977084b445fd36"
+  },
+  "workload_reference": {
+    "repo": "Alex-Pennington/greybeard-pi-cluster",
+    "commit": "1cacc5746b5d059eff5aaec45d5d065781924315",
+    "path": "workloads/mars-suite/modem-110-short",
+    "sha256": {
+      "row_table.tsv": "b6433a239db257abe4a6e76987c671c79cb7f02999a8a18c23bad4bb46167d96",
+      "rows.txt": "e9bd3552c8eede1defe2db1e32b0c6ffd7e502938745c4167751400230d5f8ec"
+    }
+  },
+  "tasks": {
+    "smoke": 1,
+    "zero": 91,
+    "knownbad": 91,
+    "short": 91
+  },
+  "conformance": false,
+  "request": "https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7887503210"
+}

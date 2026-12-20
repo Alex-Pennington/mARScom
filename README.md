@@ -6,7 +6,11 @@
 
 [Bench handoff and telemetry](STATIONS.md#issue-3--engineering-e17) · [Release receipt](station-candidate.json) · [Coordination](https://github.com/Alex-Pennington/mARScom/issues/1)
 
-Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) is a future conformance target.
+Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) workload is limited to offline prechecks and exploratory short runs.
+
+**[Combined modem pin and Pi intake](PI-MODEM.md)**
+
+[Candidate b3d937d](pi-modem-short.json) combines the low-memory runner, Appendix C turbo and serial MMSE changes. Six local reference tasks passed. Two additional negative controls need review before cluster-wide dispatch.
 
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 
