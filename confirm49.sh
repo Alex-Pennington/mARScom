@@ -23,8 +23,8 @@ bash "$index/prepare-confirm46.sh" "$dest"
 cd "$dest"
 . "$index/download-source.sh"
 audit=mARScom-audit
-download_source -C "$audit" fetch --quiet --depth=1 https://github.com/Alex-Pennington/mARScom-audit.git 33c2a10a63d016a9b987d5b13b61be26dacdf9f0
-git -C "$audit" checkout -q --detach 33c2a10a63d016a9b987d5b13b61be26dacdf9f0
+download_source -C "$audit" fetch --quiet --depth=1 https://github.com/Alex-Pennington/mARScom-audit.git ffbad7765fb375ff3e52d3f7beaa646ea50f3ad9
+git -C "$audit" checkout -q --detach ffbad7765fb375ff3e52d3f7beaa646ea50f3ad9
 runner="$audit/phase49/storage49.py"
 python3 -B "$runner" inventory "$PWD" "$writer" > devices.json
 cmake -S P/src/appliance-core -B bP -DCMAKE_BUILD_TYPE=Release
