@@ -10,7 +10,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 **[Combined modem pin and Pi intake](PI-MODEM.md)**
 
-**First Pi smoke passed. Qualification retry pending.** [Registered modem workload](PI-MODEM.md#replacement-pin-review) uses 740c967. Physical receipts and a separate 274-task campaign ID are pending. Tyr leads cluster operations. [Audit and x86 comparison tools](https://github.com/Alex-Pennington/mARScom-audit/tree/9035e467192ffa3ce6c943b791c1da5576caf541/pi-short/full-110-55) are available.
+**First Pi smoke passed. Qualification retry pending.** [Registered modem workload](PI-MODEM.md#replacement-pin-review) uses 740c967. Physical receipts and a separate 274-task campaign ID are pending. Tyr leads cluster operations. [Audit and x86 comparison tools](https://github.com/Alex-Pennington/mARScom-audit/tree/457c659f9a9ab2fd83ea912f7d959bde834486a2/pi-short/full-110-55) are available.
 
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 
