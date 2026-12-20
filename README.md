@@ -8,6 +8,10 @@
 
 Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) is a future conformance target.
 
+**[Phase 48 · Gangleri WAL and scheduler traces](PHASE48.md)**
+
+All 6,400 status calls passed. The isolated candidate met 366 of 384 batch limits. Idle writer priority failed to resolve delivery latency. WAL syncs covered 96.94–99.42% of the eight missed observations in a separate paired trace. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open.
+
 **[Phase 47 · Gangleri and Network #6](PHASE47.md)**
 
 [New launcher](confirm47.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/f0c1c13cb45235c86f6b8c6bd6a85f25353e2d31/phase47) · [Station coordination](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7885240797)
