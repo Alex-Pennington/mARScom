@@ -23,3 +23,5 @@ Start on one qualified ARM64 node with the smoke row, reference memory tasks and
 All six reference tasks passed the strict checker when supplied the combined commit. The seven row tests and 71 verifier tests also passed. The 183 historical records exercised the legacy-reference path only.
 
 Two additional 110A 2400L known-bad tasks, 2 ms / 5 Hz and 5 ms / 1 Hz, delivered all 72,000 bits with zero errors at 20 dB. This is good receiver performance but invalidates these negative controls. The checker rejected both. Tyr was asked to [hold cluster-wide dispatch](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7887592142) for intake review. Check the corresponding B and D rows separately. Keep acceptance criteria and BER thresholds unchanged.
+
+[Separate diagnostic evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/81fa62c5724cadb0a499d90e74efbf23610e947e/pi-short) shows 3,041 and 3 errors respectively when the impairment offset was increased from 10 to 20 dB. These results support a targeted review of the negative controls. Neither the submitted workload nor its verifier has been changed.
