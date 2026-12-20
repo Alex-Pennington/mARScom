@@ -10,7 +10,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 **[Combined modem pin and Pi intake](PI-MODEM.md)**
 
-[Candidate b3d937d](pi-modem-short.json) combines the low-memory runner, Appendix C turbo and serial MMSE changes. Six local reference tasks passed. Two additional negative controls need review before cluster-wide dispatch.
+**Cluster-wide dispatch held.** [b3d937d](pi-modem-short.json) is the previous candidate. The merged runner supports stepped negative controls. The reviewed workload checker still rejects valid second and third steps. [Verification and handoff through Tyr](PI-MODEM.md#replacement-pin-review) cover the 274-task request.
 
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 

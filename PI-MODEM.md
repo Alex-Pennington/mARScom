@@ -2,6 +2,18 @@
 
 [Machine-readable pin](pi-modem-short.json) · [Combined modem source](https://github.com/Alex-Pennington/mARScom-modem/tree/b3d937da9f2b02acfc925d122881d8ab3ecbcac1) · [Tyr handoff](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7887503210) · [Preflight evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/0731330862da158b2220508b320e1bc437c9556a/pi-short)
 
+## Replacement pin review
+
+**Hold the 274-task dispatch.** The [previous pin](pi-modem-short.json) identifies the earlier candidate. It lacks the stepped negative-control fix. The [runner merge](https://github.com/Alex-Pennington/mARScom-modem/commit/ee3b5c3ecb8ac11ab63e43c37da07a22689157e5) is one input to the next combined modem build. Neither revision alone is the requested replacement.
+
+[Verification evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/3b10deeb32e58464d3807908dff5f71e55d29348/pi-short/step-review) records 38 passing local runner tests and a fresh seven-tool x86-64 build. The local combination passed smoke with 0 errors in 96,000 bits. The first negative-control step produced 62,187 errors and satisfied the control. The local merge tree is recorded for comparison only.
+
+The original checker rejected 182 valid synthetic histories across 91 rows. It also accepted a substituted table SNR. The updated checker needs to validate each step against the pinned table, stop at the first failure and preserve BER limits. A separate local reference passed the synthetic matrix. This does not verify a replacement workload.
+
+[Tyr forwarded the request](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7887917471) to cluster intake. [The latest handoff](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7889262773) requests the exact replacement modem and workload revisions, single-node ARM64 evidence and dispatch status. Require matching pins and verified admission before expanding beyond one node.
+
+## Previous candidate
+
 **Requested through Tyr. Cluster execution is unconfirmed.** The [workload reference](https://github.com/Alex-Pennington/greybeard-pi-cluster/tree/1cacc5746b5d059eff5aaec45d5d065781924315/workloads/mars-suite/modem-110-short) still names the old runner commit. The cluster owner needs to update the manifest, checkout, strict verifier and build provenance together. Use a fresh attempt directory for each task and rebuild all seven binaries from the combined commit. Reject dirty or mixed revisions.
 
 The branch `integration/pi-110-short-50` in mARScom-modem combines the following sources without changing modem main or station pins.
