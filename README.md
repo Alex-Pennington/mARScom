@@ -12,7 +12,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 [Results](CONFIRM46.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/4b25fd70a70339492ffa8b9b6672511bbed12680/phase46confirm) · [Local launcher](confirm46.sh) · [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6)
 
-Two hosted runners passed twice each with no misses in 768 batch checks and 12,800 individual status calls. The shared local VM failed both passes and both clean-build checks. Timing remains unqualified.
+Two hosted runners passed twice each with no misses in 768 batch checks and 12,800 individual status calls. Across four passes on the shared VM, [12 of 768 batch checks failed](https://github.com/Alex-Pennington/mARScom-network/issues/6#issuecomment-7878404224), including four priority O inbox misses. Another 76 of 12,800 individual status calls exceeded the limit. [Breakdown by gate](CONFIRM46.md#batch-limits-and-misses). Timing remains unqualified.
 
 **Saga qualification pending.** [Tyr-lead will run both passes](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7877533453) after the three modem workers finish, using [the pinned launcher](https://github.com/Alex-Pennington/mARScom/blob/d95506fcc9c1809d2deb8f6225fb8cb857029319/confirm46.sh) on local storage. Other services share CPUs 0–3. Report Saga separately as a shared host and verify both passes against the original batch and individual limits before updating Network #6.
 

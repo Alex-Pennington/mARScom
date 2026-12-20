@@ -32,6 +32,23 @@ A separate clean checkout on the same local VM assembled byte-identical sources.
 
 These four local passes used one shared VM. Qualification on a separate local software runner remains outstanding. No self-hosted runner was selected because GitHub denied runner-list access and no approved runner label was available.
 
+## Batch limits and misses
+
+We recalculated all 1,536 batch values from the archived samples. Each column covers two consecutive passes of 32 batches each. Counts show misses. No Saga data is included.
+
+| Metric | Limit (ms) | Shared VM | Shared VM fresh build | Hosted A | Hosted B |
+|---|---:|---:|---:|---:|---:|
+| O enqueue p95 | 9.309444 | 0 | 0 | 0 | 0 |
+| O inbox p95 | 20.819561 | 3 | 1 | 0 | 0 |
+| O frame ACK p95 | 27.851160 | 3 | 3 | 0 | 0 |
+| P enqueue p95 | 11.793427 | 0 | 0 | 0 | 0 |
+| Status median | 1.643500 | 0 | 0 | 0 | 0 |
+| Status p95 | 1.946039 | 1 | 1 | 0 | 0 |
+
+For each priority, delivery p95 is the 24th sorted observation of 25. Status p95 is the 95th of 100. Each VM session also had 38 individual status calls over 1.946039 ms out of 6,400. Both hosted sessions had zero. A slow call can affect a batch metric, so report the counts separately.
+
+For the [Saga handoff](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7877694211), check the binary digest and session across all 64 batches. Score each pass independently against all 192 batch checks and 3,200 individual calls. Retain both passes and compare the recomputed decisions with the launcher output and exit status. Saga shares CPU capacity with other services.
+
 ## Reproduce on a software-only host
 
 From the index checkout, choose a fresh directory on a durable local filesystem. The [launcher](confirm46.sh) uses CPUs 0–3, Linux taskset, findmnt, a kernel that accepts 100 µs scheduling slices, Git access to the suite, CMake, C/C++ build tools, Python with jsonschema and the SQLite, OpenSSL, zlib and Expat development packages. Use dedicated CPU capacity and verify the storage backing independently. The launcher rejects tmpfs and ramfs. It cannot attest physical isolation.
