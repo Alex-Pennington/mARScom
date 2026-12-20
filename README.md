@@ -12,6 +12,10 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 **Pi qualification 5/5. Cluster accepted 274/274 records.** [Primary results](PI-MODEM.md#replacement-pin-review) include 79 passing and 12 failing exploratory runs. [Verified 274 unique task IDs](https://github.com/Alex-Pennington/mARScom-audit/tree/af1c6e0246a24d88824d5de5e7b74134ce24ef3a/pi-short/full-110-55) and x86 comparison are documented separately.
 
+**[Phase 51 · WAL allocation and status latency](PHASE51.md)**
+
+Priority O inbox met its limit in all 128 local batches. With default writer I/O all delivery gates passed, but 36 of 6,400 status calls exceeded the limit. WAL reservation did not eliminate stalls. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open.
+
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 
 The NVMe station pair missed seven delivery checks. Moving the pair to SATA missed 17. In the NVMe diagnostic, 232 of 235 long WAL syncs occurred in one batch with little scheduler wait. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open.
