@@ -2,7 +2,7 @@
 
 [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) · [Release and earlier results](WRITES46.md) · [Hosted jobs](https://github.com/Alex-Pennington/mARScom/actions/runs/50546284084) · [Raw evidence and method](https://github.com/Alex-Pennington/mARScom-audit/tree/4b25fd70a70339492ffa8b9b6672511bbed12680/phase46confirm) · [Per-call exceptions](https://github.com/Alex-Pennington/mARScom-audit/blob/4b25fd70a70339492ffa8b9b6672511bbed12680/phase46confirm/evidence/results.json)
 
-**Both hosted runners passed twice. The shared local VM failed twice. Keep Network #6 open.** The pinned candidate remains unqualified. No deployment, application source, API, scheduling policy or durability changes.
+**Both hosted runners passed twice. The shared VM and Gangleri failed both passes. Keep Network #6 open.** The pinned candidate remains unqualified. No deployment, application source, API, scheduling policy or durability changes.
 
 ## Uninstrumented runs
 
@@ -31,6 +31,21 @@ A separate clean checkout on the same local VM assembled byte-identical sources.
 | 2 | 188/192 | 17 | 31.877 | 3.792% |
 
 These four local passes used one shared VM. Qualification on a separate local software runner remains outstanding. No self-hosted runner was selected because GitHub denied runner-list access and no approved runner label was available.
+
+## Gangleri shared station
+
+[Tyr-lead’s report](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7884834128) · [Independent checker](https://github.com/Alex-Pennington/mARScom-audit/blob/b8730956fdb4d001e6b5a1925a83dab730ba2f4c/phase46confirm/gangleri.py) · [Results by gate](https://github.com/Alex-Pennington/mARScom-audit/blob/b8730956fdb4d001e6b5a1925a83dab730ba2f4c/phase46confirm/evidence/gangleri-summary.json)
+
+The pinned d95506f launcher completed on Linux 6.14 with local ext4 NVMe storage. Tyr-lead ran the scheduler preflight and both passes. All 64 records show 100,000 ns. The live station shared CPUs 0–3. Admission measured only the delegated cgroup, so zero measured busy cores cannot establish host idleness. The launcher used umask 022 and a local jsonschema installation after setup problems. No latency or workload changes were reported.
+
+| Pass | Batch checks passed | O enqueue misses | O inbox misses | O ACK misses | P enqueue misses | Individual status misses | Peak status ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 184/192 | 2 | 3 | 2 | 1 | 8/3,200 | 11.762222 |
+| 2 | 174/192 | 2 | 8 | 6 | 2 | 10/3,200 | 14.640305 |
+
+Both status batch metrics passed throughout. Worst O inbox p95 reached 32.163 and 57.277 ms respectively against 20.819561 ms. O frame ACK p95 reached 157.062 ms in pass 1. The measurements alone do not identify the cause.
+
+The checker validates session continuity, order and the reported binary digest. It independently sorts the raw samples, compares every batch value to the release scorer and reproduces decisions.txt and the reported exit 1. The executable was unavailable for independent hashing. With the original handoff files, run `python3 -B phase46confirm/gangleri.py /path/to/handoff` from mARScom-audit. The JSON report records both failures. The earlier archive below excludes Gangleri.
 
 ## Batch limits and misses
 

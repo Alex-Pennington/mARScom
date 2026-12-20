@@ -14,7 +14,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 Two hosted runners passed twice each with no misses in 768 batch checks and 12,800 individual status calls. Across four passes on the shared VM, [12 of 768 batch checks failed](https://github.com/Alex-Pennington/mARScom-network/issues/6#issuecomment-7878404224), including four priority O inbox misses. Another 76 of 12,800 individual status calls exceeded the limit. [Breakdown by gate](CONFIRM46.md#batch-limits-and-misses). Timing remains unqualified.
 
-**Saga stopped during setup.** The [scheduler check](CONFIRM46.md#saga-setup-failure) failed before either timing pass. Network #6 remains open. The next host must retain the 100 µs slice and preserve scheduling policy and nice value.
+**[Gangleri failed both passes](CONFIRM46.md#gangleri-shared-station).** The 100 µs preflight passed. On this shared station, 26 of 384 batch checks missed delivery limits, including 11 inbox misses. Separately, 18 of 6,400 status calls exceeded 1.946039 ms. [Saga stopped during setup](CONFIRM46.md#saga-setup-failure). Network #6 remains open.
 
 **Phase 46 follow-up · Durable writes and host timing**
 
