@@ -47,7 +47,26 @@ We recalculated all 1,536 batch values from the archived samples. Each column co
 
 For each priority, delivery p95 is the 24th sorted observation of 25. Status p95 is the 95th of 100. Each VM session also had 38 individual status calls over 1.946039 ms out of 6,400. Both hosted sessions had zero. A slow call can affect a batch metric, so report the counts separately.
 
-For the [Saga handoff](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7877694211), check the binary digest and session across all 64 batches. Score each pass independently against all 192 batch checks and 3,200 individual calls. Retain both passes and compare the recomputed decisions with the launcher output and exit status. Saga shares CPU capacity with other services.
+## Saga setup failure
+
+[Tyr-lead started the pinned launcher](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7884398975) on local ext4 with modem workers confined to CPUs 4–5. Other services shared CPUs 0–3. [The report](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7884427970) records a successful build and two passing native tests, followed by exit 1 during scheduler setup on Ubuntu Linux 6.8.0. Tyr-lead reported SHA-256 `3c83defe27c4cc7d9cfa741e36ea3f6f55dfc52d7f282ec3194fb03c31223bbf` for the executable. No binary was supplied for independent hashing.
+
+**Neither pass started.** The [launcher](https://github.com/Alex-Pennington/mARScom/blob/d95506fcc9c1809d2deb8f6225fb8cb857029319/confirm46.sh#L14-L27) exits if the scheduler test fails before collection. Neither output file was produced. Saga contributes no observations to the tables above.
+
+The [helper](https://github.com/Alex-Pennington/mARScom-apps/blob/8a606962a2cab4b7afe012457d631b4f7bead03c/appliance/packaging/short-slice.c) checks the 100,000 ns slice, policy and nice value together. A local control passed. Simulating a successful set followed by a different runtime on readback reproduced the reported assertion and exit 1. This verifies the failure path. The precise kernel cause on Saga remains unconfirmed.
+
+Before allocating another run, check the candidate host from the pinned mARScom-apps checkout at `8a60696` in a fresh working directory with an executable temporary filesystem.
+
+```sh
+(
+  set -eu
+  probe=$(mktemp -d)
+  cc -Wall -Wextra -Werror appliance/packaging/short-slice.c -o "$probe/short-slice"
+  python3 -B verification/test_slice.py "$probe/short-slice"
+)
+```
+
+Keep the original launcher and limits. Verify one binary and session across 64 batches, then score each pass separately against 192 batch checks and 3,200 individual calls.
 
 ## Reproduce on a software-only host
 
@@ -57,6 +76,6 @@ From the index checkout, choose a fresh directory on a durable local filesystem.
 bash confirm46.sh /path/on/durable-volume/new-run
 ```
 
-It builds the pinned release, runs focused native and scheduling checks, keeps both writer files and station databases beneath the selected directory and runs two consecutive passes. The command preserves measurements.jsonl and decisions.txt on failure. Exit 1 with a qualification failure means at least one timing gate missed. A setup error or incomplete file cannot qualify. No radio services, live credentials or station databases are required.
+It builds the pinned release, runs focused native and scheduling checks, keeps both writer files and station databases beneath the selected directory and runs two consecutive passes. A completed scoring run preserves measurements.jsonl and decisions.txt even when timing fails. Exit 1 alone cannot distinguish setup failure from a timing miss. A setup error or incomplete file cannot qualify. No radio services, live credentials or station databases are required.
 
 The archive verifier checks the local binary against the [replay manifest](https://github.com/Alex-Pennington/mARScom-audit/blob/181e6049c4faa96f0f3b52c773f0797e51e4fe1b/phase46writes/evidence/replay/manifest.json) and checks both hosted sessions separately. The unchanged candidate already passed 418 baseline outcomes and timing checks, source contracts, 73 native tests, three Network tests and five simulated browser cases. The suite workflow checks earlier evidence as well as this confirmation. Archive consistency and strict qualification are separate results.

@@ -14,7 +14,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 Two hosted runners passed twice each with no misses in 768 batch checks and 12,800 individual status calls. Across four passes on the shared VM, [12 of 768 batch checks failed](https://github.com/Alex-Pennington/mARScom-network/issues/6#issuecomment-7878404224), including four priority O inbox misses. Another 76 of 12,800 individual status calls exceeded the limit. [Breakdown by gate](CONFIRM46.md#batch-limits-and-misses). Timing remains unqualified.
 
-**Saga qualification pending.** [Tyr-lead will run both passes](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7877533453) after the three modem workers finish, using [the pinned launcher](https://github.com/Alex-Pennington/mARScom/blob/d95506fcc9c1809d2deb8f6225fb8cb857029319/confirm46.sh) on local storage. Other services share CPUs 0–3. Report Saga separately as a shared host and verify both passes against the original batch and individual limits before updating Network #6.
+**Saga stopped during setup.** The [scheduler check](CONFIRM46.md#saga-setup-failure) failed before either timing pass. Network #6 remains open. The next host must retain the 100 µs slice and preserve scheduling policy and nice value.
 
 **Phase 46 follow-up · Durable writes and host timing**
 
