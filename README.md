@@ -10,7 +10,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 **[Combined modem pin and Pi intake](PI-MODEM.md)**
 
-**Pi qualification 5/5. Cluster accepted 274/274 records.** [Primary results](PI-MODEM.md#replacement-pin-review) include 79 passing and 12 failing exploratory runs. [Aggregate audit](https://github.com/Alex-Pennington/mARScom-audit/tree/e933384397b25b6c5712b975244a931be4b9ac7b/pi-short/full-110-55) and x86 comparison are documented separately.
+**Pi qualification 5/5. Cluster accepted 274/274 records.** [Primary results](PI-MODEM.md#replacement-pin-review) include 79 passing and 12 failing exploratory runs. [Verified 274 unique task IDs](https://github.com/Alex-Pennington/mARScom-audit/tree/af1c6e0246a24d88824d5de5e7b74134ce24ef3a/pi-short/full-110-55) and x86 comparison are documented separately.
 
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 
