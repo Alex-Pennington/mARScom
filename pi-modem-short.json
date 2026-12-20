@@ -11,13 +11,13 @@
   },
   "workload_reference": {
     "repo": "Alex-Pennington/greybeard-pi-cluster",
-    "commit": "452a0fcee8886faeeda62e1c23ca50fa92f24ac4",
+    "commit": "8680fe759573b92adea23b9ea084b8f16b1b3007",
     "path": "workloads/mars-suite/modem-110-short",
     "sha256": {
       "verify_task.py": "fbbf641dacea79b71b157ab644286e01fce57092f282b37e82e794f555ae69dc",
       "rows.txt": "e9bd3552c8eede1defe2db1e32b0c6ffd7e502938745c4167751400230d5f8ec",
       "row_table.tsv": "95fdefbf69346fa6a708b1c3e87e07b208ff307383ca3809f2b1f2bc406ecce8",
-      "job.yaml": "4c86890af77b524d216aa9978e86df1dd4a60a584b31794dfa00adf9d587b909"
+      "job.yaml": "3d12e63afcbbe3d3cd8d2905189937e0bba7d2060c0620f5f71cbb52ba8c1411"
     },
     "schema_version": 2,
     "bundle_sha256": "f20bf647bfe8d702b02efeaeba0406b9c582cc04f67c22e5721bffa42ac0b7b5",
@@ -41,27 +41,27 @@
   "conformance": false,
   "request": "https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7892840662",
   "intake": "https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7892630400",
-  "status": "qualification_retry_pending",
+  "status": "primary_held",
   "smoke_boards": 2,
   "bundle_verified": false,
   "dispatch_confirmed": false,
   "job_id": null,
   "arm64_qualified": false,
-  "peak_request_status": "failed",
-  "physical_report": "https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7892882998",
-  "audit": "https://github.com/Alex-Pennington/mARScom-audit/tree/457c659f9a9ab2fd83ea912f7d959bde834486a2/pi-short/full-110-55",
+  "peak_request_status": "partial",
+  "physical_report": "https://github.com/Alex-Pennington/greybeard-pi-cluster/pull/1#issuecomment-7893299775",
+  "audit": "https://github.com/Alex-Pennington/mARScom-audit/tree/3006f9512b195567402aef99384feb71f3623a31/pi-short/full-110-55",
   "bundle_staging": "reported_by_tyr",
-  "peak_request_id": "1797793167477659185-6bccce36123e",
+  "peak_request_id": "1797794786814277716-dce1d581d5ab",
   "peak_workload": {
-    "sha256": "02d16e127120f8b10befb39271da136789f5860b11686c66635b488e91aef133",
+    "sha256": "30c46388b075482839072b26d92b8519872161311e6dc233db84b069cc7a6e81",
     "tasks": 5,
     "resources": {
       "cpus": 1,
-      "peak_ram_mib": 512,
+      "peak_ram_mib": 480,
       "scratch_mib": 64,
       "timeout_seconds": 3600,
       "output_mib": 1,
-      "min_available_mib": 710,
+      "min_available_mib": 690,
       "expected_seconds": 600
     },
     "smoke": {
@@ -76,8 +76,12 @@
     "scratch_mib": 64,
     "timeout_seconds": 3600,
     "output_mib": 1,
-    "min_available_mib": 660,
+    "min_available_mib": 675,
     "expected_seconds": 900
   },
-  "x86_workers_qualified": 0
+  "x86_workers_qualified": 0,
+  "previous_peak_request_id": "1797793167477659185-6bccce36123e",
+  "peak_tasks_verified": 4,
+  "repeatability_issue": "https://github.com/Alex-Pennington/mARScom-modem/issues/32",
+  "pi_exploratory_only": true
 }
