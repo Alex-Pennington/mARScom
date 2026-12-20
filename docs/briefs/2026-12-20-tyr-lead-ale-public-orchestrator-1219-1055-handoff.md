@@ -78,3 +78,12 @@ Both are **in-process subagents of this session**, so their hand-back reports re
 4. When each result lands: re-audit the branch yourself (build, the tests, one conformance row; one full row at a time on Saga), then push it to its PR (#23) or open a PR (fix/m110a-poor-channel, base fix/m110a-fade-end).
 5. Restart the mARScom#1 watch. Answer Codex there when Saga is free, then run confirm46 per section 3.
 6. When #21 and #16 land, ask Alex which large-memory host runs the full-length rows, then update the Pi workload (PR #1) to pin the new modem commit.
+
+## Close (2026-12-20)
+
+- **Successor:** tyr-lead-ale-public-orchestrator-1220-0937. It acked this brief: "ack docs/briefs/2026-12-20-tyr-lead-ale-public-orchestrator-1219-1055-handoff.md — first step: read state of fix/m110a-poor-channel and feat/appc-turbo-eq …, Pi cluster PR #1, and mARScom#1; then restart the T6 watch."
+- **Both in-process workers handed back,** and their reports were relayed to the successor verbatim:
+  - The m110a-poor worker (#22 partial, #21 diagnosed): branch fix/m110a-poor-channel at 2f0b69d, pushed. The successor took #21 on fix/m110a-poor-eq.
+  - The turbo round-5 worker: feat/appc-turbo-eq at 26c8ceb, pushed to PR #23. 30/30 App C Poor runs pass at 600 s with 0 errors, using the parametric two-path round-0 channel, on by default.
+- **Settled during the handoff:** Alex ruled confirm46 runs now, with the workers fenced to CPUs 4–5. The successor ran it and lifted the fence.
+- This session has no live workers and takes no further action.
