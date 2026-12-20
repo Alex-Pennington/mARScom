@@ -49,7 +49,7 @@
   "arm64_qualified": false,
   "peak_request_status": "partial",
   "physical_report": "https://github.com/Alex-Pennington/greybeard-pi-cluster/pull/1#issuecomment-7893299775",
-  "audit": "https://github.com/Alex-Pennington/mARScom-audit/tree/3006f9512b195567402aef99384feb71f3623a31/pi-short/full-110-55",
+  "audit": "https://github.com/Alex-Pennington/mARScom-audit/tree/30dad7e7d89163c33d2d2e0fb5ea8bb3d09a16a5/pi-short/full-110-55",
   "bundle_staging": "reported_by_tyr",
   "peak_request_id": "1797794786814277716-dce1d581d5ab",
   "peak_workload": {
