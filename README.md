@@ -12,7 +12,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 [New launcher](confirm47.sh) · [Audit evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/f0c1c13cb45235c86f6b8c6bd6a85f25353e2d31/phase47) · [Station coordination](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7885240797)
 
-**[Gangleri failed both follow-up passes](PHASE47.md#gangleri-follow-up)** with 22 delivery misses and 20 status spikes. In the [longer diagnostic](PHASE47.md#longer-comparison-on-gangleri), default and idle writer I/O missed 17 and 2 delivery checks respectively. Idle still missed three status calls. The new launcher handles bare cgroup roots and private fixtures and separates the I/O priority pilot from strict release checks. Baselines, contracts and simulated end-to-end tests passed. Both shared VM passes missed limits. **Network #6 remains open.**
+**[Gangleri service isolation](PHASE47.md#gangleri-service-isolation)** cleared all 6,400 status calls. The two passes met 372 of 384 batch limits. Three batches accounted for all 12 delivery misses. All ten services returned to their original CPU placement with no new restarts. **Network #6 remains open.**
 
 **Phase 46 · Consecutive release checks**
 

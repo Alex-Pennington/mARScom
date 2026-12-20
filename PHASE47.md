@@ -4,6 +4,23 @@
 
 **Network #6 remains open.** The two Gangleri passes on the live development station missed 26 delivery gates in 12 batches and 18 individual status calls in 16 batches. Only two batches had both kinds of miss. All status medians and p95s passed. The original [limits](CONFIRM46.md#batch-limits-and-misses) still apply.
 
+## Gangleri service isolation
+
+[Authorization and scope](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7885984668) · [Tyr-lead’s report](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7886170276) · [Verified results](https://github.com/Alex-Pennington/mARScom-audit/blob/24f6aaeb0e3fea9b9da6d5416e5f350084a866ff/phase47/isolated.json) · [Reproduction](https://github.com/Alex-Pennington/mARScom-audit/tree/24f6aaeb0e3fea9b9da6d5416e5f350084a866ff/phase47#gangleri-service-isolation)
+
+**All 6,400 individual status calls passed. Both release passes failed on delivery.** On 2026-12-20 Tyr-lead ran [the original two-pass launcher](https://github.com/Alex-Pennington/mARScom/blob/b885a39b256bd02fa1b244d0b305fadfa9f852a3/confirm46.sh) with default writer I/O priority, the same NVMe volume and executable digest, and unchanged limits. We verified the two file hashes, reconstructed every gate and reproduced exit 1. The executable digest is from the station report and matches all 64 records.
+
+| Pass | Batch checks passed | Status calls passed | Peak status ms | Worst O inbox p95 ms | Worst O ACK p95 ms |
+|---|---:|---:|---:|---:|---:|
+| 1 | 188/192 | 3,200/3,200 | 0.390807 | 99.750 | 143.331 |
+| 2 | 184/192 | 3,200/3,200 | 0.296360 | 64.109 | 68.054 |
+
+Against the preceding shared-service qualification, individual status misses fell from 20 to zero and batch misses from 22 to 12. All four delivery gates failed together in pass 1 batch 19 and pass 2 batches 15 and 24. Those gates cover O and P enqueue, O inbox and O frame ACK. Both status batch metrics passed throughout.
+
+The three affected windows contained competing write and sync peaks of 52.877, 60.054 and 42.065 ms respectively. A passing window reached 772.799 ms. Window peaks alone cannot identify a storage cause. The next useful measurement is per-message WAL sync and scheduler timing in the same isolated layout.
+
+**Service placement restored at 11:49:47 UTC.** The initial isolation snapshot and all 11 periodic checks showed the three service groups on CPUs 4–5. The launcher pinned writers to 0–1 and foreground work to 2–3. Kernel threads and interrupts remained eligible on all CPUs. The ten service main PIDs were active throughout sampling with unchanged restart counts. The original and final placement snapshots matched, including restored 0–5 affinity and unset group limits. Tyr-lead confirmed removal of the safety timer and no persistent changes.
+
 ## Longer comparison on Gangleri
 
 [Run report](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7885593217) · [Verified comparison](https://github.com/Alex-Pennington/mARScom-audit/blob/d712f615e5f59f3653150866abad3229f9bd6a57/phase47/gangleri-paired.json) · [Individual misses](https://github.com/Alex-Pennington/mARScom-audit/blob/d712f615e5f59f3653150866abad3229f9bd6a57/phase47/gangleri-extended.json) · [Development VM](https://github.com/Alex-Pennington/mARScom-audit/blob/41433ceafe37c12aa5cf15964eb1c1c4c6672875/phase47/evidence/paired.json)
