@@ -10,7 +10,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 **[Combined modem pin and Pi intake](PI-MODEM.md)**
 
-**Pi schema v2 verified. ARM64 qualification pending.** [Modem 0b815b7 and workload 7787d3a](pi-modem-short.json) define 274 tasks. [Tyr’s intake update](PI-MODEM.md#replacement-pin-review) covers the emulated smoke check. Physical board results and a job ID are outstanding.
+**Pi cluster intake blocked.** The 274-task run has no job ID. [Tyr’s update and local verification](PI-MODEM.md#replacement-pin-review) cover replacement modem `c8880cf`. Both replacement manifests, bundle verification and physical ARM64 qualification remain outstanding.
 
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 

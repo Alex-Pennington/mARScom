@@ -1,12 +1,34 @@
-# Pi modem workload · Combined candidate
+# Pi modem workload · Intake blocked
 
-[Machine-readable pin](pi-modem-short.json) · [Modem source](https://github.com/Alex-Pennington/mARScom-modem/tree/0b815b7f7cd5ca82fa38e40ed5570984657f7009) · [Workload](https://github.com/Alex-Pennington/greybeard-pi-cluster/tree/7787d3a2d6a05cc8308ddaf2b97316e606ffb06d/workloads/mars-suite/modem-110-short) · [Coordination](https://github.com/Alex-Pennington/mARScom/issues/1)
+[Status and blocked pins](pi-modem-short.json) · [Blocked modem](https://github.com/Alex-Pennington/mARScom-modem/tree/0b815b7f7cd5ca82fa38e40ed5570984657f7009) · [Blocked workload](https://github.com/Alex-Pennington/greybeard-pi-cluster/tree/7787d3a2d6a05cc8308ddaf2b97316e606ffb06d/workloads/mars-suite/modem-110-short) · [Coordination](https://github.com/Alex-Pennington/mARScom/issues/1)
 
 ## Replacement pin review
 
-**Awaiting physical ARM64 qualification and dispatch confirmation.** [Tyr’s report](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7890703201) and [cluster PR #1](https://github.com/Alex-Pennington/greybeard-pi-cluster/pull/1#issuecomment-7890703010) replace workload `cb703cf` with `7787d3a` for modem `0b815b7`. Tyr reported a QEMU smoke pass. Neither thread supplied physical board measurements, a staged bundle receipt or a job ID.
+**Do not dispatch workload 7787d3a.** [Tyr reports](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7891343380) that intake blocked this revision before staging. The 274-task pass has no job ID. The published registry is empty. No physical smoke receipts, ARM64 memory measurements or staged ZIP were supplied. The earlier QEMU result covers emulation only.
 
-### Schema v2 review
+Tyr reports that the boards lack both NumPy and SciPy. The old runner imports both and invokes system Git. Its bundle builder omits those dependencies. The replacement also needs retry instructions that match the cluster scheduler.
+
+[Candidate c8880cf](https://github.com/Alex-Pennington/mARScom-modem/commit/c8880cf4b40c0021c338d8da12c3b5821f65aaf4) merges 690fec5 into 0b815b7. Only runner code, tests and documentation changed. All seven existing x86-64 binary hashes matched. A local 110B-C-3200VL-awgn smoke run from a Git-free source export used Python 3.12 with site packages disabled and NumPy 2.3.5 linked under pylib. With no Git on PATH, `--modem-commit` and `--no-git-metadata`, it recorded the full candidate pin and decoded 96,000 bits without errors. The previous checker accepted the record with the expected commit explicitly set.
+
+### CPU-dependent reference differences
+
+The SciPy-free suite on an AMD EPYC 9V74 with NumPy 2.3.5 yielded 85 passes, two failures and one skipped SciPy comparison. The 5/6 resampler hash began `c6ab49d4` instead of `a86cabde`. The serial IQ hash began `5432fb63` instead of `c78a23a1`. Both mismatches reproduced with NumPy 2.1.3. In the 5/6 fixture, 159 samples differed from SciPy 1.17.0 by at most 9.1 × 10⁻¹³. The bitwise checks still fail.
+
+From the candidate checkout with NumPy 2.1.3 and SciPy 1.17.0, run the following command with default CPU features and again with `NPY_DISABLE_CPU_FEATURES=AVX512F`. The default failed all three here. The diagnostic rerun passed all three. This isolates an x86 dispatch difference. ARM64 results remain unknown. Preserve the reference hashes and check both stored vectors on the pinned ARM64 runtime.
+
+```sh
+cd tests
+python3 -B -m unittest \
+  test_conformance_runner.NoScipy.test_resample_poly_equals_the_scipy_outputs \
+  test_conformance_runner.Streaming.test_iq_front_end_equals_the_one_pass_form \
+  test_conformance_runner.NoScipy.test_resample_poly_equals_scipy_when_scipy_is_there
+```
+
+### Replacement intake
+
+Tyr is preparing a Python 3.13 ARM64 bundle with pinned NumPy 2.1.3. Review the new PR head, both manifest hashes, wheel and bundle hashes, unpacked RAM use, seven binaries and strict commit checks before dispatch. Require the replacement verifier to reject blank and mismatched commits. The proposed 640 MiB measurement job is separate from the 512 MiB primary workload. Its peak cannot override the primary limit.
+
+### Historical schema v2 review for 7787d3a
 
 The cluster validator returned 274 tasks and manifest SHA-256 `f6ebe87e5edebf4b359569e04abf91c85bb342c295e66c392b18a4a442e372ab`. Regeneration from the declared bundle and binary pins reproduced the manifest byte for byte. Both row files match the modem tables. All 274 unique identifiers, groups, seed pairs and short durations matched the requested plan.
 

@@ -40,9 +40,19 @@
   "conformance": false,
   "request": "https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7890569459",
   "intake": "https://github.com/Alex-Pennington/greybeard-pi-cluster/pull/1#issuecomment-7890703010",
-  "status": "pending_arm64_qualification",
+  "status": "blocked_at_intake",
   "smoke_boards": 2,
   "bundle_verified": false,
   "dispatch_confirmed": false,
-  "job_id": null
+  "job_id": null,
+  "arm64_qualified": false,
+  "bundle_staged": false,
+  "dispatch_authorized": false,
+  "blocker_report": "https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7891343380",
+  "replacement_candidate": {
+    "commit": "c8880cf4b40c0021c338d8da12c3b5821f65aaf4",
+    "workload_commit": null,
+    "short_manifest_sha256": null,
+    "peak_manifest_sha256": null
+  }
 }
