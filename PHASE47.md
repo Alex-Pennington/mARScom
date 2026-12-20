@@ -4,6 +4,23 @@
 
 **Network #6 remains open.** The two Gangleri passes on the live development station missed 26 delivery gates in 12 batches and 18 individual status calls in 16 batches. Only two batches had both kinds of miss. All status medians and p95s passed. The original [limits](CONFIRM46.md#batch-limits-and-misses) still apply.
 
+## Longer comparison on Gangleri
+
+[Run report](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7885593217) · [Verified comparison](https://github.com/Alex-Pennington/mARScom-audit/blob/d712f615e5f59f3653150866abad3229f9bd6a57/phase47/gangleri-paired.json) · [Individual misses](https://github.com/Alex-Pennington/mARScom-audit/blob/d712f615e5f59f3653150866abad3229f9bd6a57/phase47/gangleri-extended.json) · [Development VM](https://github.com/Alex-Pennington/mARScom-audit/blob/41433ceafe37c12aa5cf15964eb1c1c4c6672875/phase47/evidence/paired.json)
+
+We verified both handoff SHA-256 hashes, checked every batch against the previous executable digest and regenerated all scores from raw samples. The [diagnostic](diagnose47.sh) alternated the writer I/O class for 32 pairs. Both clients ran equally often. Exit 0 indicates successful data collection. **Neither setting met all limits.**
+
+| Host and writer I/O | Batch misses / 192 | Individual status misses / 3,200 | Writer syncs/s | Hashes/s |
+|---|---:|---:|---:|---:|
+| Gangleri default | 17 | 4 | 88.91 | 13,385 |
+| Gangleri idle | 2 | 3 | 90.17 | 13,437 |
+| VM default | 3 | 19 | 94.36 | 42,068 |
+| VM idle | 0 | 16 | 94.56 | 42,170 |
+
+On Gangleri, delivery missed in eight default batches and two idle batches. With idle I/O the remaining misses were O frame ACK p95 **33.94 ms** and O inbox p95 **20.99 ms**. No individual call was omitted. Status spike counts favored idle in four pairs and default in three, with 25 ties. The comparison supports further testing of idle I/O for competing jobs only. The device scheduler was `none`, so the run does not establish a mechanism.
+
+Five of seven Gangleri status spikes had at least 1 ms of scheduler wait around the client call. The counters include their own overhead. The other two spikes occurred on calls 1 and 3 with little client wait. The largest, 10.182 ms, needs server-side timing to distinguish socket, handler and server scheduling delay. The measured policy changes remain experimental. Both original release passes below still count.
+
 ## Gangleri follow-up
 
 [Station report](https://github.com/Alex-Pennington/mARScom/issues/1#issuecomment-7885361699) · [Verified measurements summary](https://github.com/Alex-Pennington/mARScom-audit/blob/1c2033496f45bc44e55d63b9bdf4636c53836c15/phase47/gangleri-summary.json) · [Verification procedure](https://github.com/Alex-Pennington/mARScom-audit/tree/1c2033496f45bc44e55d63b9bdf4636c53836c15/phase47#gangleri-follow-up)
