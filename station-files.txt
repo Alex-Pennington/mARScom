@@ -533,3 +533,8 @@ station tools/udev/71-greybeard-scu17-audio.rules tools/udev/71-greybeard-scu17-
 station tools/udev/99-greybeard-scu17-ports.rules tools/udev/99-greybeard-scu17-ports.rules
 station tools/udev/99-greybeard-scu17.rules tools/udev/99-greybeard-scu17.rules
 station tools/wireplumber/51-greybeard-scu17-off.lua tools/wireplumber/51-greybeard-scu17-off.lua
+station docs/bigbrain.md docs/bigbrain.md
+station docs/receiver-inventory.md docs/receiver-inventory.md
+station docs/receiver-replay.md docs/receiver-replay.md
+station docs/station-controller.md docs/station-controller.md
+station docs/rx-scheduler.md docs/rx-scheduler.md
