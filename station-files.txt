@@ -538,3 +538,8 @@ station docs/receiver-inventory.md docs/receiver-inventory.md
 station docs/receiver-replay.md docs/receiver-replay.md
 station docs/station-controller.md docs/station-controller.md
 station docs/rx-scheduler.md docs/rx-scheduler.md
+station tests/test_frames_record.py tests/test_frames_record.py
+station tools/capture_events.py tools/capture_events.py
+station tools/frames_gate.mjs tools/frames_gate.mjs
+station tools/frames_record.py tools/frames_record.py
+station tools/kiosk_shot.py tools/kiosk_shot.py
