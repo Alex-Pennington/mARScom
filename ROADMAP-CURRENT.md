@@ -26,7 +26,7 @@ flowchart LR
 1. Run the full-length conformance pass on `integration/full-110-61` (b9ffb65), on both receive paths. If it fails, a pin 62 is needed.
 2. Then land the pin, with Modem #41 and #52 included, on modem main as one `--no-ff` PR, **on Alex's go**. That closes 18 PRs and Modem #11 **(v)**, plus #24 and #32, and through them mARScom #7 and #9 **(v)**.
 
-**Track A: offline code fixes.** These can go to pool workers. None needs a station.
+**Track A: offline code fixes.** These can go to pool workers. None needs a station. Tracked in [ROADMAP-1222-A](ROADMAP-1222-A.md).
 
 | Order | Issue | Why it comes here |
 |---:|---|---|
