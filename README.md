@@ -14,7 +14,7 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 **[Phase 51 · WAL allocation and status latency](PHASE51.md)**
 
-Priority O inbox met its limit in all 128 local batches. With default writer I/O all delivery gates passed, but 36 of 6,400 status calls exceeded the limit. WAL reservation did not eliminate stalls. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open.
+Priority O inbox met its limit in all 128 local batches. With default writer I/O all delivery gates passed, but 36 of 6,400 status calls exceeded the limit. WAL reservation did not eliminate stalls. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) was [closed on 2026-12-20](https://github.com/Alex-Pennington/mARScom-network/issues/6#issuecomment-7896242403) on its original ACP127-O inbox criterion only. Both broader release qualifications still fail on individual status latency and priority P review. Earlier phases below record the issue as open at the time.
 
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 

@@ -1,6 +1,6 @@
 # Phase 51 · WAL allocation and status latency
 
-[Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open. [Evidence and reproduction](https://github.com/Alex-Pennington/mARScom-audit/tree/2cdc1397ca95ef3921ff723847f00156e42f16c9/phase51) · [Previous storage study](PHASE50.md)
+[Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) was [closed on 2026-12-20](https://github.com/Alex-Pennington/mARScom-network/issues/6#issuecomment-7896242403) on its original ACP127-O inbox criterion, using this phase's 128 inbox checks. The broader release qualifications below still fail. [Evidence and reproduction](https://github.com/Alex-Pennington/mARScom-audit/tree/2cdc1397ca95ef3921ff723847f00156e42f16c9/phase51) · [Previous storage study](PHASE50.md)
 
 **Keep the production store and durability settings unchanged.** The Priority O inbox passed all 128 loaded batch checks here. With default writer I/O every delivery check passed, yet individual status latency exceeded 1.946039 ms 36 times. The idle writer policy also failed qualification. One shared virtual disk cannot qualify the independent NVMe/SATA placement.
 
