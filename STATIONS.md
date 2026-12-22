@@ -1,6 +1,6 @@
 # mARScom station release and test harness
 
-[Bench coordination in issue 1](https://github.com/Alex-Pennington/mARScom/issues/1) · [Pair receipt](station-candidate.json) · [Owner map](station-files.txt) · [Pinned children](station-pins.txt)
+[Bench coordination in issue 20](https://github.com/Alex-Pennington/mARScom/issues/20) (succeeds [issue 1](https://github.com/Alex-Pennington/mARScom/issues/1)) · [Pair receipt](station-candidate.json) · [Owner map](station-files.txt) · [Pinned children](station-pins.txt)
 
 The index composes and identifies a release. Edit the owning child, review the diff, then refresh the pins and reproduce the pair twice before publishing a new receipt. Never edit generated checkouts. Station owns controller commands, menu, preflight, station tests and the fresh gate. Audit owns cross-layer CI and integration tests. Web owns browser fixtures and walks. Modem, Link, Apps and Contracts supply their own sources and checks. Apps assembles the appliance with Network and Contracts. Historical audit replay uses the frozen Phase 30 recipe.
 
@@ -39,7 +39,7 @@ Gangleri and Har are development stations. Post the build and drift checks, T0 a
 
 ## Issue 3 · Engineering e17
 
-Use the [station runbook](https://github.com/Alex-Pennington/mARScom-station/blob/bce07e44a030e8e9f0281d9fe34abac967adeafa/docs/harness.md#engineering-e17--bidirectional-modem-payloads) in the assembled pair. Only the bench lead operates the station under the existing menu lock and engineering gates. This candidate changes the menu, its wrapper, tests and documentation. The appliance source tree is unchanged. Coordinate installation and results through [issue 1](https://github.com/Alex-Pennington/mARScom/issues/1).
+Use the [station runbook](https://github.com/Alex-Pennington/mARScom-station/blob/bce07e44a030e8e9f0281d9fe34abac967adeafa/docs/harness.md#engineering-e17--bidirectional-modem-payloads) in the assembled pair. Only the bench lead operates the station under the existing menu lock and engineering gates. This candidate changes the menu, its wrapper, tests and documentation. The appliance source tree is unchanged. Coordinate installation and results through [issue 20](https://github.com/Alex-Pennington/mARScom/issues/20).
 
 Both directions require the opposite station’s own SDR. Har’s RTP receiver is outside this measurement. Each authorized dummy-load burst passes through gale_tx, eng_gates and the e15 handshake. A mode-specific receiver must recover the entire fresh test marker. No ALE negotiation, link protocol, queue or messaging operation carries it. Use only service-enabled modes. An unavailable receiver, expired budget or gate refusal stops the run. Treat a null result as unmeasured. Do not publish local logs, station identifiers beyond the agreed aliases, or channel details.
 

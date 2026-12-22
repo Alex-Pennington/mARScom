@@ -1,10 +1,10 @@
 # mARScom
 
-[Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
+[Station integration and bench handoff](STATIONS.md) · [Coordination #20](https://github.com/Alex-Pennington/mARScom/issues/20) (succeeds [#1](https://github.com/Alex-Pennington/mARScom/issues/1))
 
 **[Issue 3 · Modem-only engineering test](https://github.com/Alex-Pennington/mARScom/issues/3)**
 
-[Bench handoff and telemetry](STATIONS.md#issue-3--engineering-e17) · [Release receipt](station-candidate.json) · [Coordination](https://github.com/Alex-Pennington/mARScom/issues/1)
+[Bench handoff and telemetry](STATIONS.md#issue-3--engineering-e17) · [Release receipt](station-candidate.json) · [Coordination](https://github.com/Alex-Pennington/mARScom/issues/20)
 
 Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) workload is limited to offline prechecks and exploratory short runs.
 
