@@ -2,6 +2,8 @@
 
 [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) was [closed on 2026-12-20](https://github.com/Alex-Pennington/mARScom-network/issues/6#issuecomment-7896242403) on its original ACP127-O inbox criterion, using this phase's 128 inbox checks. The broader release qualifications below still fail. [Evidence and reproduction](https://github.com/Alex-Pennington/mARScom-audit/tree/2cdc1397ca95ef3921ff723847f00156e42f16c9/phase51) · [Previous storage study](PHASE50.md)
 
+**Latency track stopped (Alex, 2026-12-22).** The timing "failures" in Phases 33–51 are review flags, not faults. [Phase 10](https://github.com/Alex-Pennington/mARScom-audit/blob/2cdc1397ca95ef3921ff723847f00156e42f16c9/phase10/audit.py#L87) set each review limit at baseline × 1.25 + 1 ms on 25- or 100-trial loopback samples, and kept a separate hard limit from the Phase 1 baseline ([limits](https://github.com/Alex-Pennington/mARScom-audit/blob/2cdc1397ca95ef3921ff723847f00156e42f16c9/phase10/report/measurements.csv)). No hard limit was ever breached, and every functional check passed. Status calls have no hard limit at all. The per-call status check that Phase 37 added compares single calls against a p95-derived review limit, so occasional exceedances are expected. Reopen this track only if a hard limit fails.
+
 **Keep the production store and durability settings unchanged.** The Priority O inbox passed all 128 loaded batch checks here. With default writer I/O every delivery check passed, yet individual status latency exceeded 1.946039 ms 36 times. The idle writer policy also failed qualification. One shared virtual disk cannot qualify the independent NVMe/SATA placement.
 
 ## Uninstrumented release
