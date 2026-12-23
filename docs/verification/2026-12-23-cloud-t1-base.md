@@ -37,8 +37,8 @@ Cases run one at a time: T0 and T1 share one test slot, and the stands share por
 | `t1:lqa` | PASS | 245 s | - |
 | `t1:idle-cpu` | PASS | 47 s | - |
 | `t0:unit-tests` | PASS | 93 s | - |
-| `t0:stub-e2e` | running | - | - |
-| `unit:rx` | queued | - | - |
+| `t0:stub-e2e` | PASS | 267 s | - |
+| `unit:rx` | running | - | - |
 | `unit:radio` | queued | - | - |
 | `unit:controller-layers` | queued | - | - |
 | `unit:harness` | queued | - | - |
