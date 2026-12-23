@@ -44,12 +44,12 @@ Cases run one at a time: T0 and T1 share one test slot, and the stands share por
 | `unit:harness` | PASS | 72 s | - |
 | `unit:5066` | PASS | 1081 s | - |
 | `unit:core-services` | PASS | 179 s | - |
-| `t1:appa-tx` | running | - | - |
-| `t1:wid0-poor` | queued | - | - |
-| `t1:110d-channel` | queued | - | - |
-| `t1:power` | queued | - | - |
-| `t1:tuner` | queued | - | - |
-| `t1:110d-full` | queued | - | - |
+| `t1:appa-tx` | PASS | 26 s | - |
+| `t1:wid0-poor` | PASS | 11 s | - |
+| `t1:110d-channel` | PASS | 25 s | - |
+| `t1:power` | PASS | 4 s | - |
+| `t1:tuner` | PASS | 0 s | - |
+| `t1:110d-full` | running | - | - |
 | `t1:payload-modes` rerun | queued | - | - |
 | `unit:rx` rerun | queued | - | - |
 | `unit:radio` rerun | queued | - | - |
