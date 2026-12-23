@@ -32,8 +32,8 @@ Cases run one at a time: T0 and T1 share one test slot, and the stands share por
 | `t1:payload-modes` | **FAIL** | 129 s | `gangleri: tables not read (exit 255: ssh: Could not resolve hostname gangleri...)`: the excluded station-tables phase needs station access. The payload-mode phase passed. See Findings. |
 | `t1:wwv-clock` | PASS | 31 s | - |
 | `t1:standing-routing` | PASS | 457 s | - |
-| `t1:emcon` | running | - | - |
-| `t1:frontend` | queued | - | - |
+| `t1:emcon` | PASS | 218 s | - |
+| `t1:frontend` | running | - | - |
 | `t1:lqa` | queued | - | - |
 | `t1:idle-cpu` | queued | - | - |
 | `t0:unit-tests` | queued | - | - |
