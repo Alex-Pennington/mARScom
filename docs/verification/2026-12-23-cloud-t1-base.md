@@ -38,8 +38,8 @@ Cases run one at a time: T0 and T1 share one test slot, and the stands share por
 | `t1:idle-cpu` | PASS | 47 s | - |
 | `t0:unit-tests` | PASS | 93 s | - |
 | `t0:stub-e2e` | PASS | 267 s | - |
-| `unit:rx` | running | - | - |
-| `unit:radio` | queued | - | - |
+| `unit:rx` | **FAIL** | 380 s | `test_decode_unit_survives_a_restart_and_is_not_started_twice`: `memory.max`, `memory.high`, `cpu.idle` are `None`. This machine: no cgroup v2 memory or cpu controller. See Findings. |
+| `unit:radio` | running | - | - |
 | `unit:controller-layers` | queued | - | - |
 | `unit:harness` | queued | - | - |
 | `unit:5066` | queued | - | - |
@@ -51,6 +51,7 @@ Cases run one at a time: T0 and T1 share one test slot, and the stands share por
 | `t1:tuner` | queued | - | - |
 | `t1:110d-full` | queued | - | - |
 | `t1:payload-modes` rerun | queued | - | - |
+| `unit:rx` rerun | queued | - | - |
 | `t1:aqc` rerun | queued | - | - |
 
 ## Findings
@@ -71,6 +72,12 @@ The only failed phase is "T1 station tables": `gangleri: tables not read (exit 2
 
 - The machine side: this VM has no SSH access to the stations and must not have it.
 - The code side: `tools/agent_walk.py:5066` lists the flags that skip the shared modem and station-tables phases, and `payload_modes` is not in that list. So `--payload-modes` also runs `t1:station-tables`, which the brief leaves out. It will fail this way on any machine without station access and without an earlier copy of the tables. The harness has no option for this one target to pass `--skip-station-tables`.
+
+### `unit:rx`: this machine has no cgroup v2 memory or CPU controller
+
+One test failed: `test_decode_unit_survives_a_restart_and_is_not_started_twice` (39 of the 40 tests in `test_gale_rx_recorder.py` passed). `tests/test_gale_rx.py:1621` expects `memory.max`, `memory.high` and `cpu.idle` on the decode unit, and all three read `None`. The checks before it in the same test passed: one decode only, nice 19, idle I/O class, and the right unit.
+
+`/proc/cgroups` shows `memory` on v1 hierarchy 4 and `cpu` on v1 hierarchy 1, and the only v2 controller is `hugetlb`. The VM's own supervisor holds the v1 hierarchies, so they were left alone. systemd therefore cannot create those limit files here. A host with a normal cgroup v2 setup is needed to test this line. Expect the same failure on any worker with this VM image.
 
 ### Environment faults found and fixed before the counted run
 
