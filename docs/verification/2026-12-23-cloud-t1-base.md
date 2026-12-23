@@ -43,8 +43,8 @@ Cases run one at a time: T0 and T1 share one test slot, and the stands share por
 | `unit:controller-layers` | PASS | 12 s | - |
 | `unit:harness` | PASS | 72 s | - |
 | `unit:5066` | PASS | 1081 s | - |
-| `unit:core-services` | running | - | - |
-| `t1:appa-tx` | queued | - | - |
+| `unit:core-services` | PASS | 179 s | - |
+| `t1:appa-tx` | running | - | - |
 | `t1:wid0-poor` | queued | - | - |
 | `t1:110d-channel` | queued | - | - |
 | `t1:power` | queued | - | - |
