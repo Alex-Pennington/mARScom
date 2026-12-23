@@ -1,0 +1,186 @@
+# Cloud T1 run for cand/1222-base, 2026-12-23
+
+Verification only. No product code, test, limit or pin was changed. No radio, station or on-air test was involved.
+
+**Status: IN PROGRESS.** The table is updated as each case finishes. "Queued" and "running" are not results.
+
+## Inputs
+
+| Item | Value |
+|---|---|
+| Candidate | `cand/1222-base` at `accd1f2` |
+| Station ID | `fb3765b14a89428b1ee71445b4087a024f51d0e2` |
+| Core ID | `4854d9be1dba761ad3b1022164b8413795a55b9c` |
+| Station base | greybeard-ale-public `76d5c2b940365713f88582571730d332f2f2e8e6` |
+| Core base | phoenix_nest_mars `f1e2d4024907cf46389875acc77d6846b5e70cc2` |
+
+`prepare-suite.sh` exited 0 and printed `Offline source match fb3765b1... b8277828...` and `PASS paired release, seven negative cases and deployment bundle heads`. Both IDs match `station-candidate.json`.
+
+## Machine
+
+Cloud VM (KVM), 4 CPUs (Intel Xeon, 2.30 GHz), 16087 MiB RAM, no swap. Ubuntu 24.04.5, kernel 6.18.44. Python 3.12.3, NumPy 1.26.4, SciPy 1.11.4, pyserial 3.5, Node 22.24.0, Chromium headless shell 159.0.8154.112. PID 1 is not systemd.
+
+## Results
+
+Cases run one at a time: T0 and T1 share one test slot, and the stands share port 4101. Port 4101 was checked free before each case. Time is the wall time of the whole harness call.
+
+| Case | Result | Time | First error |
+|---|---|---|---|
+| `t1:stand` | PASS | 1018 s | - |
+| `t1:aqc` | **FAIL** | 2997 s | `B's message to A and A's receipt, every burst on QAF1`: one burst each way on another channel. Test-runner bug, see Findings. |
+| `t1:groundzero` | PASS | 474 s | - |
+| `t1:payload-modes` | **FAIL** | 129 s | `gangleri: tables not read (exit 255: ssh: Could not resolve hostname gangleri...)`: the excluded station-tables phase needs station access. The payload-mode phase passed. See Findings. |
+| `t1:wwv-clock` | PASS | 31 s | - |
+| `t1:standing-routing` | running | - | - |
+| `t1:emcon` | queued | - | - |
+| `t1:frontend` | queued | - | - |
+| `t1:lqa` | queued | - | - |
+| `t1:idle-cpu` | queued | - | - |
+| `t0:unit-tests` | queued | - | - |
+| `t0:stub-e2e` | queued | - | - |
+| `unit:rx` | queued | - | - |
+| `unit:radio` | queued | - | - |
+| `unit:controller-layers` | queued | - | - |
+| `unit:harness` | queued | - | - |
+| `unit:5066` | queued | - | - |
+| `unit:core-services` | queued | - | - |
+| `t1:appa-tx` | queued | - | - |
+| `t1:wid0-poor` | queued | - | - |
+| `t1:110d-channel` | queued | - | - |
+| `t1:power` | queued | - | - |
+| `t1:tuner` | queued | - | - |
+| `t1:110d-full` | queued | - | - |
+| `t1:payload-modes` rerun | queued | - | - |
+| `t1:aqc` rerun | queued | - | - |
+
+## Findings
+
+### `t1:aqc`: a test-runner bug, not this machine
+
+The first error is `B's message to A and A's receipt, every burst on QAF1` in the phase "follow-on channel (#154), B calls A". Evidence: `A: 1 burst(s) on QAF1, 1 on another channel, 0 unverified`, and the same for B. The opposite direction failed the same way.
+
+1. `tools/agent_walk.py:5105` runs the AQC phase for `--aqc` and has no `return` after it. The other single-case flags there return. The run goes on into the loopback pair, the controller stand and the reply-windows stand, then runs the AQC phase a second time in the same run directory, then ground zero, payload modes and the WWV clock. The file's own usage text says `--aqc` runs "it alone".
+2. The follow-on case tells the browser test to send by writing `follow-on-go-b` in the run directory (`tools/agent_walk.py:4794`). Nothing removes the file from the first pass. The browser test waits only for the file to exist (`apps/gale-web/e2e-roundtrip/roundtrip.spec.ts:539`).
+3. In the second pass the message was therefore queued at 21:57:30, before the new go file was written at 21:57:51 with the link up. The link then ended on `no activity for Twa` at 21:58:21, and the message was keyed at 21:58:23 on the calling channel.
+
+The first AQC pass in the same call, with no old go file, passed in both directions. The missing `return` is also in the frozen base 76d5c2b9 at the same line. Expect the same failure on a1 to a4, and about 50 minutes for the case. Whole `t1` runs the AQC phase once, so it does not reach this path. The owner of the file is mARScom-web, `operator/tools/agent_walk.py`.
+
+### `t1:payload-modes`: the payload check passed, the failure is the excluded station-tables check
+
+The only failed phase is "T1 station tables": `gangleri: tables not read (exit 255: ssh: Could not resolve hostname gangleri: Name or service not known)`, and the same for `har`. The phase that the case is named for, "T1 payload modes", passed in 58.1 s, including `key and verify every configured Compose payload mode`.
+
+- The machine side: this VM has no SSH access to the stations and must not have it.
+- The code side: `tools/agent_walk.py:5066` lists the flags that skip the shared modem and station-tables phases, and `payload_modes` is not in that list. So `--payload-modes` also runs `t1:station-tables`, which the brief leaves out. It will fail this way on any machine without station access and without an earlier copy of the tables. The harness has no option for this one target to pass `--skip-station-tables`.
+
+### Environment faults found and fixed before the counted run
+
+These two attempts were stopped and are not counted. No code was changed.
+
+1. `t1:stand` failed in 119 s with `ModuleNotFoundError` at `tools/radio_drivers.py:112`, which imports pyserial. The package list in `tools/remote_t1_host.sh` does not name `python3-serial`.
+2. With only a user systemd manager, the controller refused every SIS peer: `systemd could not be asked for core-unit's control group (exit 1)`. `tools/sis.py:321` asks the system manager first, by design. The setup below boots a small real systemd in its own namespaces.
+
+## Setup
+
+Run as root on a machine whose PID 1 is not systemd. On a machine booted with systemd, `boot.sh` and `start-systemd.sh` are not needed. Use `cand/1222-a1` to `a4` in place of `cand/1222-base` for the other candidates. Keep the short path: some tests use Unix sockets with a 108-byte limit.
+
+1. Packages. cmake, g++, make, git, npm and Node 22 were already on the image.
+
+```sh
+apt-get update
+apt-get install -y cmake g++ make git libsqlite3-dev libssl-dev zlib1g-dev libexpat1-dev pkg-config \
+  shellcheck rsync openssh-server iproute2 procps gpgv dbus-user-session lsof \
+  python3-numpy python3-scipy python3-serial
+```
+
+2. Sources and assembly.
+
+```sh
+mkdir -p /home/user/w && cd /home/user/w
+git clone https://github.com/Alex-Pennington/greybeard-ale-public
+git -C greybeard-ale-public checkout 76d5c2b9
+git clone https://github.com/Alex-Pennington/phoenix_nest_mars
+git -C phoenix_nest_mars checkout f1e2d40
+git clone -b cand/1222-base https://github.com/Alex-Pennington/mARScom idx
+bash idx/prepare-suite.sh /home/user/w/s /home/user/w/greybeard-ale-public /home/user/w/phoenix_nest_mars
+```
+
+3. Save this as `setup-bench.sh`. It makes a non-root user, as `tools/remote_t1_host.sh` does, and writes the helper scripts. The browser is the image's own Chromium, given through the supported `GALE_CHROME` input, because the Playwright download site was not reachable. Change that path to suit the machine.
+
+```sh
+#!/bin/bash
+# root: a non-root bench user (as tools/remote_t1_host.sh makes) and a minimal systemd as PID 1 in its own namespaces.
+set -eu
+W=/home/user/w
+id bench >/dev/null 2>&1 || useradd -m -U -s /bin/bash bench
+U=$(id -u bench); G=$(id -g bench); RT=/run/user/$U
+ip route replace 239.192.85.0/24 dev lo
+mkdir -p $W/bin; ln -sfn /usr/bin/python3.12 $W/bin/python3
+ln -sfn $W/phoenix_nest_mars /home/bench/phoenix_nest_mars
+cat > $W/boot.sh <<'SH'
+#!/bin/bash
+# runs inside: unshare --mount --pid --cgroup --ipc --fork
+set -eu
+mount --make-rprivate /
+mount -t proc proc /proc
+umount -R /sys/fs/cgroup; mount -t cgroup2 cgroup2 /sys/fs/cgroup
+mount -t tmpfs -o mode=755 tmpfs /run
+mount -t tmpfs -o mode=1777 tmpfs /tmp     # keep the outer /tmp away from systemd-tmpfiles
+mkdir -p /run/systemd/system /run/lock
+# mask everything the host image would start except D-Bus, the journal and logind
+for d in /lib/systemd/system /etc/systemd/system; do
+  for t in sysinit sockets timers multi-user basic graphical; do
+    for u in $d/$t.target.wants/*; do
+      n=$(basename "$u")
+      case $n in '*'|dbus.*|systemd-journald*|systemd-logind*|*.target) ;; *) ln -sfn /dev/null /run/systemd/system/$n ;; esac
+    done
+  done
+done
+for n in systemd-remount-fs.service systemd-tmpfiles-setup.service systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service; do ln -sfn /dev/null /run/systemd/system/$n; done
+exec env -i container=other PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 /lib/systemd/systemd --unit=basic.target --log-target=console --show-status=no
+SH
+cat > $W/start-systemd.sh <<'SH'
+#!/bin/bash
+W=/home/user/w
+mkdir -p /sys/fs/cgroup/unified/bench
+( echo $BASHPID > /sys/fs/cgroup/unified/bench/cgroup.procs
+  exec setsid unshare --mount --pid --cgroup --ipc --fork bash $W/boot.sh ) >$W/systemd.log 2>&1 </dev/null &
+SH
+cat > $W/inside <<'SH'
+#!/bin/bash
+# root command inside the systemd namespaces
+P=$(pgrep -f '^/lib/systemd/systemd --unit=basic.target' | head -1)
+mkdir -p /sys/fs/cgroup/unified/bench/harness; echo $$ > /sys/fs/cgroup/unified/bench/harness/cgroup.procs
+exec nsenter -t "$P" -m -p -C -i "$@"
+SH
+cat > $W/as-bench <<SH
+#!/bin/bash
+exec $W/inside setpriv --reuid=$U --regid=$G --init-groups env -i HOME=/home/bench USER=bench LOGNAME=bench SHELL=/bin/bash \\
+ LANG=C.UTF-8 PATH=$W/bin:/opt/node22/bin:/usr/bin:/bin:/usr/sbin:/sbin XDG_RUNTIME_DIR=$RT DBUS_SESSION_BUS_ADDRESS=unix:path=$RT/bus \\
+ GALE_CHROME=/opt/pw-browsers/chromium_headless_shell NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt "\$@"
+SH
+chmod 755 $W/boot.sh $W/start-systemd.sh $W/inside $W/as-bench
+```
+
+4. Start it and check it. The last command must print nothing, which means the port is free.
+
+```sh
+bash setup-bench.sh
+chown -R bench:bench s greybeard-ale-public phoenix_nest_mars
+./start-systemd.sh; sleep 5
+./inside systemctl start user@$(id -u bench).service
+./as-bench systemd-run --user --collect --quiet --wait true && echo user manager ok
+lsof -nP -iTCP:4101 -sTCP:LISTEN
+```
+
+5. Run each case with its own log. Use absolute paths, because `as-bench` changes the working directory. Copy `s/station/local/test-results/T1/last.json` after each case, because the next case overwrites it.
+
+```sh
+mkdir -p logs
+./as-bench bash /home/user/w/idx/suite-harness.sh /home/user/w/s preflight t1:stand
+./as-bench bash /home/user/w/idx/suite-harness.sh /home/user/w/s run t1:stand > logs/t1-stand.log 2>&1; echo $?
+```
+
+## Not tested
+
+- `t1:station-tables` is left out by instruction.
+- Nothing here is a hardware or on-air result. MELPe was not present.
