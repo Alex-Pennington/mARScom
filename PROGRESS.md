@@ -34,10 +34,10 @@ Session: pool job `marscom-audit-1222-e3d7` (mARScom index audit, triage and Tra
 
 - Alex rules on port 4101. Then the T1 stand cases rerun for base and a1–a4.
 - Finish a1–a4 and compare each against base.
-- File the unit:radio test_week_rollover failure and the e2e/tuner-sim.ts fixed `<repo>/.tmp` socket-path bug. Not filed yet: both await the a1–a4 comparison.
+- Fix station #57 (unit:radio test_week_rollover fails on main) and station #58 (tuner tests overflow the AF_UNIX path in deep checkouts).
 - Station #41's root cause needs Har's 2026-12-19 journal.
 - A5–A10 are not started. Run at most 2 pool workers at a time.
-- Filed this session: station #52 (harness_targets coverage), station #55 (eng_direct service names), greybeard-claude-workspace #109 (/handoff from a worktree).
+- Filed this session: station #52 (harness_targets coverage), station #55 (eng_direct service names), greybeard-claude-workspace #109 (/handoff from a worktree), station #57, station #58.
 
 ### Sessions started
 
