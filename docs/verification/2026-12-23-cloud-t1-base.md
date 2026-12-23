@@ -41,8 +41,8 @@ Cases run one at a time: T0 and T1 share one test slot, and the stands share por
 | `unit:rx` | **FAIL** | 380 s | `test_decode_unit_survives_a_restart_and_is_not_started_twice`: `memory.max`, `memory.high`, `cpu.idle` are `None`. This machine: no cgroup v2 memory or cpu controller. See Findings. |
 | `unit:radio` | **FAIL** | 190 s | `test_week_rollover`: the returned path is the real path of the `/proc/<pid>/fd` alias that the test expects. Test and harness mismatch. See Findings. |
 | `unit:controller-layers` | PASS | 12 s | - |
-| `unit:harness` | running | - | - |
-| `unit:5066` | queued | - | - |
+| `unit:harness` | PASS | 72 s | - |
+| `unit:5066` | running | - | - |
 | `unit:core-services` | queued | - | - |
 | `t1:appa-tx` | queued | - | - |
 | `t1:wid0-poor` | queued | - | - |
