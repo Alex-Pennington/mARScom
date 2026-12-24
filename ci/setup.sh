@@ -21,6 +21,7 @@ SH
 sudo chmod 755 /usr/local/bin/as-bench
 sudo mkdir -p /home/bench/w/logs /home/bench/w/units
 sudo cp -a "$GITHUB_WORKSPACE" /home/bench/w/idx
+sudo cp -a "$GITHUB_WORKSPACE/ci" /home/bench/w/ci
 sudo chown -R bench:bench /home/bench/w
 cd /home/bench
 as-bench systemd-run --user --collect --quiet --wait true

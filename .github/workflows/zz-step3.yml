@@ -61,7 +61,7 @@ jobs:
           cd /home/bench/w/s/station/apps/gale-web 2>/dev/null || cd /home/bench
           sudo npx --yes playwright@latest install-deps chromium >/dev/null
       - name: Cases
-        run: cd /home/bench && as-bench bash /home/bench/w/idx/ci/bench.sh ${{ matrix.kind }} ${{ matrix.cases }}
+        run: cd /home/bench && as-bench bash /home/bench/w/ci/bench.sh ${{ matrix.kind }} ${{ matrix.cases }}
       - name: Collect
         if: always()
         run: sudo tar -C /home/bench/w -czf logs.tgz logs units s/station/local/test-results
