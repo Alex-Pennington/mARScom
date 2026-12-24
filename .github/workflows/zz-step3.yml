@@ -54,17 +54,17 @@ jobs:
         with:
           node-version: '22'
       - run: bash ci/setup.sh
-      - run: cd /home/bench && as-bench env PAIR=${{ matrix.pair || 'new' }} bash /home/bench/w/idx/ci/bench-assemble.sh
+      - run: cd /home/bench && as-bench env PAIR=${{ matrix.pair || 'new' }} bash /home/work/w/idx/ci/bench-assemble.sh
       - name: Browser system packages
         if: matrix.kind == 'web'
         run: |
-          cd /home/bench/w/s/station/apps/gale-web 2>/dev/null || cd /home/bench
+          cd /home/work/w/s/station/apps/gale-web 2>/dev/null || cd /home/bench
           sudo npx --yes playwright@latest install-deps chromium >/dev/null
       - name: Cases
-        run: cd /home/bench && as-bench systemd-run --user --pipe --wait --collect --quiet --setenv=PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin --setenv=LANG=C.UTF-8 --setenv=PAIR=${{ matrix.pair || 'new' }} bash /home/bench/w/ci/bench.sh ${{ matrix.kind }} ${{ matrix.cases }}
+        run: ssh -i "$HOME/bench_key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=30 bench@localhost "umask 022; PAIR=${{ matrix.pair || 'new' }} bash /home/work/w/ci/bench.sh ${{ matrix.kind }} ${{ matrix.cases }}"
       - name: Collect
         if: always()
-        run: cd /home/bench/w && { sudo find logs units s/station/local/test-results -type f; sudo find s/station/.t/tmp -type f -name '*.log'; } | sudo tar -czf "$GITHUB_WORKSPACE/logs.tgz" -T -
+        run: cd /home/work/w && { sudo find logs units s/station/local/test-results -type f; sudo find s/station/.t/tmp -type f -name '*.log'; } | sudo tar -czf "$GITHUB_WORKSPACE/logs.tgz" -T -
       - uses: actions/upload-artifact@v4
         if: always()
         with:

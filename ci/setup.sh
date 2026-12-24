@@ -1,5 +1,5 @@
 #!/bin/bash
-# Temporary: a non-root bench user with a user systemd manager, and the assembled new pair in /home/bench/w/s.
+# Temporary: a non-root bench user with a user systemd manager, and the assembled new pair in /home/work/w/s.
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 sudo apt-get update -qq >/dev/null
@@ -19,14 +19,22 @@ exec sudo runuser -u bench -- env -i HOME=/home/bench USER=bench LOGNAME=bench S
   DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$U/bus "\$@"
 SH
 sudo chmod 755 /usr/local/bin/as-bench
-sudo mkdir -p /home/bench/w/logs /home/bench/w/units
-sudo cp -a "$GITHUB_WORKSPACE" /home/bench/w/idx
-sudo cp -a "$GITHUB_WORKSPACE/ci" /home/bench/w/ci
-sudo chown -R bench:bench /home/bench/w
-echo "--- ACLs before"; getfacl -p /home /home/bench /home/bench/w 2>&1 || true
+sudo mkdir -p /home/work/w/logs /home/work/w/units
+sudo chmod 755 /home/work
+sudo cp -a "$GITHUB_WORKSPACE" /home/work/w/idx
+sudo cp -a "$GITHUB_WORKSPACE/ci" /home/work/w/ci
+sudo chown -R bench:bench /home/work/w
+echo "--- ACLs before"; getfacl -p /home /home/bench /home/work/w 2>&1 || true
 sudo setfacl -b -k /home
 sudo setfacl -R -b -k /home/bench
 sudo chmod 755 /home/bench
-echo "--- ACLs after"; getfacl -p /home /home/bench /home/bench/w 2>&1 || true
+echo "--- ACLs after"; getfacl -p /home /home/bench /home/work/w 2>&1 || true
 cd /home/bench
 as-bench systemd-run --user --collect --quiet --wait true
+# A real login session for the cases, as on a host one logs in to.
+sudo systemctl start ssh
+ssh-keygen -q -t ed25519 -N '' -f "$HOME/bench_key"
+sudo install -d -m 700 -o bench -g bench /home/bench/.ssh
+sudo install -m 600 -o bench -g bench "$HOME/bench_key.pub" /home/bench/.ssh/authorized_keys
+ssh -i "$HOME/bench_key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null bench@localhost \
+    'id; echo XDG=$XDG_RUNTIME_DIR DBUS=$DBUS_SESSION_BUS_ADDRESS; cat /proc/self/cgroup; umask; systemctl --user is-system-running'

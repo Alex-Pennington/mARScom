@@ -1,7 +1,7 @@
 #!/bin/bash
 # Temporary, runs as bench.
 set -euo pipefail
-W=/home/bench/w
+W=/home/work/w
 echo "umask was $(umask)"; umask 022
 if [[ ${PAIR:-new} == old ]]; then
     git -C $W/idx fetch -q --depth=1 origin 0e9e9cd69bc8f015a309be52643d380deb2f39f1

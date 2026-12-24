@@ -1,6 +1,6 @@
 #!/bin/bash
 # Temporary, runs as bench: bench.sh KIND CASE... One line per finished case.
-W=/home/bench/w
+W=/home/work/w
 S=$W/s/station
 cd $W
 umask 022
