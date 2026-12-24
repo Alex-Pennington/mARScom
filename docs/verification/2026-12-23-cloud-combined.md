@@ -2,7 +2,7 @@
 
 Verification only. No product code, test or limit was changed. No radio, station or on-air test was involved.
 
-**Status: COMPLETE. All 11 cases of this worker are finished. The other 13 cases are in `verify/cloud-combined2-1223`.****
+**Status: COMPLETE. All 11 cases of this worker are finished. The other 13 cases are in `verify/cloud-combined2-1223`.**
 
 ## Inputs
 
