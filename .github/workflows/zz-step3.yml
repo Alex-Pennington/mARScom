@@ -38,6 +38,7 @@ jobs:
         run: echo "jobs=$(jq -c . ci/jobs.json)" >> "$GITHUB_OUTPUT"
   test:
     needs: plan
+    if: needs.plan.outputs.jobs != '[]'
     strategy:
       fail-fast: false
       matrix:
