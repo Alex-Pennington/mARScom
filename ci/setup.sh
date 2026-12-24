@@ -5,7 +5,7 @@ export DEBIAN_FRONTEND=noninteractive
 sudo apt-get update -qq >/dev/null
 sudo apt-get install -y -qq cmake g++ make git libsqlite3-dev libssl-dev zlib1g-dev libexpat1-dev pkg-config \
     shellcheck rsync openssh-server openssh-client iproute2 procps gpgv dbus-user-session lsof flac libsndfile1 \
-    cloud-init python3-numpy python3-scipy python3-serial python3-jsonschema >/dev/null
+    acl cloud-init python3-numpy python3-scipy python3-serial python3-jsonschema >/dev/null
 sudo ip route replace 239.192.85.0/24 dev lo
 for t in node npm npx; do sudo ln -sfn "$(command -v $t)" /usr/local/bin/$t; done
 sudo useradd -m -U -s /bin/bash bench
@@ -23,5 +23,9 @@ sudo mkdir -p /home/bench/w/logs /home/bench/w/units
 sudo cp -a "$GITHUB_WORKSPACE" /home/bench/w/idx
 sudo cp -a "$GITHUB_WORKSPACE/ci" /home/bench/w/ci
 sudo chown -R bench:bench /home/bench/w
+echo "--- ACLs before"; getfacl -p /home /home/bench /home/bench/w 2>&1 || true
+sudo setfacl -b -k /home
+sudo setfacl -R -b -k /home/bench
+echo "--- ACLs after"; getfacl -p /home /home/bench /home/bench/w 2>&1 || true
 cd /home/bench
 as-bench systemd-run --user --collect --quiet --wait true
