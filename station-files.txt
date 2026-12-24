@@ -810,8 +810,11 @@ web src/screens/decode.test.tsx apps/gale-web/src/screens/decode.test.tsx
 web src/screens/decode.ts apps/gale-web/src/screens/decode.ts
 web src/screens/gale-key.test.tsx apps/gale-web/src/screens/gale-key.test.tsx
 web src/screens/guide/Guide.tsx apps/gale-web/src/screens/guide/Guide.tsx
+web src/screens/guide/guide-served.test.tsx apps/gale-web/src/screens/guide/guide-served.test.tsx
 web src/screens/guide/guide.test.tsx apps/gale-web/src/screens/guide/guide.test.tsx
 web src/screens/guide/pages.test.ts apps/gale-web/src/screens/guide/pages.test.ts
+web src/screens/guide/served.test.ts apps/gale-web/src/screens/guide/served.test.ts
+web src/screens/guide/served.ts apps/gale-web/src/screens/guide/served.ts
 web src/screens/main/link.test.tsx apps/gale-web/src/screens/main/link.test.tsx
 web src/screens/main/link.ts apps/gale-web/src/screens/main/link.ts
 web src/screens/msg/MsgList.tsx apps/gale-web/src/screens/msg/MsgList.tsx
@@ -831,6 +834,7 @@ web src/screens/resends/Resends.tsx apps/gale-web/src/screens/resends/Resends.ts
 web src/screens/resends/acts.ts apps/gale-web/src/screens/resends/acts.ts
 web src/screens/settings/acts.ts apps/gale-web/src/screens/settings/acts.ts
 web src/screens/settings/practice-emcon.test.tsx apps/gale-web/src/screens/settings/practice-emcon.test.tsx
+web src/screens/settings/practice-words.test.tsx apps/gale-web/src/screens/settings/practice-words.test.tsx
 web src/screens/settings/practice.ts apps/gale-web/src/screens/settings/practice.ts
 web src/screens/settings/settings.test.tsx apps/gale-web/src/screens/settings/settings.test.tsx
 web src/screens/settings/ui7-keys-settings.test.tsx apps/gale-web/src/screens/settings/ui7-keys-settings.test.tsx
