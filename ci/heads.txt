@@ -1,11 +1,11 @@
 # Heads under test: "repo ref", ref = a branch or a full commit of mARScom-<repo>, or several joined
 # with + and merged in order inside the run (no branch is written).
 # A repo not listed keeps the index pin. A second run is one edit here (and a push).
-web feat/remove-classic
+web feat/remove-classic+fix/emcon-practice-warning
 apps feat/guide-port-13
 contracts feat/guide-digests
 station main+fix/no-classic
-network main
+network fix/tuner-page-test
 link main
 modem main
 audit main
