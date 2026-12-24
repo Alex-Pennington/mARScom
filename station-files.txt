@@ -665,3 +665,8 @@ web operator/docs/ui-review/keymap.json docs/ui-review/keymap.json
 web operator/docs/ui-review/keymap.md docs/ui-review/keymap.md
 web operator/docs/ui-review/simplecase.json docs/ui-review/simplecase.json
 web operator/docs/ui-review/simplecase.md docs/ui-review/simplecase.md
+modem third_party/m110-modem/test/rx/reencode_serial.py third_party/m110-modem/test/rx/reencode_serial.py
+modem tests/test_reencode_serial.py tests/test_reencode_serial.py
+modem tests/bench_reencode_serial.py tests/bench_reencode_serial.py
+station tests/test_content_serial.py tests/test_content_serial.py
+station verification/qualify_bigbrain.py verification/qualify_bigbrain.py
