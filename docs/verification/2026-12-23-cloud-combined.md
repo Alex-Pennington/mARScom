@@ -2,7 +2,7 @@
 
 Verification only. No product code, test or limit was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 3 of 11 cases finished. "Queued" and "running" are not results.**
+**Status: IN PROGRESS, 4 of 11 cases finished. "Queued" and "running" are not results.**
 
 ## Inputs
 
@@ -69,8 +69,8 @@ Cases run one at a time, `unit:rx` first. The coordinator moved the last 13 case
 | `unit:rx` | **FAIL** | 384 s | no, known | `test_decode_unit_survives_a_restart_and_is_not_started_twice`: `memory.max`, `memory.high`, `cpu.idle` are `None`. Same as base: this machine has no cgroup v2 memory or CPU controller. |
 | `t1:stand` | PASS | 1116 s | - | - |
 | `t1:aqc` | **FAIL** | 3000 s | no, known | `B's message to A and A's receipt, every burst on QAF1`, in the second AQC pass. Same as base. |
-| `t1:groundzero` | running | - | - | - |
-| `t1:payload-modes` | queued | - | - | - |
+| `t1:groundzero` | PASS | 474 s | - | - |
+| `t1:payload-modes` | running | - | - | - |
 | `t1:wwv-clock` | queued | - | - | - |
 | `t1:standing-routing` | queued | - | - | - |
 | `t1:emcon` | queued | - | - | - |
