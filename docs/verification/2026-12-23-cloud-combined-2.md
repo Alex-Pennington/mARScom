@@ -2,7 +2,7 @@
 
 Verification only. No product code, test, limit, pin or candidate was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 7 of 13 cases finished. "Queued", "running" and "pending" are not results.**
+**Status: IN PROGRESS, 8 of 13 cases finished. "Queued", "running" and "pending" are not results.**
 
 The first half (`unit:rx` and the `t1` cases up to `t1:idle-cpu`) runs on another machine, see PR #30.
 
@@ -38,8 +38,8 @@ Cases run one at a time through `suite-harness.sh <dir> run <case>`, each with i
 | `unit:core-services` | PASS | 295 s | - | - |
 | `unit:5066` | PASS | 969 s | - | - |
 | `t0:unit-tests` | PASS | 109 s | - | - |
-| `t0:stub-e2e` | running | - | - | - |
-| `t1:appa-tx` | queued | - | - | - |
+| `t0:stub-e2e` | PASS | 302 s | - | - |
+| `t1:appa-tx` | running | - | - | - |
 | `t1:wid0-poor` | queued | - | - | - |
 | `t1:110d-channel` | queued | - | - | - |
 | `t1:power` | queued | - | - | - |
