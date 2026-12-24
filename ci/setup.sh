@@ -26,6 +26,7 @@ sudo chown -R bench:bench /home/bench/w
 echo "--- ACLs before"; getfacl -p /home /home/bench /home/bench/w 2>&1 || true
 sudo setfacl -b -k /home
 sudo setfacl -R -b -k /home/bench
+sudo chmod 755 /home/bench
 echo "--- ACLs after"; getfacl -p /home /home/bench /home/bench/w 2>&1 || true
 cd /home/bench
 as-bench systemd-run --user --collect --quiet --wait true
