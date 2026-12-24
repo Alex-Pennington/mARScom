@@ -2,7 +2,7 @@
 
 Verification only. No product code, test or limit was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 2 of 24 cases finished. "Queued" and "running" are not results.**
+**Status: IN PROGRESS, 2 of 11 cases finished. "Queued" and "running" are not results.**
 
 ## Inputs
 
@@ -62,7 +62,7 @@ Cloud VM, 4 CPUs (Intel Xeon, 2.30 GHz), 16087 MiB RAM, no swap. Ubuntu 24.04.5,
 
 ## Results
 
-Cases run one at a time, `unit:rx` first. Time is the wall time of the whole harness call. "Known" means the same failure as on base in PR #29, which is not rerun.
+Cases run one at a time, `unit:rx` first. The coordinator moved the last 13 cases to a second worker on its own machine, on the same candidate. Time is the wall time of the whole harness call. "Known" means the same failure as on base in PR #29, which is not rerun.
 
 | Case | Result | Time | Rerun | First error |
 |---|---|---|---|---|
@@ -77,19 +77,19 @@ Cases run one at a time, `unit:rx` first. Time is the wall time of the whole har
 | `t1:frontend` | queued | - | - | - |
 | `t1:lqa` | queued | - | - | - |
 | `t1:idle-cpu` | queued | - | - | - |
-| `t0:unit-tests` | queued | - | - | - |
-| `t0:stub-e2e` | queued | - | - | - |
-| `unit:radio` | queued | - | - | - |
-| `unit:controller-layers` | queued | - | - | - |
-| `unit:harness` | queued | - | - | - |
-| `unit:kiosk` | queued | - | - | - |
-| `unit:5066` | queued | - | - | - |
-| `unit:core-services` | queued | - | - | - |
-| `t1:appa-tx` | queued | - | - | - |
-| `t1:wid0-poor` | queued | - | - | - |
-| `t1:110d-channel` | queued | - | - | - |
-| `t1:power` | queued | - | - | - |
-| `t1:tuner` | queued | - | - | - |
+| `t0:unit-tests` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
+| `t0:stub-e2e` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
+| `unit:radio` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
+| `unit:controller-layers` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
+| `unit:harness` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
+| `unit:kiosk` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
+| `unit:5066` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
+| `unit:core-services` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
+| `t1:appa-tx` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
+| `t1:wid0-poor` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
+| `t1:110d-channel` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
+| `t1:power` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
+| `t1:tuner` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
 
 `t1:110d-full` is not run here, on the coordinator's instruction: the full MIL-STD-188-110 conformance pass on the x86 cluster covers this modem code, 182 of 182 results at pin 62 (mARScom-modem issue #2), merged to main as `60b761e`.
 
