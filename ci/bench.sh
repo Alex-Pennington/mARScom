@@ -51,6 +51,7 @@ for c in "$@"; do
     summary-page-without-cluster)
         in_station "$c" env -u GREYBEARD_PI_CLUSTER python3 -IB conformance/test_summary_page.py ;;
     test_harness.py) mkdir -p $S/.t/tmp; in_station "$c" env TMPDIR=$S/.t/tmp python3 -I tests/test_harness.py -v ;;
+    content-check-v) mkdir -p $S/.t/tmp; in_station "$c" env TMPDIR=$S/.t/tmp python3 -I tests/test_content_check.py -v; cat "$W/logs/$c.log" ;;
     real-decoders)
         in_station qualify_bigbrain python3 -IB verification/qualify_bigbrain.py --modem $W/s/mARScom-modem \
             --link $W/s/mARScom-link --work $W/q --report $W/logs/qualify-report.json

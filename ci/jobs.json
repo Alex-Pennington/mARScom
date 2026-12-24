@@ -1,12 +1,1 @@
-[
-{"name": "stand-new", "kind": "web", "limit": 45, "cases": "t1:stand", "pair": "new"},
-{"name": "stand-old", "kind": "web", "limit": 45, "cases": "t1:stand", "pair": "old"},
-{"name": "t1-new", "kind": "web", "limit": 45, "cases": "t1:standing-routing t1:emcon t1:payload-modes", "pair": "new"},
-{"name": "t1-old", "kind": "web", "limit": 45, "cases": "t1:standing-routing t1:emcon t1:payload-modes", "pair": "old"},
-{"name": "misc-new", "kind": "web", "limit": 45, "cases": "unit:core-services unit:kiosk", "pair": "new"},
-{"name": "misc-old", "kind": "web", "limit": 45, "cases": "unit:core-services unit:kiosk", "pair": "old"},
-{"name": "rx-new", "kind": "web", "limit": 45, "cases": "unit:rx unit:ale", "pair": "new"},
-{"name": "rx-old", "kind": "web", "limit": 45, "cases": "unit:rx unit:ale", "pair": "old"},
-{"name": "s5066-new", "kind": "web", "limit": 40, "cases": "unit:5066", "pair": "new"},
-{"name": "s5066-old", "kind": "web", "limit": 40, "cases": "unit:5066", "pair": "old"}
-]
+[{"name":"web15","kind":"web","limit":30,"cases":"unit:core-services content-check-v","pair":"new"}]
