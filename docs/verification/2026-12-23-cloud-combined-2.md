@@ -2,7 +2,7 @@
 
 Verification only. No product code, test, limit, pin or candidate was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 4 of 13 cases finished. "Queued", "running" and "pending" are not results.**
+**Status: IN PROGRESS, 5 of 13 cases finished. "Queued", "running" and "pending" are not results.**
 
 The first half (`unit:rx` and the `t1` cases up to `t1:idle-cpu`) runs on another machine, see PR #30.
 
@@ -23,7 +23,7 @@ The first half (`unit:rx` and the `t1` cases up to `t1:idle-cpu`) runs on anothe
 
 Cloud VM, 4 CPUs (Intel Xeon, 2.10 GHz), 16087 MiB RAM, no swap. Ubuntu 24.04.5, kernel 6.18.44. Python 3.12.3, NumPy 1.26.4, SciPy 1.11.4, pyserial 3.5, Node 22.24.0, Chromium headless shell 159.0.8154.112. PRs #29 and #30 report the same machine with a 2.30 GHz CPU, so times are not exactly comparable.
 
-The setup is the one in the report of PR #29, script unchanged, with `openssh-client` also installed. The real systemd runs in its own namespaces. The station names do not resolve on this machine, and no station was connected to.
+The setup is the one in the report of PR #29, script unchanged, with `openssh-client` also installed. The Python module `cloudinit` was added after `unit:core-services`, see `unit:kiosk` under Findings. The real systemd runs in its own namespaces. The station names do not resolve on this machine, and no station was connected to.
 
 ## Results
 
@@ -34,9 +34,9 @@ Cases run one at a time through `suite-harness.sh <dir> run <case>`, each with i
 | `unit:radio` | **FAIL** | 228 s | no, known | `test_week_rollover` in `tests/test_slot_boundaries.py:27`: the code returns the real path, the test expects its `/proc/<pid>/fd` alias. Same as base. |
 | `unit:controller-layers` | PASS | 13 s | - | - |
 | `unit:harness` | PASS | 94 s | - | - |
-| `unit:kiosk` | **FAIL** | 26 s | pending | `test_cloud_init_takes_it_as_a_vendor_shell_script` in `tests/test_tester_card.py:352`: `ModuleNotFoundError: No module named 'cloudinit'` |
-| `unit:core-services` | running | - | - | - |
-| `unit:5066` | queued | - | - | - |
+| `unit:kiosk` | **FAIL** | 26 s | PASS, 25 s | `test_cloud_init_takes_it_as_a_vendor_shell_script` in `tests/test_tester_card.py:352`: `ModuleNotFoundError: No module named 'cloudinit'` |
+| `unit:core-services` | PASS | 295 s | - | - |
+| `unit:5066` | running | - | - | - |
 | `t0:unit-tests` | queued | - | - | - |
 | `t0:stub-e2e` | queued | - | - | - |
 | `t1:appa-tx` | queued | - | - | - |
@@ -50,6 +50,40 @@ Cases run one at a time through `suite-harness.sh <dir> run <case>`, each with i
 ### `unit:radio`: exactly the known base failure
 
 All 19 test files of the case ran, and the harness names every file that fails. Only `tests/test_slot_boundaries.py` did, with one of its two tests: `test_week_rollover`, line 27. The returned tuple and the expected tuple differ only in the directory: `/home/user/w/s/station/.t/tmp/...` against the harness alias `/proc/229/fd/3/...` of the same directory. The slot and the time are equal. PR #29 explains the cause: a mismatch between a test and the harness, not the machine and not a merge. Not rerun, by instruction.
+
+### `unit:kiosk`: the machine, not a test and not a merge
+
+The first run failed in one of the 8 test files. `tests/test_tester_card.py` ran 97 tests with one error: `test_cloud_init_takes_it_as_a_vendor_shell_script` imports `cloudinit`, and this image does not have that Python module. The test file is byte-identical on `cand/1222-base`, so no merge brought this in.
+
+For the rerun, on the coordinator's instruction and between two cases, the `cloudinit` module was made importable. Only the module directory was copied out of the Ubuntu package `cloud-init` 26.2-0ubuntu1~24.04.3, and its Python library dependencies were installed. The package itself was not installed: there is no cloud-init unit file on the machine, and no cloud-init service was enabled or run. The queue was held while this was done, and no running case was disturbed.
+
+The rerun passed. Nothing still failed, so the case was not run on `cand/1222-base`. Its base result is therefore still unknown.
+
+| Test file | First run | Rerun | Tests in the rerun |
+|---|---|---|---|
+| `tests/test_kiosk_walk.py` | PASS | PASS | 32 |
+| `tests/test_ui_sheet.py` | PASS | PASS | 32 |
+| `tests/test_ui_untag.py` | PASS | PASS | 4 |
+| `tests/test_eng_direct.py` | PASS | PASS | 122 |
+| `tests/test_eng_gates.py` | PASS | PASS | 39 |
+| `tests/test_eng_takeover.py` | PASS | PASS | 62 |
+| `tests/test_tester_card.py` | **FAIL**, 1 error in 97 | PASS | 97 |
+| `tests/test_install_gale_kiosk.py` | PASS | PASS | 2 |
+
+No test was skipped in the rerun.
+
+The e11 tests in `tests/test_eng_direct.py` (class `E11`, Station PR #59) all passed. The file prints dots and not test names, so this is read from its result: 122 tests run, no failure, no skip.
+
+| e11 test | On `cand/1222-base` | Result |
+|---|---|---|
+| `test_e11_decodes_with_the_m110a_rx_of_the_station_s_layout` | absent, new here | PASS |
+| `test_e11_refuses_before_any_key_when_neither_layout_has_m110a_rx` | absent, new here | PASS |
+| `test_a_mode_passes_only_on_the_payload_sent` | present | PASS |
+| `test_eom_alone_or_nothing_decoded_does_not_pass` | present | PASS |
+| `test_the_decoder_runs_with_its_temp_files_in_the_job_scratch` | present | PASS |
+| `test_quality_text` | present | PASS |
+
+The setup in PR #29 does not name this module, because the case was not run there. A worker that runs `unit:kiosk` needs it.
 
 ## Not tested
 
