@@ -2,7 +2,7 @@
 
 Verification only. No product code, test, limit, pin or candidate was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 5 of 13 cases finished. "Queued", "running" and "pending" are not results.**
+**Status: IN PROGRESS, 6 of 13 cases finished. "Queued", "running" and "pending" are not results.**
 
 The first half (`unit:rx` and the `t1` cases up to `t1:idle-cpu`) runs on another machine, see PR #30.
 
@@ -36,8 +36,8 @@ Cases run one at a time through `suite-harness.sh <dir> run <case>`, each with i
 | `unit:harness` | PASS | 94 s | - | - |
 | `unit:kiosk` | **FAIL** | 26 s | PASS, 25 s | `test_cloud_init_takes_it_as_a_vendor_shell_script` in `tests/test_tester_card.py:352`: `ModuleNotFoundError: No module named 'cloudinit'` |
 | `unit:core-services` | PASS | 295 s | - | - |
-| `unit:5066` | running | - | - | - |
-| `t0:unit-tests` | queued | - | - | - |
+| `unit:5066` | PASS | 969 s | - | - |
+| `t0:unit-tests` | running | - | - | - |
 | `t0:stub-e2e` | queued | - | - | - |
 | `t1:appa-tx` | queued | - | - | - |
 | `t1:wid0-poor` | queued | - | - | - |
