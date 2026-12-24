@@ -26,7 +26,8 @@ sudo cp -a "$GITHUB_WORKSPACE/ci" /home/work/w/ci
 sudo chown -R bench:bench /home/work/w
 echo "--- ACLs before"; getfacl -p /home /home/bench /home/work/w 2>&1 || true
 sudo setfacl -b -k /home
-sudo setfacl -R -b -k /home/bench
+sudo setfacl -R -b -k /home/bench /home/work
+sudo chmod 755 /home/work /home/work/w
 sudo chmod 755 /home/bench
 echo "--- ACLs after"; getfacl -p /home /home/bench /home/work/w 2>&1 || true
 cd /home/bench
