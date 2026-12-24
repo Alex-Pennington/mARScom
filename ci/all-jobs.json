@@ -12,5 +12,9 @@
 {"name": "ctest", "kind": "plain", "limit": 75, "cases": "ctest-station ctest-core"},
 {"name": "t1-modem", "kind": "web", "limit": 40, "cases": "t1:appa-tx t1:wid0-poor t1:110d-channel t1:payload-modes"},
 {"name": "t1-stand", "kind": "web", "limit": 45, "cases": "t1:stand"},
-{"name": "t1-rx", "kind": "web", "limit": 45, "cases": "t1:pair t1:standing-routing t1:emcon t1:idle-cpu"}
+{"name": "t1-rx", "kind": "web", "limit": 45, "cases": "t1:pair t1:standing-routing t1:emcon t1:idle-cpu"},
+{"name": "gate", "kind": "plain", "limit": 20, "cases": "contracts-gate"},
+{"name": "station-legs", "kind": "web", "limit": 45, "cases": "station-legs"},
+{"name": "browser-pair", "kind": "web", "limit": 40, "cases": "pair fresh roundtrip-both-ways"},
+{"name": "browser-roundtrip", "kind": "web", "limit": 60, "cases": "roundtrip-all"}
 ]

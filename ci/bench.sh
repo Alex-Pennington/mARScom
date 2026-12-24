@@ -38,8 +38,51 @@ web() {
 touch logs/.mark
 kind=$1; shift
 [[ $kind == web ]] && web
+core_build() {
+    run "browser core build" bash -c "cmake -S $W/s/station-core/P/src/appliance-core -B $W/core -DCMAKE_BUILD_TYPE=Release && cmake --build $W/core -j4 --target appliance-core"
+}
+# The pinned Web checkout itself, with its own build: the pair, first-start and round-trip runs.
+webrun() {
+    [[ -d $W/webrun ]] && return
+    cp -a $W/s/mARScom-web $W/webrun
+    (cd $W/webrun && npm ci --no-audit --no-fund > $W/logs/webrun-npm.log 2>&1 &&
+        npx playwright install chromium > $W/logs/webrun-browser.log 2>&1 &&
+        npm run build > $W/logs/webrun-build.log 2>&1) || { tail -30 $W/logs/webrun-*.log; exit 1; }
+    git -C $W/webrun log -1 --format='CASE web under test %H'
+    core_build
+}
+browser() {  # label, browser.py arguments after the tables
+    local label=$1 log=$W/logs/browser-$1.log rc s=$SECONDS
+    shift
+    webrun
+    (cd $W/webrun && python3 -B verification/browser.py $W/core/appliance-core \
+        $W/s/station-core/P/src/appliance-core/tests/fixtures/services "$@") > $log 2>&1
+    rc=$?
+    echo "CASE browser $label rc=$rc $((SECONDS - s))s"
+    grep -aE '^\s+(ok|x|-|✓|✘)\s+[0-9]+ |^\s+[0-9]+ (passed|failed|skipped|flaky|did not run)' $log | cut -c1-240 | sed 's/^/    | /'
+    ((rc)) && { echo "::group::failures of $label"; grep -aA30 -E '^\s+[0-9]+\) ' $log | head -700; echo '::endgroup::'; }
+    mkdir -p $W/logs/results-$label && cp -a $W/webrun/test-results/. $W/logs/results-$label/ 2>/dev/null
+    return 0
+}
 for c in "$@"; do
     case $c in
+    contracts-gate)
+        run "contracts gate" bash -c "cd $W/s && python3 -B mARScom-contracts/check.py station station-core/P"
+        run "contracts unit tests" bash -c "cd $W/s/mARScom-contracts && python3 -B -m unittest -v test_contracts test_phase2" ;;
+    station-legs)
+        mkdir -p $S/.t/tmp
+        for t in test_standing_leg test_ale_leg test_emcon_leg; do
+            in_station "station $t" env TMPDIR=$S/.t/tmp python3 -I tests/$t.py -v
+        done ;;
+    pair) browser pair pair ;;
+    fresh) browser fresh fresh ;;
+    roundtrip-both-ways) browser roundtrip-both-ways roundtrip --grep 'round trip both ways' ;;
+    roundtrip-all) browser roundtrip-all roundtrip ;;
+    pictures)
+        webrun
+        /bin/cp -f $W/ci/pictures.spec.ts $W/webrun/e2e-real/zz-pictures.spec.ts
+        browser pictures pair --grep 'zz pictures'
+        grep -aA80 -E '^--- ' $W/logs/browser-pictures.log | head -500 ;;
     ctest-station|ctest-core)
         src=$S; [[ $c == ctest-core ]] && src=$W/s/station-core/P/src/appliance-core
         run "$c configure and build" bash -c "cmake -S $src -B $W/$c -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release && cmake --build $W/$c -j4"
