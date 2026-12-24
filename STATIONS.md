@@ -1,6 +1,6 @@
 # mARScom station release and test harness
 
-[Bench coordination in issue 1](https://github.com/Alex-Pennington/mARScom/issues/1) · [Pair receipt](station-candidate.json) · [Owner map](station-files.txt) · [Pinned children](station-pins.txt)
+[Bench coordination in issue 20](https://github.com/Alex-Pennington/mARScom/issues/20) (succeeds [issue 1](https://github.com/Alex-Pennington/mARScom/issues/1)) · [Pair receipt](station-candidate.json) · [Owner map](station-files.txt) · [Pinned children](station-pins.txt)
 
 The index composes and identifies a release. Edit the owning child, review the diff, then refresh the pins and reproduce the pair twice before publishing a new receipt. Never edit generated checkouts. Station owns controller commands, menu, preflight, station tests and the fresh gate. Audit owns cross-layer CI and integration tests. Web owns browser fixtures and walks. Modem, Link, Apps and Contracts supply their own sources and checks. Apps assembles the appliance with Network and Contracts. Historical audit replay uses the frozen Phase 30 recipe.
 
@@ -35,11 +35,11 @@ bash scripts/deploy_station.sh --fresh --dry-run --host har
 
 The suite fresh path reads the receipt and pin digest from mARScom main over HTTPS. It checks both commit IDs, trees, direct parents, tracked cleanliness and the core branch. It refuses mismatches, legacy pins, private switches and a source outside the exact base or target, including the Draws checkout when present. The paired check replaces Saga main ancestry for this fresh path only. Ordinary legacy deployment and ancillary guide and mars-suite sync rules remain separate. A preview reads station state over SSH and can create local logs and bundles. It does not send a payload, prove readiness or run T2.
 
-Gangleri and Har are development stations. Post the build and drift checks, T0 and T1 results, published pair check and both previews in issue 1. Stop on any mismatch. The bench agent owns live work under the operator’s direction, including fresh deployment to both stations followed by choice 6. Keep locks and station interlocks in force. Each host moves separately. Verify both before paired testing. The harness does not require a rollback report.
+Gangleri and Har are development stations. Post the build and drift checks, T0 and T1 results, published pair check and both previews in issue 20. Stop on any mismatch. The bench agent owns live work under the operator’s direction, including fresh deployment to both stations followed by choice 6. Keep locks and station interlocks in force. Each host moves separately. Verify both before paired testing. The harness does not require a rollback report.
 
 ## Issue 3 · Engineering e17
 
-Use the [station runbook](https://github.com/Alex-Pennington/mARScom-station/blob/bce07e44a030e8e9f0281d9fe34abac967adeafa/docs/harness.md#engineering-e17--bidirectional-modem-payloads) in the assembled pair. Only the bench lead operates the station under the existing menu lock and engineering gates. The e17 candidate changed the menu, its wrapper, tests and documentation. It left the appliance source tree unchanged. Coordinate installation and results through [issue 1](https://github.com/Alex-Pennington/mARScom/issues/1).
+Use the [station runbook](https://github.com/Alex-Pennington/mARScom-station/blob/bce07e44a030e8e9f0281d9fe34abac967adeafa/docs/harness.md#engineering-e17--bidirectional-modem-payloads) in the assembled pair. Only the bench lead operates the station under the existing menu lock and engineering gates. The e17 candidate changed the menu, its wrapper, tests and documentation. It left the appliance source tree unchanged. Coordinate installation and results through [issue 20](https://github.com/Alex-Pennington/mARScom/issues/20).
 
 Both directions require the opposite station’s own SDR. Har’s RTP receiver is outside this measurement. Each authorized dummy-load burst passes through gale_tx, eng_gates and the e15 handshake. A mode-specific receiver must recover the entire fresh test marker. No ALE negotiation, link protocol, queue or messaging operation carries it. Use only service-enabled modes. An unavailable receiver, expired budget or gate refusal stops the run. Treat a null result as unmeasured. Do not publish local logs, station identifiers beyond the agreed aliases, or channel details.
 
