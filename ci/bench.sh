@@ -87,6 +87,7 @@ for c in "$@"; do
     patched-modem-pin)
         sed -i "s/^MODEM_PIN = .*/MODEM_PIN = \"$(git -C $W/s/mARScom-modem rev-parse HEAD)\"/" $S/verification/qualify_bigbrain.py
         git -C $S diff --stat
+        git -C $S -c user.name=ci -c user.email=ci@example.invalid commit -qm 'scratch: modem pin' -- verification/qualify_bigbrain.py
         rm -rf $W/q
         in_station "patched qualify_bigbrain" python3 -IB verification/qualify_bigbrain.py --modem $W/s/mARScom-modem \
             --link $W/s/mARScom-link --work $W/q --report $W/logs/qualify-report-patched.json
