@@ -89,3 +89,33 @@ Six files on the child mains stay unmapped because station main's `tools/harness
 
 - The four fix workers verify their fixes against these candidates and run the harness themselves.
 - The six unmapped files need `harness_targets.json` entries on station main. The coordinator files that issue in mARScom-station.
+
+## 2026-12-24 — tyr-lead-ale-public-orchestrator-1224-1532 (off-line decode)
+
+Scope: the off-line decode work handed off by `tyr-lead-ale-public-orchestrator-1224-0227`. Read-only in mARScom-station 3a54d0f, mARScom-modem de37fd2, mARScom-link 1d8ad13 and greybeard-ale 087c7765. No file in any repo changed. The 99-hour test (radioberry) was not touched.
+
+### What changed
+
+- Define the real-time / off-line split from the code. Each modem has one decoder core used by both paths: 110A `ModemRX`, 110D `AppDRx`, Appendix C `decode_baseband`, ALE `Codec/ale_decoder.h`. Real time runs `m110_lan --rx-in - --rx-fast`, `m110d_rx --stream -v`, `appc_rx --stream-48k` and ale-scan/ale-engine. Off-line runs `m110a_rx` whole-message decode with chain voting and an offset search, `m110d_rx --stream --phase-retry`, `appc_rx` on the file, and `ale-rx` hard and soft, all from `gale_rx._decode`.
+- Evaluate the benefit on munin's 4,934 current Gangleri listings (2026-11-26 to 12-22), paired on waveform and SHA-256. 110A: 3,745 decoded by both paths, 5 off-line only, 7 same-burst disagreements, 11 live only; every success at offset 0. Appendix C: 87 decoded by both, 0 off-line only. 110D: 111 off-line only, all in windows with no live event at all; live has never decoded WID 10-12. None verified: the deployed worker had no content check. The worker's live pairing matches on the mode label, which differs between the paths.
+- Alex ruled, in the question dialog: drop off-line decode.
+- munin: stop and disable `gale-recorded-decode@gangleri.timer` (user unit). Code and unit files kept.
+- Gangleri: `gale-rx.conf` sets `decode = no` and `recorded-decode-worker = no`; backup `gale-rx.conf.before-drop-offline-1224` beside it. gale-rx there was already inactive and disabled.
+- Har: no gale-rx unit, config or decoder process (checked through Saga). Nothing changed. munin now holds Har's host key (same key Saga sees for har.local); munin's own key is not authorised on Har.
+- Alex states no station runs today; the machines are in other use.
+
+### Verified
+
+- `systemctl --user is-enabled gale-recorded-decode@gangleri.timer` prints `disabled`; `is-active` prints `inactive`; `pgrep -af recorded_decode` finds no process.
+- On Gangleri, `grep -n -E "^(decode|recorded-decode-worker) " gale-rx.conf` prints `18:recorded-decode-worker = no` and `20:decode = no`.
+- Findings checked by separate review agents against the source and the listings.
+- Token figures: not recorded. `~/claude-doctor/tools/weekly-tokens.py` is absent on munin (`No such file or directory`).
+
+### Sessions started
+
+None. Only in-process subagents (survey and review readers), all finished.
+
+### Next
+
+- mARScom-contracts: `tyr-nodemap-marscom-contracts-orchestrator-1224-0952` holds the ruling and updates `offline/recording-decode.md`. No reply at wrap time.
+- No issues filed: the ruling drops the off-line path, so its defects (mode-label pairing, missing content check, stale deploy) need no fix.
