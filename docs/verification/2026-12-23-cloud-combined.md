@@ -2,7 +2,7 @@
 
 Verification only. No product code, test or limit was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 2 of 11 cases finished. "Queued" and "running" are not results.**
+**Status: IN PROGRESS, 3 of 11 cases finished. "Queued" and "running" are not results.**
 
 ## Inputs
 
@@ -68,8 +68,8 @@ Cases run one at a time, `unit:rx` first. The coordinator moved the last 13 case
 |---|---|---|---|---|
 | `unit:rx` | **FAIL** | 384 s | no, known | `test_decode_unit_survives_a_restart_and_is_not_started_twice`: `memory.max`, `memory.high`, `cpu.idle` are `None`. Same as base: this machine has no cgroup v2 memory or CPU controller. |
 | `t1:stand` | PASS | 1116 s | - | - |
-| `t1:aqc` | running | - | - | - |
-| `t1:groundzero` | queued | - | - | - |
+| `t1:aqc` | **FAIL** | 3000 s | no, known | `B's message to A and A's receipt, every burst on QAF1`, in the second AQC pass. Same as base. |
+| `t1:groundzero` | running | - | - | - |
 | `t1:payload-modes` | queued | - | - | - |
 | `t1:wwv-clock` | queued | - | - | - |
 | `t1:standing-routing` | queued | - | - | - |
@@ -111,3 +111,7 @@ Checked by Git blob ID and file mode, assembled station tree `4d5ad669` against 
 - No `m110-modem` file differs. The three extra files come from the frozen base, in `third_party/m110-modem/excluded_from_git/final review/`: `CODE_REVIEW_SUMMARY.md`, `CRITICAL_PATCH_D1D2_FIX.md` and `mode_detector_FIXED.h`.
 - The Appendix C directory is not identical, for the reason given under "Not in this candidate". The 182 of 182 result is for the modem at `60b761e`. It therefore covers the `m110-modem` code in this candidate, but not its older Appendix C receiver.
 - The 182 of 182 figure is from the coordinator and the title of merge `60b761e`. This session did not read issue #2 or rerun the cluster pass.
+
+### `t1:aqc`: the known second-pass failure
+
+The first AQC pass was good in all three phases, follow-on channel both ways included. Only the two follow-on phases of the second pass failed, first `B calls A`, then `A calls B`, as on base. All other phases of the call passed. PR #29 gives the cause: the `--aqc` path in `tools/agent_walk.py` runs the AQC phase twice in one run directory.
