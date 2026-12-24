@@ -33,7 +33,7 @@ run_abs() {  # like run, with the station checkout as the current directory
 }
 web() {
     (cd $S/apps/gale-web && npm ci --no-audit --no-fund > $W/logs/npm.log 2>&1 &&
-        npx playwright install chromium > $W/logs/browser.log 2>&1) || { tail -30 logs/npm.log logs/browser.log; exit 1; }
+        npx playwright install chromium > $W/logs/browser.log 2>&1) || { tail -n 30 logs/npm.log logs/browser.log; exit 1; }
 }
 touch logs/.mark
 kind=$1; shift
@@ -47,7 +47,7 @@ webrun() {
     cp -a $W/s/mARScom-web $W/webrun
     (cd $W/webrun && npm ci --no-audit --no-fund > $W/logs/webrun-npm.log 2>&1 &&
         npx playwright install chromium > $W/logs/webrun-browser.log 2>&1 &&
-        npm run build > $W/logs/webrun-build.log 2>&1) || { tail -30 $W/logs/webrun-*.log; exit 1; }
+        npm run build > $W/logs/webrun-build.log 2>&1) || { tail -n 30 $W/logs/webrun-*.log; exit 1; }
     git -C $W/webrun log -1 --format='CASE web under test %H'
     core_build
 }
