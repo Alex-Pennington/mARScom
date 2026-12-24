@@ -84,8 +84,6 @@ station tools/t1_inputs.py tools/t1_inputs.py
 station tests/test_gale_voice.py tests/test_gale_voice.py
 station tests/test_slot_boundaries.py tests/test_slot_boundaries.py
 web e2e/tuner-sim.ts apps/gale-web/e2e/tuner-sim.ts
-web docs/ui-review/walk-tasks.classic.md apps/gale-web/docs/ui-review/walk-tasks.classic.md
-web docs/ui-review/walk-tasks.classic.json apps/gale-web/docs/ui-review/walk-tasks.classic.json
 web docs/ui-review/walk-tasks.new.md apps/gale-web/docs/ui-review/walk-tasks.new.md
 web docs/ui-review/walk-tasks.new.json apps/gale-web/docs/ui-review/walk-tasks.new.json
 web docs/references/cisa/NIFOG-2.02-2025-01.pdf apps/gale-web/docs/references/cisa/NIFOG-2.02-2025-01.pdf
@@ -136,7 +134,6 @@ web scripts/core-guide.mjs apps/gale-web/scripts/core-guide.mjs
 web src/core/core-guide/BBS-SETUP.page apps/gale-web/src/core/core-guide/BBS-SETUP.page
 web src/core/core-guide/MAIN.page apps/gale-web/src/core/core-guide/MAIN.page
 web src/core/core-guide/RESENDS.page apps/gale-web/src/core/core-guide/RESENDS.page
-web src/sheet-render.tags.classic.json apps/gale-web/src/sheet-render.tags.classic.json
 web src/sheet-render.tags.new.json apps/gale-web/src/sheet-render.tags.new.json
 web src/sheet.test.ts apps/gale-web/src/sheet.test.ts
 web tests/make_test_lang.py apps/gale-web/tests/make_test_lang.py
@@ -452,7 +449,6 @@ station tests/fixtures/test-services/plans/amars/plan tests/fixtures/test-servic
 station tests/fixtures/test-services/plans/ars/plan tests/fixtures/test-services/plans/ars/plan
 audit harness/tests/gale_tx_loopback.py tests/gale_tx_loopback.py
 station tests/gps_pps_core_harness.cpp tests/gps_pps_core_harness.cpp
-web operator/tests/guide_features.txt tests/guide_features.txt
 web operator/tests/guide_pending.json tests/guide_pending.json
 link tests/make_ale_wav.cpp tests/make_ale_wav.cpp
 web integration/tests/make_test_lang.py tests/make_test_lang.py
@@ -545,13 +541,10 @@ station tools/frames_record.py tools/frames_record.py
 station tools/kiosk_shot.py tools/kiosk_shot.py
 station docs/t6-video.md docs/t6-video.md
 web e2e/steps.spec.ts apps/gale-web/e2e/steps.spec.ts
-web lang/en/classic/frame.json apps/gale-web/lang/en/classic/frame.json
-web lang/en/classic/settings.json apps/gale-web/lang/en/classic/settings.json
 web lang/en/new/frame.json apps/gale-web/lang/en/new/frame.json
 web lang/en/new/settings.json apps/gale-web/lang/en/new/settings.json
 web lang/ste/new/frame.json apps/gale-web/lang/ste/new/frame.json
 web lang/ste/new/settings.json apps/gale-web/lang/ste/new/settings.json
-web sheets/classic/settings.json apps/gale-web/sheets/classic/settings.json
 web sheets/new/settings.json apps/gale-web/sheets/new/settings.json
 web src/core/calls.ts apps/gale-web/src/core/calls.ts
 web src/core/steps.ts apps/gale-web/src/core/steps.ts
