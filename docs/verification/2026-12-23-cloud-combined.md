@@ -2,7 +2,7 @@
 
 Verification only. No product code, test or limit was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 6 of 11 cases finished. "Queued" and "running" are not results.**
+**Status: IN PROGRESS, 7 of 11 cases finished. "Queued" and "running" are not results.**
 
 ## Inputs
 
@@ -72,8 +72,8 @@ Cases run one at a time, `unit:rx` first. The coordinator moved the last 13 case
 | `t1:groundzero` | PASS | 474 s | - | - |
 | `t1:payload-modes` | **FAIL** | 137 s | no, known | `T1 station tables`: the station names do not resolve, so no table was read. Same as base: the phase needs station access. |
 | `t1:wwv-clock` | PASS | 31 s | - | - |
-| `t1:standing-routing` | running | - | - | - |
-| `t1:emcon` | queued | - | - | - |
+| `t1:standing-routing` | PASS | 457 s | - | - |
+| `t1:emcon` | running | - | - | - |
 | `t1:frontend` | queued | - | - | - |
 | `t1:lqa` | queued | - | - | - |
 | `t1:idle-cpu` | queued | - | - | - |
