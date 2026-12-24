@@ -2,6 +2,11 @@
 # Temporary, runs as bench.
 set -euo pipefail
 W=/home/bench/w
+echo "umask was $(umask)"; umask 022
+if [[ ${PAIR:-new} == old ]]; then
+    git -C $W/idx fetch -q --depth=1 origin 0e9e9cd69bc8f015a309be52643d380deb2f39f1
+    git -C $W/idx checkout -q --detach 0e9e9cd69bc8f015a309be52643d380deb2f39f1
+fi
 cd $W
 git clone -q https://github.com/Alex-Pennington/greybeard-ale-public ale
 git -C ale checkout -q 76d5c2b940365713f88582571730d332f2f2e8e6

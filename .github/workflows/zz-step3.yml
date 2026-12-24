@@ -53,7 +53,7 @@ jobs:
         with:
           node-version: '22'
       - run: bash ci/setup.sh
-      - run: cd /home/bench && as-bench bash /home/bench/w/idx/ci/bench-assemble.sh
+      - run: cd /home/bench && as-bench env PAIR=${{ matrix.pair || 'new' }} bash /home/bench/w/idx/ci/bench-assemble.sh
       - name: Browser system packages
         if: matrix.kind == 'web'
         run: |
@@ -63,7 +63,7 @@ jobs:
         run: cd /home/bench && as-bench bash /home/bench/w/idx/ci/bench.sh ${{ matrix.kind }} ${{ matrix.cases }}
       - name: Collect
         if: always()
-        run: sudo tar -C /home/bench/w -czf logs.tgz logs units
+        run: sudo tar -C /home/bench/w -czf logs.tgz logs units s/station/local/test-results
       - uses: actions/upload-artifact@v4
         if: always()
         with:

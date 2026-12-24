@@ -3,6 +3,7 @@
 W=/home/bench/w
 S=$W/s/station
 cd $W
+umask 022
 export GALE_UNIT_LOGS=$W/units
 
 run() {  # label, command...
