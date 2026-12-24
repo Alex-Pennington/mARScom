@@ -2,7 +2,7 @@
 
 Verification only. No product code, test or limit was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 1 of 24 cases finished. "Queued" and "running" are not results.**
+**Status: IN PROGRESS, 1 of 25 cases finished. "Queued" and "running" are not results.**
 
 ## Inputs
 
@@ -90,6 +90,7 @@ Cases run one at a time, `unit:rx` first. Time is the wall time of the whole har
 | `t1:110d-channel` | queued | - | - | - |
 | `t1:power` | queued | - | - | - |
 | `t1:tuner` | queued | - | - | - |
+| `t1:110d-full` | queued | - | - | - |
 
 ## Findings
 
