@@ -50,8 +50,8 @@ Cases run one at a time: T0 and T1 share one test slot, and the stands share por
 | `t1:power` | PASS | 4 s | - |
 | `t1:tuner` | PASS | 0 s | - |
 | `t1:110d-full` | NOT RUN (stopped) | - | Not a failure. Stopped by instruction, see Findings |
-| `t1:payload-modes` rerun | running | - | - |
-| `unit:rx` rerun | queued | - | - |
+| `t1:payload-modes` rerun | **FAIL** | 129 s | Same as the first run: station tables could not be read. The payload-mode phase passed again. |
+| `unit:rx` rerun | running | - | - |
 | `unit:radio` rerun | queued | - | - |
 | `t1:aqc` rerun | queued | - | - |
 
