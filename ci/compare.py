@@ -33,7 +33,7 @@ def status(asm, idx, child):
 
 for child in ('mARScom-station', 'mARScom-modem'):
     before, a = status(OLD, W/'idx-old', child)
-    after, b = status(NEW, W/'idx-patched', child)
+    after, b = status(NEW, W/'idx-new', child)
     print(f'=== {child}: {len(before)} files at old pin, {len(after)} at new pin')
     for label in sorted(set(before.values()) | set(after.values())):
         print(f'  {label}: old {list(before.values()).count(label)}, new {list(after.values()).count(label)}')
@@ -43,7 +43,7 @@ for child in ('mARScom-station', 'mARScom-modem'):
     for name in sorted(after):
         if before.get(name) != after[name] and a.get(name) == b.get(name):
             print(f'  STATUS MOVED, FILE SAME {name}: {before.get(name)} -> {after[name]}')
-    if [n for n, s in after.items() if s == 'MAPPED DIFFERS' and n != 'tools/harness_targets.json']:  # patched by ci/harness.patch
+    if [n for n, s in after.items() if s == 'MAPPED DIFFERS']:
         sys.exit('mapped file differs')
 
 for label, sub in (('station', 'station'), ('core', 'station-core/P')):

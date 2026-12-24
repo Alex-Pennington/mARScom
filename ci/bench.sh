@@ -1,0 +1,69 @@
+#!/bin/bash
+# Temporary, runs as bench: bench.sh KIND CASE... One line per finished case.
+W=/home/bench/w
+S=$W/s/station
+cd $W
+export GALE_UNIT_LOGS=$W/units
+
+run() {  # label, command...
+    local label=$1 s=$SECONDS rc
+    shift
+    "$@" > "logs/${label//[:\/ ]/-}.log" 2>&1
+    rc=$?
+    echo "CASE $label rc=$rc $((SECONDS - s))s"
+    if ((rc)); then
+        echo "::group::tail of $label"; tail -80 "logs/${label//[:\/ ]/-}.log"; echo '::endgroup::'
+    else
+        tail -4 "logs/${label//[:\/ ]/-}.log" | cut -c1-300 | sed 's/^/    | /'
+    fi
+    find units -type f -newer "logs/.mark" -exec grep -HE '^(Ran [0-9]+|OK|FAILED)|skipped|^(ERROR|FAIL):' {} + 2>/dev/null |
+        cut -c1-260 | head -150 | sed 's/^/    u /'
+    touch logs/.mark
+}
+case_() { run "$1" bash $W/idx/suite-harness.sh $W/s run "$1"; }
+in_station() { local label=$1; shift; (cd $S && run_abs "$label" "$@"); }
+run_abs() {  # like run, with the station checkout as the current directory
+    local label=$1 s=$SECONDS rc log=$W/logs/${1//[:\/ ]/-}.log
+    shift
+    "$@" > "$log" 2>&1
+    rc=$?
+    echo "CASE $label rc=$rc $((SECONDS - s))s"
+    ((rc)) && tail -80 "$log" || { grep -E '^(Ran |OK|FAILED)|skipped|CASE|verdict' "$log" | tail -40 | cut -c1-300 | sed 's/^/    | /'; }
+}
+web() {
+    (cd $S/apps/gale-web && npm ci --no-audit --no-fund > $W/logs/npm.log 2>&1 &&
+        npx playwright install chromium > $W/logs/browser.log 2>&1) || { tail -30 logs/npm.log logs/browser.log; exit 1; }
+}
+touch logs/.mark
+kind=$1; shift
+[[ $kind == web ]] && web
+for c in "$@"; do
+    case $c in
+    ctest-station|ctest-core)
+        src=$S; [[ $c == ctest-core ]] && src=$W/s/station-core/P/src/appliance-core
+        run "$c configure and build" bash -c "cmake -S $src -B $W/$c -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release && cmake --build $W/$c -j4"
+        ctest --test-dir $W/$c -j2 --output-on-failure 2>&1 | tee logs/$c.log
+        echo "CASE $c rc=${PIPESTATUS[0]}" ;;
+    reencode-by-hand)
+        in_station "$c" env M110D_TX=$S/local/modem-build/bin/m110d_tx M110D_RX=$S/local/modem-build/bin/m110d_rx \
+            APPC_TX=$S/build/appc_tx APPC_RX=$S/build/appc_rx python3 -I tests/test_reencode_serial.py -v ;;
+    summary-page-without-cluster)
+        in_station "$c" env -u GREYBEARD_PI_CLUSTER python3 -IB conformance/test_summary_page.py ;;
+    test_harness.py) in_station "$c" python3 -I tests/test_harness.py -v ;;
+    real-decoders)
+        in_station qualify_bigbrain python3 -IB verification/qualify_bigbrain.py --modem $W/s/mARScom-modem \
+            --link $W/s/mARScom-link --work $W/q --report $W/logs/qualify-report.json
+        for t in test_bigbrain test_content_serial test_m110d_stream; do
+            in_station "real $t" env BIGBRAIN_BIN=$W/q/bin M110D_BIN=$W/q/bin APPC_BIN=$W/q/bin python3 -I tests/$t.py -v
+        done ;;
+    select)
+        in_station "$c" python3 -IB tools/harness.py plan --paths docs/rx-events.md tools/bigbrain.py tools/gale_rx.py \
+            tools/modem_verdict.py tools/content_check.py conformance/summary_page.py third_party/m110-modem/test/rx/reencode_serial.py
+        cat $W/logs/select.log ;;
+    cluster)
+        git clone -q https://github.com/Alex-Pennington/greybeard-pi-cluster $W/cluster
+        git -C $W/cluster rev-parse HEAD
+        export GREYBEARD_PI_CLUSTER=$W/cluster ;;
+    *) case_ "$c" ;;
+    esac
+done
