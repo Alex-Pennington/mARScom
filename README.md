@@ -1,10 +1,10 @@
 # mARScom
 
-[Station integration and bench handoff](STATIONS.md) · [Issue #1](https://github.com/Alex-Pennington/mARScom/issues/1)
+[Station integration and bench handoff](STATIONS.md) · [Coordination #20](https://github.com/Alex-Pennington/mARScom/issues/20) (succeeds [#1](https://github.com/Alex-Pennington/mARScom/issues/1))
 
 **[Issue 3 · Modem-only engineering test](https://github.com/Alex-Pennington/mARScom/issues/3)**
 
-[Bench handoff and telemetry](STATIONS.md#issue-3--engineering-e17) · [Release receipt](station-candidate.json) · [Coordination](https://github.com/Alex-Pennington/mARScom/issues/1)
+[Bench handoff and telemetry](STATIONS.md#issue-3--engineering-e17) · [Release receipt](station-candidate.json) · [Coordination](https://github.com/Alex-Pennington/mARScom/issues/20)
 
 Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) workload is limited to offline prechecks and exploratory short runs.
 
@@ -12,9 +12,11 @@ Engineering e17 compares fresh payloads in both directions through the existing 
 
 **Pi qualification 5/5. Cluster accepted 274/274 records.** [Primary results](PI-MODEM.md#replacement-pin-review) include 79 passing and 12 failing exploratory runs. [Verified 274 unique task IDs](https://github.com/Alex-Pennington/mARScom-audit/tree/af1c6e0246a24d88824d5de5e7b74134ce24ef3a/pi-short/full-110-55) and x86 comparison are documented separately.
 
+**Latency track stopped (Alex, 2026-12-22).** The timing "failures" in Phases 33–51 are review flags, not faults. [Phase 10](https://github.com/Alex-Pennington/mARScom-audit/blob/2cdc1397ca95ef3921ff723847f00156e42f16c9/phase10/audit.py#L87) set each review limit at baseline × 1.25 + 1 ms on 25- or 100-trial loopback samples, and kept a separate hard limit from the Phase 1 baseline ([limits](https://github.com/Alex-Pennington/mARScom-audit/blob/2cdc1397ca95ef3921ff723847f00156e42f16c9/phase10/report/measurements.csv)). No hard limit was ever breached, and every functional check passed. Status calls have no hard limit at all. The per-call status check that Phase 37 added compares single calls against a p95-derived review limit, so occasional exceedances are expected. Reopen this track only if a hard limit fails.
+
 **[Phase 51 · WAL allocation and status latency](PHASE51.md)**
 
-Priority O inbox met its limit in all 128 local batches. With default writer I/O all delivery gates passed, but 36 of 6,400 status calls exceeded the limit. WAL reservation did not eliminate stalls. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) remains open.
+Priority O inbox met its limit in all 128 local batches. With default writer I/O all delivery gates passed, but 36 of 6,400 status calls exceeded the limit. WAL reservation did not eliminate stalls. [Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) was [closed on 2026-12-20](https://github.com/Alex-Pennington/mARScom-network/issues/6#issuecomment-7896242403) on its original ACP127-O inbox criterion only. Both broader release qualifications still fail on individual status latency and priority P review. Earlier phases below record the issue as open at the time.
 
 **[Phase 50 · WAL flushes and host pressure](PHASE50.md)**
 
