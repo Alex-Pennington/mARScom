@@ -2,7 +2,7 @@
 
 Verification only. No product code, test or limit was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 1 of 25 cases finished. "Queued" and "running" are not results.**
+**Status: IN PROGRESS, 1 of 24 cases finished. "Queued" and "running" are not results.**
 
 ## Inputs
 
@@ -90,10 +90,24 @@ Cases run one at a time, `unit:rx` first. Time is the wall time of the whole har
 | `t1:110d-channel` | queued | - | - | - |
 | `t1:power` | queued | - | - | - |
 | `t1:tuner` | queued | - | - | - |
-| `t1:110d-full` | queued | - | - | - |
+
+`t1:110d-full` is not run here, on the coordinator's instruction: the full MIL-STD-188-110 conformance pass on the x86 cluster covers this modem code, 182 of 182 results at pin 62 (mARScom-modem issue #2), merged to main as `60b761e`.
 
 ## Findings
 
 ### `unit:rx`: the two changes in `tools/gale_rx.py` work together here
 
 All 19 test files of the case ran. 18 exited 0. The only failure is the known one in `tests/test_gale_rx_recorder.py` (39 of 40 passed). `tests/test_gale_rx.py`, which holds the tests of both merged changes (`MoverHold` for the recordings mover, station#14, and `WwvHold` for the WWV freeze and thaw, station#41), exited 0.
+
+### `third_party/m110-modem` is byte-identical to Modem `60b761e`
+
+Checked by Git blob ID and file mode, assembled station tree `4d5ad669` against mARScom-modem `60b761e`.
+
+| Directory | Files in the child | Identical | Different | Missing | Only in the assembled tree |
+|---|---|---|---|---|---|
+| `third_party/m110-modem` | 867 | 867 | 0 | 0 | 3 |
+| `third_party/m110b-appc` | 44 | 26 | 10 | 8 | 0 |
+
+- No `m110-modem` file differs. The three extra files come from the frozen base, in `third_party/m110-modem/excluded_from_git/final review/`: `CODE_REVIEW_SUMMARY.md`, `CRITICAL_PATCH_D1D2_FIX.md` and `mode_detector_FIXED.h`.
+- The Appendix C directory is not identical, for the reason given under "Not in this candidate". The 182 of 182 result is for the modem at `60b761e`. It therefore covers the `m110-modem` code in this candidate, but not its older Appendix C receiver.
+- The 182 of 182 figure is from the coordinator and the title of merge `60b761e`. This session did not read issue #2 or rerun the cluster pass.
