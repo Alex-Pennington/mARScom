@@ -30,7 +30,7 @@ for repo,sha in pins.items():
 if station.exists() or core.parent.exists():
     sys.exit('assemble in a fresh workspace')
 # Keep the original assembly timestamp when ownership changes but both trees match.
-epoch=1798119983
+epoch=1798151430
 for who in ('AUTHOR','COMMITTER'):
     os.environ.update({f'GIT_{who}_DATE':f'@{epoch} +0000', f'GIT_{who}_NAME':'mARScom',
                        f'GIT_{who}_EMAIL':'build@localhost'})
@@ -57,6 +57,12 @@ for line in (index/'station-files.txt').read_text().splitlines():
     dst.parent.mkdir(parents=True,exist_ok=True)
     shutil.copy2(src,dst)
 git(station,'add','-f','--',*sorted(targets))
+# The overlay only adds and changes files. Base files that a child no longer has are listed by station path.
+removed=(index/'station-removed.txt').read_text().split()
+if targets.intersection(removed):
+    sys.exit('removed files are also overlaid: '+str(sorted(targets.intersection(removed))))
+if removed:
+    git(station,'rm','-q','--',*removed)
 tests=set(git(station,'ls-files','tests','scripts/test_*').splitlines())
 if tests - targets:
     sys.exit('tests missing from the suite owner map: '+str(sorted(tests-targets)))

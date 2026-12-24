@@ -6,7 +6,7 @@ The index composes and identifies a release. Edit the owning child, review the d
 
 ## Ownership checks
 
-The assembly covers all 323 tracked files under station `tests/` and six `scripts/test_*` entries. A missing test owner or duplicate destination fails assembly. Some station test tools require other layers at run time. Their owners store these in `integration/` or Audit’s `harness/` and the index restores their run paths. Keep native layer tests runnable independently. Keep cross-layer orchestration in Audit. Legacy support files outside the map still come from the two frozen base commits.
+The assembly covers all 323 tracked files under station `tests/` and six `scripts/test_*` entries. A missing test owner or duplicate destination fails assembly. Some station test tools require other layers at run time. Their owners store these in `integration/` or Audit’s `harness/` and the index restores their run paths. Keep native layer tests runnable independently. Keep cross-layer orchestration in Audit. Legacy support files outside the map still come from the two frozen base commits, except the station base files that [station-removed.txt](station-removed.txt) lists. The assembly deletes those, because a child no longer has them.
 
 Phase 32 preserves the timestamp of the first paired assembly so moving identical files between owners keeps both generated IDs stable. For a new release, record the new assembly epoch in station-tree.py, compare both trees and parent IDs, then regenerate the receipt and verify a fresh build from the published pins.
 
