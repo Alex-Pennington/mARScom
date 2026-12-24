@@ -19,3 +19,6 @@ fi
 grep -E '^(PASS|FAIL)|passed|OK' logs/prepare.log | tail -15
 grep -E '"(commit|core_commit)"' idx/station-candidate.json
 cat idx/station-pins.txt
+/bin/cp -f idx/station-pins.txt idx/station-files.txt idx/station-candidate.json logs/
+if [[ -f idx/ci-removed.txt ]]; then /bin/cp -f idx/ci-removed.txt logs/; fi
+echo "COUNT tests $(git -C s/station ls-files tests | wc -l) scripts $(git -C s/station ls-files "scripts/test_*" | wc -l)"

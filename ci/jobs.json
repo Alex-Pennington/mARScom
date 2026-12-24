@@ -1,9 +1,1 @@
-[
- {
-  "name": "tutorial",
-  "kind": "web",
-  "limit": 45,
-  "cases": "unit:tutorial",
-  "side": "heads"
- }
-]
+[{"name": "gate", "kind": "plain", "limit": 20, "cases": "contracts-gate", "side": "heads"}]
