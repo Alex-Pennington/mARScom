@@ -6,7 +6,7 @@ The index composes and identifies a release. Edit the owning child, review the d
 
 ## Ownership checks
 
-The assembly covers all 305 tracked files under station `tests/` and six `scripts/test_*` entries. A missing test owner or duplicate destination fails assembly. Some station test tools require other layers at run time. Their owners store these in `integration/` or Audit’s `harness/` and the index restores their run paths. Keep native layer tests runnable independently. Keep cross-layer orchestration in Audit. Legacy support files outside the map still come from the two frozen base commits.
+The assembly covers all 320 tracked files under station `tests/` and six `scripts/test_*` entries. A missing test owner or duplicate destination fails assembly. Some station test tools require other layers at run time. Their owners store these in `integration/` or Audit’s `harness/` and the index restores their run paths. Keep native layer tests runnable independently. Keep cross-layer orchestration in Audit. Legacy support files outside the map still come from the two frozen base commits.
 
 Phase 32 preserves the timestamp of the first paired assembly so moving identical files between owners keeps both generated IDs stable. For a new release, record the new assembly epoch in station-tree.py, compare both trees and parent IDs, then regenerate the receipt and verify a fresh build from the published pins.
 
@@ -39,7 +39,7 @@ Gangleri and Har are development stations. Post the build and drift checks, T0 a
 
 ## Issue 3 · Engineering e17
 
-Use the [station runbook](https://github.com/Alex-Pennington/mARScom-station/blob/bce07e44a030e8e9f0281d9fe34abac967adeafa/docs/harness.md#engineering-e17--bidirectional-modem-payloads) in the assembled pair. Only the bench lead operates the station under the existing menu lock and engineering gates. This candidate changes the menu, its wrapper, tests and documentation. The appliance source tree is unchanged. Coordinate installation and results through [issue 1](https://github.com/Alex-Pennington/mARScom/issues/1).
+Use the [station runbook](https://github.com/Alex-Pennington/mARScom-station/blob/bce07e44a030e8e9f0281d9fe34abac967adeafa/docs/harness.md#engineering-e17--bidirectional-modem-payloads) in the assembled pair. Only the bench lead operates the station under the existing menu lock and engineering gates. The e17 candidate changed the menu, its wrapper, tests and documentation. It left the appliance source tree unchanged. Coordinate installation and results through [issue 1](https://github.com/Alex-Pennington/mARScom/issues/1).
 
 Both directions require the opposite station’s own SDR. Har’s RTP receiver is outside this measurement. Each authorized dummy-load burst passes through gale_tx, eng_gates and the e15 handshake. A mode-specific receiver must recover the entire fresh test marker. No ALE negotiation, link protocol, queue or messaging operation carries it. Use only service-enabled modes. An unavailable receiver, expired budget or gate refusal stops the run. Treat a null result as unmeasured. Do not publish local logs, station identifiers beyond the agreed aliases, or channel details.
 
