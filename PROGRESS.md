@@ -89,3 +89,31 @@ Six files on the child mains stay unmapped because station main's `tools/harness
 
 - The four fix workers verify their fixes against these candidates and run the harness themselves.
 - The six unmapped files need `harness_targets.json` entries on station main. The coordinator files that issue in mARScom-station.
+
+## 2026-12-24
+
+Session: tyr-lead-ale-public-orchestrator-1222-1119 (modem#2 lead, coordinator). Alex stopped it for
+working outside its repo. Handed off.
+
+**Changed.** In this repo: the handoff brief `docs/briefs/2026-12-24-tyr-lead-ale-public-orchestrator-1222-1119-handoff.md`
+and this entry. The brief lists what landed and what is open in the other repos.
+
+**Successor.** `tyr-lead-ale-public-orchestrator-1224-0227`. It acknowledged the brief. Its first step: ask Alex
+which one step comes next, and in which repo.
+
+**Verified.**
+- `gh pr view 75 -R Alex-Pennington/mARScom-modem --json state,mergeCommit`: MERGED. The conformance pass on that pin has 182 of 182 results.
+- Every other result in the brief says there who measured or reported it.
+
+**Next.** mARScom-modem#2 stays open: the stage-8 on-air hours, and the summary page (#18, with Codex). No new issues
+filed. The open faults are in repos outside this session's scope and are in the brief, section 3 B.
+
+**Sessions started, as `ListAgents` shows them.**
+- `tyr-lead-ale-public-orchestrator-1224-0227`, b8831b4f: waiting. `claude stop b8831b4f`.
+- `tyr-lead-ale-public-orchestrator-1224-0226`, 7fb1dada: started on the pool by the launcher's default, against Alex's ruling. Already stopped, no work done.
+- Cloud, running, told twice to stop, not confirmed: `Raspberry Pi 4 test failures` 54785a, `Mars recording-decode x86 job fix` 6001ca. They can only be stopped in the Claude app.
+- Cloud, waiting on a human, nothing owed: `MIL-STD-188-110 decoder workload` 1567c0.
+- Cloud, idle: `Recording decode tools` c81ab1, and the ten finished sessions in section 4 of the brief.
+
+**Tokens** (`weekly-tokens.py 2026-12-22T11:19`): 493 requests, 111,497,602 tokens, peak context 366,979, 4 compactions.
+Eight local helper agents: 346 requests, 52,178,302 tokens, highest peak 256,593, no compactions. Cloud sessions are not in these figures.
