@@ -119,3 +119,65 @@ None. Only in-process subagents (survey and review readers), all finished.
 
 - mARScom-contracts: `tyr-nodemap-marscom-contracts-orchestrator-1224-0952` holds the ruling and updates `offline/recording-decode.md`. No reply at wrap time.
 - No issues filed: the ruling drops the off-line path, so its defects (mode-label pairing, missing content check, stale deploy) need no fix.
+
+## 2026-12-24 — tyr-marscom-orchestrator-1223-2050 (work that needs no station)
+
+Scope: finish every open item of the index that needs no station, in all suite repos. The present roadmap is in mARScom #20.
+
+### What changed
+
+- Record of the transmission hours, transmit level of D11S and D12S, simulator repeatability across processors, ALE receiver comparison: merged, issues closed.
+- Tuner: the radio controller switches the tuner to the transmit port before each ordered key, and keys nothing without an ok from the tuner (Station PR 66).
+- Help pages: keys come from the key sheet; 47 English and 47 STE cards; the reply says which language it served (Contracts PR 9, Apps PR 20, Web PR 16, Tutorials PR 3).
+- Remove the classic key layout; a station set to classic starts with the new one (Web PR 17, Station PR 67).
+- Radio silence in practice mode: F11 stays practice only, and the screen says that the real station is not silent (Web PRs 18 and 19).
+- Index: pin the merged mains of all eight repos; add `station-removed.txt`, the list of base files that no child has any more (PR 39). Point coordination at #20 and record the stop of the latency track (PR 38).
+- Offline decode: merged, then parked by Alex. The code stays and is switched off.
+
+### Verified
+
+- Final index tree, 18 hosted jobs, 97 cases: https://github.com/Alex-Pennington/mARScom/actions/runs/51686462572. Compared case by case with runs 51674254627 and 51677599037: no difference. Core `ctest` 76 of 76, station `ctest` 21 of 21.
+- Cases that fail before and after: `unit:ale` (Station #69), `unit:radio` (Station #57), `t0:service-names` (Station #55), `t1:payload-modes`, 7 browser pair tests, `qualify_bigbrain`, `summary-page-without-cluster`.
+- Web PR 19: 1692 unit and 172 stub end-to-end tests pass, https://github.com/Alex-Pennington/mARScom-web/actions/runs/51680938942.
+- `bash -n prepare-suite.sh` exit 0; `python3 -m py_compile station-tree.py check-candidate.py test-candidate.py` exit 0.
+- Not tested: any radio, station, real tuner or kiosk.
+
+### Sessions started
+
+- Cloud workers, 2026-12-23 20:55Z to 2026-12-24 04:58Z: 33 session ids appear in this session's log. They did the Track A fixes and the test reports of index PRs 25 to 31 and 33 to 36. Their state was not read again at wrap time. They are listed, and can be stopped, at claude.ai/code.
+- In-process subagents from 2026-12-24 on, in the table below: all finished.
+- No background session on this machine.
+
+### Tokens
+
+`weekly-tokens.py 2026-12-23T20:51:01Z`, exit 0. This session: 591 requests, 145,945,300 tokens, peak context 366,367, 7 compactions; a second entry of the same name: 22 requests, 3,242,364 tokens, peak 199,381, 0 compactions.
+
+| Subagent | Requests | Tokens | Peak | Compactions |
+|---|---|---|---|---|
+| Independent review of corrected help pages | 41 | 6,814,101 | 255,431 | 0 |
+| Two-worker fault test for decode jobs | 110 | 23,078,706 | 365,523 | 1 |
+| Content check for 110D and Appendix C | 90 | 19,088,617 | 361,885 | 1 |
+| m110_lan level of D11S and D12S | 39 | 6,042,708 | 224,335 | 0 |
+| Correct false statements in help pages | 73 | 16,685,347 | 363,939 | 0 |
+| Guide cards text, English and STE | 74 | 15,683,200 | 359,675 | 0 |
+| Report page: unbroken hour per mode | 26 | 2,936,693 | 154,897 | 0 |
+| Test all new parts together | 104 | 21,173,861 | 365,722 | 1 |
+| Tuner transmit port before keying | 116 | 26,513,646 | 365,729 | 1 |
+| Contracts guide fields, issue 7 | 24 | 3,435,780 | 202,153 | 0 |
+| Port finished help pages to Web | 79 | 13,921,754 | 292,124 | 0 |
+| Update the suite index for step 3 | 100 | 23,086,921 | 330,503 | 0 |
+| Move the index to the merged versions | 43 | 5,072,986 | 149,449 | 0 |
+| Last practice-mode wording fixes | 42 | 5,557,082 | 199,057 | 0 |
+| Radio-silence warning in practice mode | 88 | 25,191,258 | 363,165 | 0 |
+| Remove the classic screen layout | 126 | 24,089,889 | 362,433 | 1 |
+| T6 video builder, Station 36-40 | 23 | 2,740,749 | 159,870 | 0 |
+| Web guide keys from the sheet | 42 | 9,340,813 | 311,358 | 0 |
+| Apps guide server in two languages | 70 | 14,434,639 | 363,196 | 1 |
+| Qualify the common decode profile | 77 | 16,577,206 | 330,517 | 0 |
+
+### Next
+
+- Radio work, on Alex's go: #3, #15, Station #37, and the port change on a real tuner.
+- Found and not fixed: Station #68 (fallback channel table has no antenna ports), Station #69 (`test_rlsu_leg`), Apps #21 (docs on the tuner sequence).
+- 21 help pages have a title that differs from their screen name; the list is in a comment on Web PR 19.
+- Three workspaces stay because the removal guard protects scratch copies in them: `mARScom/.claude/worktrees/pins-6`, `mARScom/.claude/worktrees/proof-5`, `mARScom-web/.claude/worktrees/nostation-5-web`. Their branches are on GitHub.
