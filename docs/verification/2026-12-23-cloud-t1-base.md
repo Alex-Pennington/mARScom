@@ -2,7 +2,7 @@
 
 Verification only. No product code, test, limit or pin was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS.** The table is updated as each case finishes. "Queued" and "running" are not results.
+**Status: COMPLETE.** 24 cases were in scope: 19 passed, 4 failed and 1 was stopped by instruction. Each failed case was rerun once, and each rerun gave the same first error. By cause: `t1:aqc` and `unit:radio` are test or runner bugs, `unit:rx` is this machine, and `t1:payload-modes` is a runner bug that shows only on a machine without station access. None of the four points to a fault in the product code.
 
 ## Inputs
 
@@ -51,9 +51,9 @@ Cases run one at a time: T0 and T1 share one test slot, and the stands share por
 | `t1:tuner` | PASS | 0 s | - |
 | `t1:110d-full` | NOT RUN (stopped) | - | Not a failure. Stopped by instruction, see Findings |
 | `t1:payload-modes` rerun | **FAIL** | 129 s | Same as the first run: station tables could not be read. The payload-mode phase passed again. |
-| `unit:rx` rerun | running | - | - |
-| `unit:radio` rerun | queued | - | - |
-| `t1:aqc` rerun | queued | - | - |
+| `unit:rx` rerun | **FAIL** | 377 s | Same test and same `None` values as the first run. |
+| `unit:radio` rerun | **FAIL** | 190 s | Same as the first run: `test_week_rollover`. |
+| `t1:aqc` rerun | **FAIL** | 2980 s | Same as the first run: `B's message to A and A's receipt, every burst on QAF1`, second AQC pass only. |
 
 ## Findings
 
@@ -66,6 +66,8 @@ The first error is `B's message to A and A's receipt, every burst on QAF1` in th
 3. In the second pass the message was therefore queued at 21:57:30, before the new go file was written at 21:57:51 with the link up. The link then ended on `no activity for Twa` at 21:58:21, and the message was keyed at 21:58:23 on the calling channel.
 
 The first AQC pass in the same call, with no old go file, passed in both directions. The missing `return` is also in the frozen base 76d5c2b9 at the same line. Expect the same failure on a1 to a4, and about 50 minutes for the case. Whole `t1` runs the AQC phase once, so it does not reach this path. The owner of the file is mARScom-web, `operator/tools/agent_walk.py`.
+
+The rerun repeated this exactly. Both directions passed in the first AQC pass (72.8 s and 70.5 s) and failed in the second (75.3 s each), with the same burst counts.
 
 ### `t1:payload-modes`: the payload check passed, the failure is the excluded station-tables check
 
