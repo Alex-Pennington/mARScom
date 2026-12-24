@@ -655,3 +655,13 @@ modem conformance/tables/110B.json conformance/tables/110B.json
 modem conformance/tables/110D.json conformance/tables/110D.json
 modem conformance/tables/check_tables.py conformance/tables/check_tables.py
 modem conformance/test_summary_page.py conformance/test_summary_page.py
+web operator/docs/ui-review/vocab.json docs/ui-review/vocab.json
+web operator/docs/ui-review/vocab.md docs/ui-review/vocab.md
+web operator/docs/ui-review/naming.json docs/ui-review/naming.json
+web operator/docs/ui-review/naming.md docs/ui-review/naming.md
+web operator/docs/ui-review/editable.json docs/ui-review/editable.json
+web operator/docs/ui-review/editable.md docs/ui-review/editable.md
+web operator/docs/ui-review/keymap.json docs/ui-review/keymap.json
+web operator/docs/ui-review/keymap.md docs/ui-review/keymap.md
+web operator/docs/ui-review/simplecase.json docs/ui-review/simplecase.json
+web operator/docs/ui-review/simplecase.md docs/ui-review/simplecase.md
