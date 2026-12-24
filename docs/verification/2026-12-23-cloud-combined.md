@@ -2,7 +2,7 @@
 
 Verification only. No product code, test or limit was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 1 of 24 cases finished. "Queued" and "running" are not results.**
+**Status: IN PROGRESS, 2 of 24 cases finished. "Queued" and "running" are not results.**
 
 ## Inputs
 
@@ -67,8 +67,8 @@ Cases run one at a time, `unit:rx` first. Time is the wall time of the whole har
 | Case | Result | Time | Rerun | First error |
 |---|---|---|---|---|
 | `unit:rx` | **FAIL** | 384 s | no, known | `test_decode_unit_survives_a_restart_and_is_not_started_twice`: `memory.max`, `memory.high`, `cpu.idle` are `None`. Same as base: this machine has no cgroup v2 memory or CPU controller. |
-| `t1:stand` | running | - | - | - |
-| `t1:aqc` | queued | - | - | - |
+| `t1:stand` | PASS | 1116 s | - | - |
+| `t1:aqc` | running | - | - | - |
 | `t1:groundzero` | queued | - | - | - |
 | `t1:payload-modes` | queued | - | - | - |
 | `t1:wwv-clock` | queued | - | - | - |
