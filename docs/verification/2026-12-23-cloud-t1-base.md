@@ -49,8 +49,8 @@ Cases run one at a time: T0 and T1 share one test slot, and the stands share por
 | `t1:110d-channel` | PASS | 25 s | - |
 | `t1:power` | PASS | 4 s | - |
 | `t1:tuner` | PASS | 0 s | - |
-| `t1:110d-full` | running | - | - |
-| `t1:payload-modes` rerun | queued | - | - |
+| `t1:110d-full` | NOT RUN (stopped) | - | Not a failure. Stopped by instruction, see Findings |
+| `t1:payload-modes` rerun | running | - | - |
 | `unit:rx` rerun | queued | - | - |
 | `unit:radio` rerun | queued | - | - |
 | `t1:aqc` rerun | queued | - | - |
@@ -85,6 +85,17 @@ One test failed: `test_decode_unit_survives_a_restart_and_is_not_started_twice` 
 The first reported failure is `test_week_rollover` in `tests/test_slot_boundaries.py:27`. The two values are the same directory written two ways: the code returned `/home/user/w/s/station/.t/tmp/.../last` and the test expected `/proc/59952/fd/3/.../last`.
 
 `tools/harness.py:449-453` gives each unit test a scratch directory through a short `/proc/<pid>/fd/<n>` alias whenever that is shorter than the real path. `scan_set.slot_now` returns the resolved path (`os.path.realpath`, `tools/scan_set.py:137-138`), and the test compares it with the unresolved alias. The scratch path here is only 31 characters, so almost any checkout path takes the alias. Expect the same failure on a1 to a4. The test needs to compare with the resolved path. The file belongs to mARScom-station.
+
+### `t1:110d-full`: not run, stopped by instruction
+
+The coordinator stopped this case on the owner's decision. It gives no result here, and no partial numbers are reported. The reason given: the full MIL-STD-188-110 conformance pass on the x86 cluster, 182 of 182 results, covers the modem code now on main (mARScom-modem issue #2), and this candidate does not change the modem.
+
+A check of the pins limits that reason. This worker did not run or review the conformance pass.
+
+- `cand/1222-base` pins mARScom-modem `0f017ce7`. Compared with `2562a8aa`, the pin on this repo's main, only the build files, README, CI and air bench tools differ. The receiver source is the same, so the candidate does not change the modem in that sense.
+- The conformance work reached mARScom-modem main in `60b761e`, whose first parent is `0f017ce7`. The candidate's pin is therefore the commit just before that merge. The merge changes receiver source that this suite builds, including `src/m110d/appd_rx.h`, `src/m110d/appd_stream.h` and `api/modem_rx.cpp` under `third_party/m110-modem`. The assembled suite has the older versions of all three.
+
+So the 182 of 182 pass is for later modem code than this candidate contains. The full 110D measurement of the candidate's own modem code is still open.
 
 ### Environment faults found and fixed before the counted run
 
@@ -197,4 +208,5 @@ mkdir -p logs
 ## Not tested
 
 - `t1:station-tables` is left out by instruction.
+- `t1:110d-full` was stopped by instruction and has no result.
 - Nothing here is a hardware or on-air result. MELPe was not present.
