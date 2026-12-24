@@ -2,7 +2,7 @@
 
 Verification only. No product code, test, limit, pin or candidate was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 8 of 13 cases finished. "Queued", "running" and "pending" are not results.**
+**Status: COMPLETE, 13 of 13 cases finished: 11 passed on the first run, 1 passed on its rerun, and 1 failed with exactly the known base failure.**
 
 The first half (`unit:rx` and the `t1` cases up to `t1:idle-cpu`) runs on another machine, see PR #30.
 
@@ -39,13 +39,21 @@ Cases run one at a time through `suite-harness.sh <dir> run <case>`, each with i
 | `unit:5066` | PASS | 969 s | - | - |
 | `t0:unit-tests` | PASS | 109 s | - | - |
 | `t0:stub-e2e` | PASS | 302 s | - | - |
-| `t1:appa-tx` | running | - | - | - |
-| `t1:wid0-poor` | queued | - | - | - |
-| `t1:110d-channel` | queued | - | - | - |
-| `t1:power` | queued | - | - | - |
-| `t1:tuner` | queued | - | - | - |
+| `t1:appa-tx` | PASS | 107 s | - | - |
+| `t1:wid0-poor` | PASS | 11 s | - | - |
+| `t1:110d-channel` | PASS | 25 s | - | - |
+| `t1:power` | PASS | 4 s | - | - |
+| `t1:tuner` | PASS | 0 s | - | - |
 
 ## Findings
+
+### Compared with base
+
+No new failure came from a merge. Of the 12 cases that also ran on `cand/1222-base` (PR #29), all 12 gave the same result here: 11 PASS, and `unit:radio` with the same failure. `unit:kiosk` has no base result.
+
+`t1:appa-tx` took 107 s here and 26 s on base. It was the first T1 case on this machine and built the modem first, which ended about 71 s after its start. On base, other T1 cases ran before it.
+
+`unit:core-services` took 295 s here and 179 s on base. The harness gives 171 s for the target itself. The other time was not examined.
 
 ### `unit:radio`: exactly the known base failure
 
