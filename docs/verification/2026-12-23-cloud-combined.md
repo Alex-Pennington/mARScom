@@ -2,7 +2,7 @@
 
 Verification only. No product code, test or limit was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 4 of 11 cases finished. "Queued" and "running" are not results.**
+**Status: IN PROGRESS, 6 of 11 cases finished. "Queued" and "running" are not results.**
 
 ## Inputs
 
@@ -70,9 +70,9 @@ Cases run one at a time, `unit:rx` first. The coordinator moved the last 13 case
 | `t1:stand` | PASS | 1116 s | - | - |
 | `t1:aqc` | **FAIL** | 3000 s | no, known | `B's message to A and A's receipt, every burst on QAF1`, in the second AQC pass. Same as base. |
 | `t1:groundzero` | PASS | 474 s | - | - |
-| `t1:payload-modes` | running | - | - | - |
-| `t1:wwv-clock` | queued | - | - | - |
-| `t1:standing-routing` | queued | - | - | - |
+| `t1:payload-modes` | **FAIL** | 137 s | no, known | `T1 station tables`: the station names do not resolve, so no table was read. Same as base: the phase needs station access. |
+| `t1:wwv-clock` | PASS | 31 s | - | - |
+| `t1:standing-routing` | running | - | - | - |
 | `t1:emcon` | queued | - | - | - |
 | `t1:frontend` | queued | - | - | - |
 | `t1:lqa` | queued | - | - | - |
@@ -115,3 +115,7 @@ Checked by Git blob ID and file mode, assembled station tree `4d5ad669` against 
 ### `t1:aqc`: the known second-pass failure
 
 The first AQC pass was good in all three phases, follow-on channel both ways included. Only the two follow-on phases of the second pass failed, first `B calls A`, then `A calls B`, as on base. All other phases of the call passed. PR #29 gives the cause: the `--aqc` path in `tools/agent_walk.py` runs the AQC phase twice in one run directory.
+
+### `t1:payload-modes`: the payload check passed
+
+The only failed phase is `T1 station tables`, which needs station access. The phase the case is named for, `T1 payload modes`, passed in 58.2 s. The call also ran and passed the phases `Appendix A transmit`, `110D WID 0 on ITU Poor`, `110D channel measurement`, `T1 power primitive` and `T1 tuner primitive` on this candidate's modem. No station was connected to: both names failed to resolve.
