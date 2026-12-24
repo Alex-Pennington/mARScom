@@ -32,3 +32,13 @@ for n in n1 n2; do
     echo "CASE check-candidate and test-candidate $n: PASS"
 done
 python3 -IB "$idx/ci/compare.py" "$W"
+# The pair the tiers tested (PR head c518d36) against the final pair.
+git -C "$idx" fetch -q --depth=1 origin c518d36861469058e2cdc45b46213637b14d2e7e
+git -C "$idx" worktree add -q --detach "$W/idx-tested" c518d36861469058e2cdc45b46213637b14d2e7e
+bash "$W/idx-tested/prepare-suite.sh" "$W/tested" "$W/ale" "$W/mars" > "$W/tested.log" 2>&1 || { tail -30 "$W/tested.log"; exit 1; }
+for sub in station station-core/P; do
+    git -C "$W/tested/$sub" ls-tree -r HEAD > "$W/a.txt"; git -C "$W/n1/$sub" ls-tree -r HEAD > "$W/b.txt"
+    echo "FINAL $sub commit $(git -C "$W/n1/$sub" rev-parse HEAD) tree $(git -C "$W/n1/$sub" rev-parse 'HEAD^{tree}')"
+    echo "TESTED $sub commit $(git -C "$W/tested/$sub" rev-parse HEAD) tree $(git -C "$W/tested/$sub" rev-parse 'HEAD^{tree}')"
+    { diff "$W/a.txt" "$W/b.txt" || true; } | { grep '^[<>]' || true; } | cut -f2 | sort -u | sed "s|^|DIFF $sub |"
+done
