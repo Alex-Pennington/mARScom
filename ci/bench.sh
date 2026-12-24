@@ -78,6 +78,21 @@ for c in "$@"; do
         webrun
         run "web typecheck" bash -c "cd $W/webrun && npm run typecheck"
         run "web spec names" python3 -IB $W/ci/tags.py $W/webrun ;;
+    # PROPOSED Station changes, applied to the scratch copy only: the rows above stay the branch as it is.
+    patched-ale-leg)
+        sed -i 's/MAIN: ALE link ended: /MAIN: Last call: /' $S/tests/test_ale_leg.py
+        git -C $S diff --stat
+        mkdir -p $S/.t/tmp
+        in_station "patched test_ale_leg" env TMPDIR=$S/.t/tmp python3 -I tests/test_ale_leg.py -v ;;
+    patched-modem-pin)
+        sed -i "s/^MODEM_PIN = .*/MODEM_PIN = \"$(git -C $W/s/mARScom-modem rev-parse HEAD)\"/" $S/verification/qualify_bigbrain.py
+        git -C $S diff --stat
+        rm -rf $W/q
+        in_station "patched qualify_bigbrain" python3 -IB verification/qualify_bigbrain.py --modem $W/s/mARScom-modem \
+            --link $W/s/mARScom-link --work $W/q --report $W/logs/qualify-report-patched.json
+        for t in test_bigbrain test_content_serial test_m110d_stream; do
+            in_station "patched $t" env BIGBRAIN_BIN=$W/q/bin M110D_BIN=$W/q/bin APPC_BIN=$W/q/bin python3 -I tests/$t.py -v
+        done ;;
     pair) browser pair pair ;;
     fresh) browser fresh fresh ;;
     roundtrip-both-ways) browser roundtrip-both-ways roundtrip --grep 'round trip both ways' ;;
