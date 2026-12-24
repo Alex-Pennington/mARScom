@@ -15,6 +15,6 @@
 {"name": "t1-rx", "kind": "web", "limit": 45, "cases": "t1:pair t1:standing-routing t1:emcon t1:idle-cpu"},
 {"name": "gate", "kind": "plain", "limit": 20, "cases": "contracts-gate"},
 {"name": "station-legs", "kind": "web", "limit": 45, "cases": "station-legs"},
-{"name": "browser-pair", "kind": "web", "limit": 40, "cases": "pair fresh roundtrip-both-ways"},
+{"name": "browser-pair", "kind": "web", "limit": 40, "cases": "spec-check pair fresh roundtrip-both-ways pictures"},
 {"name": "browser-roundtrip", "kind": "web", "limit": 60, "cases": "roundtrip-all"}
 ]

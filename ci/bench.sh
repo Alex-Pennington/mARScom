@@ -74,6 +74,10 @@ for c in "$@"; do
         for t in test_standing_leg test_ale_leg test_emcon_leg; do
             in_station "station $t" env TMPDIR=$S/.t/tmp python3 -I tests/$t.py -v
         done ;;
+    spec-check)
+        webrun
+        run "web typecheck" bash -c "cd $W/webrun && npm run typecheck"
+        run "web spec names" python3 -IB $W/ci/tags.py $W/webrun ;;
     pair) browser pair pair ;;
     fresh) browser fresh fresh ;;
     roundtrip-both-ways) browser roundtrip-both-ways roundtrip --grep 'round trip both ways' ;;
