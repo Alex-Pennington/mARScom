@@ -1,0 +1,15 @@
+apps/gale-web/lang/en/classic/bbs.json
+apps/gale-web/lang/en/classic/compose.json
+apps/gale-web/lang/en/classic/frame.json
+apps/gale-web/lang/en/classic/msg.json
+apps/gale-web/lang/en/classic/radio.json
+apps/gale-web/lang/en/classic/settings.json
+tests/guide_features.txt
+apps/gale-web/sheets/classic/bbs.json
+apps/gale-web/sheets/classic/compose.json
+apps/gale-web/sheets/classic/frame.json
+apps/gale-web/sheets/classic/msg.json
+apps/gale-web/sheets/classic/radio.json
+apps/gale-web/sheets/classic/settings.json
+apps/gale-web/src/classic-keys.snapshot.json
+apps/gale-web/src/sheet-render.tags.classic.json
