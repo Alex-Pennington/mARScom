@@ -1,0 +1,27 @@
+# TEMPORARY, verify/step3-1224 only. Never merge.
+name: step3 verify
+on:
+  push:
+    branches: [verify/step3-1224]
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install jsonschema==4.26.0
+      - run: bash ci/assemble.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: assemble
+          path: |
+            ${{ runner.temp }}/w/station-candidate.json
+            ${{ runner.temp }}/w/*.log
