@@ -670,3 +670,4 @@ modem tests/test_reencode_serial.py tests/test_reencode_serial.py
 modem tests/bench_reencode_serial.py tests/bench_reencode_serial.py
 station tests/test_content_serial.py tests/test_content_serial.py
 station verification/qualify_bigbrain.py verification/qualify_bigbrain.py
+station docs/rx-events.md docs/rx-events.md
