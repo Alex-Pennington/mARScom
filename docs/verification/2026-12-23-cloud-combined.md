@@ -2,7 +2,7 @@
 
 Verification only. No product code, test or limit was changed. No radio, station or on-air test was involved.
 
-**Status: IN PROGRESS, 7 of 11 cases finished. "Queued" and "running" are not results.**
+**Status: COMPLETE. All 11 cases of this worker are finished. The other 13 cases are in `verify/cloud-combined2-1223`.****
 
 ## Inputs
 
@@ -73,10 +73,10 @@ Cases run one at a time, `unit:rx` first. The coordinator moved the last 13 case
 | `t1:payload-modes` | **FAIL** | 137 s | no, known | `T1 station tables`: the station names do not resolve, so no table was read. Same as base: the phase needs station access. |
 | `t1:wwv-clock` | PASS | 31 s | - | - |
 | `t1:standing-routing` | PASS | 457 s | - | - |
-| `t1:emcon` | running | - | - | - |
-| `t1:frontend` | queued | - | - | - |
-| `t1:lqa` | queued | - | - | - |
-| `t1:idle-cpu` | queued | - | - | - |
+| `t1:emcon` | PASS | 221 s | - | - |
+| `t1:frontend` | PASS | 36 s | - | - |
+| `t1:lqa` | PASS | 247 s | - | - |
+| `t1:idle-cpu` | PASS | 44 s | - | - |
 | `t0:unit-tests` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
 | `t0:stub-e2e` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
 | `unit:radio` | run by the second worker, see `verify/cloud-combined2-1223` | - | - | - |
@@ -119,3 +119,15 @@ The first AQC pass was good in all three phases, follow-on channel both ways inc
 ### `t1:payload-modes`: the payload check passed
 
 The only failed phase is `T1 station tables`, which needs station access. The phase the case is named for, `T1 payload modes`, passed in 58.2 s. The call also ran and passed the phases `Appendix A transmit`, `110D WID 0 on ITU Poor`, `110D channel measurement`, `T1 power primitive` and `T1 tuner primitive` on this candidate's modem. No station was connected to: both names failed to resolve.
+
+## Conclusion
+
+Of the 11 cases run here, 8 passed and 3 failed. Each failure is exactly a known base failure, so nothing was rerun. No failure here comes from the merges of 2026-12-23. Times are close to base. The largest difference is `t1:stand`, 1116 s against 1018 s.
+
+This says nothing about the Modem Appendix C changes, which are not in the candidate, or about the 13 cases of the second worker.
+
+## Not tested
+
+- The Modem Appendix C changes, and the new tests left out of the map.
+- `t1:station-tables` and `t1:110d-full`, by instruction.
+- Any hardware or on-air path. MELPe was not present.
