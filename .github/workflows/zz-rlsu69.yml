@@ -1,0 +1,38 @@
+# TEMPORARY, verify/rlsu-69 only. Never merge.
+name: rlsu 69 verify
+on:
+  push:
+    branches: [verify/rlsu-69]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [base, heads]
+    name: ${{ matrix.side }} unit-ale
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash ci/setup.sh
+      - run: cd /home/bench && as-bench env SIDE=${{ matrix.side }} bash /home/work/w/idx/ci/bench-assemble.sh
+      - name: test_rlsu_leg.py alone
+        run: ssh -i "$HOME/bench_key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null bench@localhost "umask 022; cd /home/work/w/s/station && sha256sum tests/test_rlsu_leg.py && python3 -I tests/test_rlsu_leg.py -v 2>&1"
+      - name: Case unit:ale
+        if: always()
+        run: ssh -i "$HOME/bench_key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=30 bench@localhost "umask 022; bash /home/work/w/ci/bench.sh plain unit:ale"
+      - name: Collect
+        if: always()
+        run: cd /home/work/w && sudo find logs units -type f | sudo tar -czf "$GITHUB_WORKSPACE/logs.tgz" -T -
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ matrix.side }}
+          path: logs.tgz
