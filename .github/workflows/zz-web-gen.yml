@@ -1,0 +1,33 @@
+# TEMPORARY, verify/web-generated-1225 only. Never merge.
+name: web generated files
+on:
+  push:
+    branches: [verify/web-generated-1225]
+    paths: [ci/gen.trigger]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash ci/setup.sh
+      - run: cd /home/bench && as-bench env SIDE=base bash /home/work/w/idx/ci/bench-assemble.sh
+      - name: Browser system packages
+        run: cd /home/bench && sudo npx --yes playwright@latest install-deps chromium >/dev/null
+      - name: Generate
+        run: ssh -i "$HOME/bench_key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=30 bench@localhost "bash /home/work/w/ci/gen.sh"
+      - name: Collect
+        if: always()
+        run: cd /home/work/w && sudo tar -czf "$GITHUB_WORKSPACE/gen.tgz" logs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gen
+          path: gen.tgz
