@@ -30,7 +30,7 @@ for repo,sha in pins.items():
 if station.exists() or core.parent.exists():
     sys.exit('assemble in a fresh workspace')
 # Keep the original assembly timestamp when ownership changes but both trees match.
-epoch=1798198058
+epoch=1798224583
 for who in ('AUTHOR','COMMITTER'):
     os.environ.update({f'GIT_{who}_DATE':f'@{epoch} +0000', f'GIT_{who}_NAME':'mARScom',
                        f'GIT_{who}_EMAIL':'build@localhost'})
