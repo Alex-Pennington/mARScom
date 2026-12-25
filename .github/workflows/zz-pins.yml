@@ -3,6 +3,7 @@ name: station pin verify
 on:
   push:
     branches: [verify/pins-station-74]
+    paths: ['ci/**']
 permissions:
   contents: read
 jobs:

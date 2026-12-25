@@ -19,6 +19,8 @@ jobs:
             image: linuxmintd/mint22.3-amd64
           - name: Ubuntu 24.04
             image: ubuntu:24.04
+          - name: Ubuntu 24.04 second
+            image: ubuntu:24.04
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -42,9 +44,9 @@ jobs:
           docker cp install.sh pc:/home/op-7/Downloads/install.sh
           docker exec pc chown op-7:op-7 /home/op-7/Downloads/install.sh
       - name: Run it as user op-7
+        shell: bash
         run: |
           docker exec pc runuser -l op-7 -c "MARSCOM_INDEX_REF=$PR_HEAD bash Downloads/install.sh" | tee out.txt
-          test "${PIPESTATUS[0]}" = 0
       - name: Check the result
         run: |
           grep -E '^ +8 +Radio +controller runs, no radio connected$' out.txt
@@ -56,7 +58,11 @@ jobs:
             systemctl is-active gale-rx'
       - name: Log
         if: failure()
-        run: docker exec pc sh -c 'tail -n 80 /home/op-7/.local/state/marscom-install/run-*.log; journalctl -u gale-rx -n 40'
+        run: |
+          docker exec pc sh -c 'b=/home/op-7/.cache/phoenix-nest-mars/build/Testing/Temporary
+            cat $b/LastTestsFailed.log
+            grep -B3 -A40 -E "FAIL|Assert|assert|Test Failed" $b/LastTest.log | tail -n 150
+            journalctl -u gale-rx -n 20'
   runner:
     name: runner ubuntu-24.04, ${{ matrix.name }}
     strategy:
@@ -71,6 +77,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Download the script alone and run it
+        shell: bash
         run: |
           mkdir "$HOME/Downloads-new" && cd "$HOME/Downloads-new"
           curl -fsSL -O https://raw.githubusercontent.com/Alex-Pennington/mARScom-station/main/scripts/install.sh
