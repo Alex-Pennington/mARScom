@@ -26,7 +26,7 @@ jobs:
     steps:
       - name: Download the script alone
         run: |
-          curl -fsSL -o install.sh https://raw.githubusercontent.com/Alex-Pennington/mARScom-station/main/scripts/install.sh
+          curl -fsSL -o install.sh https://raw.githubusercontent.com/Alex-Pennington/mARScom-station/89aaaf6eb7beb0f25e54abbf3868953c0a60027c/scripts/install.sh
           sha256sum install.sh
           ls -A
       - name: Start the computer
@@ -69,8 +69,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: PR head
+          - name: pinned script, PR head
+            script: 89aaaf6eb7beb0f25e54abbf3868953c0a60027c
             want: pass
+          - name: main script, index main (control)
+            script: main
+            want: control
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -78,7 +82,7 @@ jobs:
         shell: bash
         run: |
           mkdir "$HOME/Downloads-new" && cd "$HOME/Downloads-new"
-          curl -fsSL -O https://raw.githubusercontent.com/Alex-Pennington/mARScom-station/main/scripts/install.sh
+          curl -fsSL -O https://raw.githubusercontent.com/Alex-Pennington/mARScom-station/${{ matrix.script }}/scripts/install.sh
           sha256sum install.sh
           ls -A
           export XDG_RUNTIME_DIR=/run/user/$(id -u)
@@ -94,6 +98,6 @@ jobs:
             test "$(git -C "$HOME/.local/share/marscom-install/src/mARScom-station" rev-parse HEAD)" = 89aaaf6eb7beb0f25e54abbf3868953c0a60027c
           else
             test "$rc" != 0
-            grep -F 'has no controller that runs with no radio' out.txt
-            grep -E '^ +8 +Radio +failed$' out.txt
+            grep -F 'install_receiver.sh: No such file or directory' out.txt
+            grep -E '^ +9 +Receiver +failed$' out.txt
           fi
