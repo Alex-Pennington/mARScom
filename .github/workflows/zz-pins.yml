@@ -1,0 +1,52 @@
+# TEMPORARY, verify/pins-station-74 only. Never merge.
+name: station pin verify
+on:
+  push:
+    branches: [verify/pins-station-74]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.j.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: j
+        run: echo "jobs=$(jq -c . ci/jobs.json)" >> "$GITHUB_OUTPUT"
+  test:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    name: ${{ matrix.side }} ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.limit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash ci/setup.sh
+      - run: cd /home/bench && as-bench env SIDE=${{ matrix.side }} bash /home/work/w/idx/ci/bench-assemble.sh
+      - name: Browser system packages
+        if: matrix.kind == 'web'
+        run: |
+          cd /home/work/w/s/station/apps/gale-web 2>/dev/null || cd /home/bench
+          sudo npx --yes playwright@latest install-deps chromium >/dev/null
+      - name: Cases
+        run: ssh -i "$HOME/bench_key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=30 bench@localhost "umask 022; bash /home/work/w/ci/bench.sh ${{ matrix.kind }} ${{ matrix.cases }}"
+      - name: Collect
+        if: always()
+        run: cd /home/work/w && { sudo find logs units s/station/local/test-results -type f; sudo find s/station/.t/tmp -type f -name '*.log'; } | sudo tar -czf "$GITHUB_WORKSPACE/logs.tgz" -T -
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ matrix.side }}-${{ matrix.name }}
+          path: logs.tgz
