@@ -181,3 +181,48 @@ Scope: finish every open item of the index that needs no station, in all suite r
 - Found and not fixed: Station #68 (fallback channel table has no antenna ports), Station #69 (`test_rlsu_leg`), Apps #21 (docs on the tuner sequence).
 - 21 help pages have a title that differs from their screen name; the list is in a comment on Web PR 19.
 - Three workspaces stay because the removal guard protects scratch copies in them: `mARScom/.claude/worktrees/pins-6`, `mARScom/.claude/worktrees/proof-5`, `mARScom-web/.claude/worktrees/nostation-5-web`. Their branches are on GitHub.
+
+## 2026-12-25 — tyr-marscom-orchestrator-1223-2050 (three findings and the antenna port)
+
+Scope: the three findings of the entry before, chosen by Alex, and his ruling on the antenna port.
+
+### What changed
+
+- Alex rules in the question dialog, 2026-12-25: "Table decides". Only the station's channel table sets the tuner's antenna ports.
+- Radio controller: with no channel table of record the port is 1, and a channel whose old entry names another port is not keyed, with the reason. With `tuner-via-core = yes` the port that the tuner reports must equal the table's port (Station PR 71, closes Station #68).
+- Core: ignore a port sent in `channel_put`, with a note; serve the table's port or null; a reload replaces old ports (Network PR 12, Apps PR 23).
+- Channel form and CHANNELS screen show the ports, or "not known", and take none (Apps PR 23, Web PR 20). Help cards in English and STE say the same (Tutorials PR 4, Contracts PR 10).
+- `test_rlsu_leg` isolates the station files, so it passes where no private station map exists (Station PR 70, closes Station #69). No product change.
+- Apps docs describe who runs the tuner sequence (Apps PR 22, closes Apps #21).
+- Index: pin the new mains (PR 41).
+
+### Verified
+
+- Final index tree, 18 hosted jobs: https://github.com/Alex-Pennington/mARScom/actions/runs/51714590360. Compared case by case with run 51686462572: only `unit:ale` differs, from fail to pass. Core `ctest` 76 of 76, station `ctest` 21 of 21.
+- Cases that still fail, before and after: `unit:radio` (Station #57), `t0:service-names` (Station #55), `t1:payload-modes`, 7 browser pair tests, `qualify_bigbrain`, `summary-page-without-cluster`.
+- Station PR 71: https://github.com/Alex-Pennington/mARScom-station/actions/runs/51702817878. The new refusal test fails without the change and passes with it.
+- Not tested: any radio, station or real tuner.
+
+### Sessions started
+
+None. In-process subagents only, all finished.
+
+### Tokens
+
+`weekly-tokens.py 2026-12-23T20:51:01Z`, exit 0. Totals of this session since its start: 651 requests, 163,750,571 tokens, peak context 366,367, 7 compactions; 22 requests, 3,242,364 tokens, peak context 199,381, 0 compactions. Subagents that are new or did more work since the entry before (totals since the start):
+
+| Subagent | Requests | Tokens | Peak | Compactions |
+|---|---|---|---|---|
+| Index: move to the new versions and test | 32 | 3,152,529 | 141,411 | 0 |
+| Ten failing ALE tests: cause and fix | 22 | 1,942,572 | 122,067 | 0 |
+| Antenna ports in the substitute channel table | 47 | 6,540,477 | 210,910 | 0 |
+| Channel form shows the real antenna port | 111 | 19,427,102 | 366,711 | 1 |
+| Correct two documents on the tuner | 18 | 1,847,860 | 149,426 | 0 |
+
+### Next
+
+- Radio work: #3, #15, Station #37, and the tuner port change on a real tuner. The stations become available when all primary cluster loads have run (Alex, 2026-12-25). Transmission needs his go each time.
+- With `tuner-via-core = yes` (off by default) the core still tells the tuner its receive port after a tune. The transmit port is checked.
+- The review record of the two changed help cards holds the author's review only.
+- `test_gale_term.py`, `test_a_send_naming_a_private_name_needs_y`, fails in Web's own staged test on main and with the change alike.
+- Three workspaces stay because the removal guard protects scratch files or copies in them: `pins-6` and `proof-5` in this repo, and `nostation-5-web` in mARScom-web.
