@@ -855,3 +855,7 @@ web src/screens/channels/Channels.tsx apps/gale-web/src/screens/channels/Channel
 web src/screens/forms/FormEdit.tsx apps/gale-web/src/screens/forms/FormEdit.tsx
 web src/screens/forms/forms.test.tsx apps/gale-web/src/screens/forms/forms.test.tsx
 web src/screens/forms/gates.ts apps/gale-web/src/screens/forms/gates.ts
+web e2e/chat-plain.spec.ts apps/gale-web/e2e/chat-plain.spec.ts
+web src/screens/chat/Chat.tsx apps/gale-web/src/screens/chat/Chat.tsx
+web src/screens/chat/acts.ts apps/gale-web/src/screens/chat/acts.ts
+web src/screens/rxlog/rx.ts apps/gale-web/src/screens/rxlog/rx.ts
