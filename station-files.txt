@@ -848,3 +848,10 @@ modem third_party/m110-modem/test/lan/appa_110d.py third_party/m110-modem/test/l
 modem third_party/m110b-appc/src/channel.cpp third_party/m110b-appc/src/channel.cpp
 modem third_party/m110b-appc/src/dsp.cpp third_party/m110b-appc/src/dsp.cpp
 modem third_party/m110b-appc/src/dsp.h third_party/m110b-appc/src/dsp.h
+web e2e/settings.spec.ts apps/gale-web/e2e/settings.spec.ts
+web src/core/api.ts apps/gale-web/src/core/api.ts
+web src/core/stub-settings.ts apps/gale-web/src/core/stub-settings.ts
+web src/screens/channels/Channels.tsx apps/gale-web/src/screens/channels/Channels.tsx
+web src/screens/forms/FormEdit.tsx apps/gale-web/src/screens/forms/FormEdit.tsx
+web src/screens/forms/forms.test.tsx apps/gale-web/src/screens/forms/forms.test.tsx
+web src/screens/forms/gates.ts apps/gale-web/src/screens/forms/gates.ts
