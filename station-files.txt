@@ -883,3 +883,9 @@ harness apps/gale-web/e2e-roundtrip/strip-fit.spec.ts apps/gale-web/e2e-roundtri
 harness apps/gale-web/e2e-roundtrip/voice.spec.ts apps/gale-web/e2e-roundtrip/voice.spec.ts
 harness apps/gale-web/e2e-roundtrip/voice.ts apps/gale-web/e2e-roundtrip/voice.ts
 web kiosk/gale-kiosk-walk-relay apps/gale-web/kiosk/gale-kiosk-walk-relay
+station scripts/install.sh scripts/install.sh
+station integration/tools/health_sample.py integration/tools/health_sample.py
+station tests/test_station_values.py tests/test_station_values.py
+station tests/test_install_idle_cpu.py tests/test_install_idle_cpu.py
+station tests/test_install_gaps.py tests/test_install_gaps.py
+station tests/test_fresh_records.py tests/test_fresh_records.py
