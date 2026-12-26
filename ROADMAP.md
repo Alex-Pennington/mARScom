@@ -32,12 +32,14 @@ To change the roadmap, change this file and its date.
 6. Do the JITC scan test for ALE on a station.
 7. Complete the framework for the tutorials.
 8. Make the service modules:
-   - The program contains only the ACP standards.
+   - The program that we distribute, with its own PN cipher module, follows the ACP standards as written.
    - A module for a service has two optional parts: the message form, with its digest, and the cipher.
    - The message form part reads a message and gives its kind, its fields and the digest result. It also writes a
      message from the fields.
    - The service file names the module. An agency adds its own module. A private module does not go into these repos.
-   - The MARS message forms and the MARS digest move into a MARS module. The messages on the air stay the same.
+   - All deviations that come from the MSC program or from MARS practice move into the module of the MARS service. The
+     MARS messages on the air stay the same.
+   - All other services, with the amateur service, send the ACP form only.
 9. Make the setup tool for the station files:
    - The tool installs the module that the service file names.
    - The tool asks for each value in plain words and explains it.
