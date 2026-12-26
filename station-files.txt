@@ -868,3 +868,8 @@ station tests/test_station_health.py tests/test_station_health.py
 station tools/station_health.py tools/station_health.py
 station scripts/station_radio.py scripts/station_radio.py
 station scripts/station_values.py scripts/station_values.py
+station tests/test_station_values.py tests/test_station_values.py
+station tests/test_install_idle_cpu.py tests/test_install_idle_cpu.py
+station scripts/install.sh scripts/install.sh
+station integration/tools/health_sample.py integration/tools/health_sample.py
+web kiosk/gale-kiosk-walk-relay apps/gale-web/kiosk/gale-kiosk-walk-relay
