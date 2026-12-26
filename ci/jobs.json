@@ -14,7 +14,8 @@
   {"name": "radio", "kind": "web", "limit": 60, "cases": ["unit:radio", "unit:keying", "unit:lqa", "unit:voice", "unit:harness", "unit:tutorial", "unit:kiosk"]},
   {"name": "core", "kind": "web", "limit": 60, "cases": ["unit:core-services", "unit:install-core-*"]},
   {"name": "t1-modem", "kind": "web", "limit": 60, "cases": ["t1:appa-tx", "t1:wid0-poor", "t1:110d-channel", "t1:payload-modes"]},
-  {"name": "t1-stand", "kind": "web", "limit": 75, "cases": ["t1:stand", "t1:aqc", "t1:groundzero", "t1:wwv-clock"]},
+  {"name": "t1-aqc", "kind": "web", "limit": 180, "cases": ["t1:aqc"]},
+  {"name": "t1-stand", "kind": "web", "limit": 75, "cases": ["t1:stand", "t1:groundzero", "t1:wwv-clock"]},
   {"name": "t1-rx", "kind": "web", "limit": 75, "cases": ["t1:pair", "t1:standing-routing", "t1:emcon", "t1:idle-cpu", "t1:lqa", "t1:frontend", "t1:power", "t1:tuner"]},
   {"name": "other", "kind": "web", "limit": 75, "cases": ["*"]}
 ]

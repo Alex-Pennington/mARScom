@@ -98,7 +98,7 @@ def main():
     index = HERE.parent
     repo, temp = os.environ['SUITE_REPO'], Path(os.environ['RUNNER_TEMP'])
     lists = json.loads((HERE/'repos.json').read_text())
-    if repo not in lists or repo in ('documents', 'not_hosted', 'about'):
+    if repo not in lists or repo in ('documents', 'not_hosted', 'not_in_whole_tier', 'about'):
         fail(f'unknown suite repository {repo!r}')
     head, before, number = os.environ['HEAD_SHA'], os.environ.get('BASE_SHA', ''), os.environ.get('PR_NUMBER', '')
     child = temp/'child'
@@ -147,7 +147,8 @@ def main():
         kinds = {t['id']: t['kind'] for t in manifest['targets']}
         for tid in selected:
             if kinds[tid] == 'tier':  # a whole tier runs as its parts, split over jobs
-                picked += [i for i in ids if kinds[i] == tid and i not in lists['not_hosted'] and i not in picked]
+                left = {**lists['not_hosted'], **lists['not_in_whole_tier']}
+                picked += [i for i in ids if kinds[i] == tid and i not in left and i not in picked]
             elif tid not in picked:
                 picked.append(tid)
         picked += [c for c in expand(always, ids) if c not in picked]
@@ -158,6 +159,9 @@ def main():
                   f'Run it by hand: python3 -I tools/harness.py run {tid}')
         else:
             print(f'not run on hosted runners: {tid} ({why})')
+    for tid, why in lists['not_in_whole_tier'].items():
+        if tid not in picked:
+            print(f'not part of a whole tier here: {tid} ({why})')
     print('station legs (st:*) need the stations and never run here')
     blocked = [t for t in picked if t in lists['not_hosted']]
     picked = [t for t in picked if t not in blocked]

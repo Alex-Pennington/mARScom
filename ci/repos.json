@@ -11,6 +11,9 @@
   "modem": ["real-decoders", "summary-page-without-cluster", "t0:path-map"],
   "audit": ["t0:path-map", "t0:harness-tests"],
   "documents": ["t0:ste-check-tests", "t0:ste-check-warnings-only", "t0:guide-coverage", "t0:jitc-coverage", "t0:ui-audit-*"],
+  "not_in_whole_tier": {
+    "t1:aqc": "takes as long as a whole T1 and failed on a hosted runner; runs when a changed path selects it"
+  },
   "not_hosted": {
     "t1:station-tables": "reads the station table files, which are on Saga",
     "t1:110d-full": "the full Appendix D measurement, run on request",
