@@ -259,3 +259,22 @@ None. In-process subagents only, all finished.
 - Station #90: the station's own ALE and ARQ link frames are not marked as its own transmission.
 - Station #91: two install and health tests are not in the full suite.
 - #3, #15 and the bench items in #20. The tuner stays out of the RF path until its RF intrusion problem is solved (Alex, 2026-12-25).
+
+## 2026-12-26 — tyr-marscom-orchestrator-1223-2050 (two gaps closed, every data mode tested)
+
+### What changed
+
+- Station #90 closed: the fault did not exist. Link frames already mark the station's own transmission, through mARScom-link. Six tests now hold it (Station PR 93).
+- Station #91 closed: the two install and health tests are in the harness targets and the index map, so the full suite runs them (Station PR 92, index PR 47).
+
+### Verified
+
+- Every data mode, one message each, both directions, 5 W into dummy loads: 65 of 99 exact from Har to Gangleri, 55 of 99 from Gangleri to Har. The fast modes fail. Har's receive passband ends at 2440 Hz and is the likely cause. Table and method in #3.
+- Index suite on PR 47's tree: https://github.com/Alex-Pennington/mARScom/actions/runs/51923251319, 18 jobs, the same case results as run 51878137935.
+- Not tested: an error rate per mode, the transmit passbands, an antenna, voice.
+
+### Next
+
+- Link #16: stopping ALE link control during a frame may leave the key window open. Not tested.
+- #15, Station #37 and the bench items in #20.
+- The stations need no new install: only tests changed.
