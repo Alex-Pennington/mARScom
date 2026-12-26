@@ -889,3 +889,10 @@ station tests/test_station_values.py tests/test_station_values.py
 station tests/test_install_idle_cpu.py tests/test_install_idle_cpu.py
 station tests/test_install_gaps.py tests/test_install_gaps.py
 station tests/test_fresh_records.py tests/test_fresh_records.py
+station scripts/install_modems.sh scripts/install_modems.sh
+station scripts/install_receiver.sh scripts/install_receiver.sh
+station scripts/install_fresh.sh scripts/install_fresh.sh
+station scripts/fresh_records.py scripts/fresh_records.py
+station scripts/ale_records_station.sh scripts/ale_records_station.sh
+station scripts/ale_catchup_station.sh scripts/ale_catchup_station.sh
+station docs/install-programs.md docs/install-programs.md
