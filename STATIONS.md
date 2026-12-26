@@ -2,7 +2,7 @@
 
 [Bench coordination in issue 20](https://github.com/Alex-Pennington/mARScom/issues/20) (succeeds [issue 1](https://github.com/Alex-Pennington/mARScom/issues/1)) · [Pair receipt](station-candidate.json) · [Owner map](station-files.txt) · [Pinned children](station-pins.txt)
 
-The index composes and identifies a release. Edit the owning child, review the diff, then refresh the pins and reproduce the pair twice before publishing a new receipt. Never edit generated checkouts. Station owns controller commands, menu, preflight, station tests and the fresh gate. Audit owns cross-layer CI and integration tests. Web owns browser fixtures and walks. Modem, Link, Apps and Contracts supply their own sources and checks. Apps assembles the appliance with Network and Contracts. Historical audit replay uses the frozen Phase 30 recipe.
+The index composes and identifies a release. Edit the owning child, review the diff, then refresh the pins and reproduce the pair twice before publishing a new receipt. Never edit generated checkouts. Station owns controller commands, menu, preflight, station tests and the fresh gate. Audit owns cross-layer CI and integration tests. Web owns browser fixtures. Harness owns the T6 steps, their tests and the walks of their browser specs (the owner `harness` in the owner map). Modem, Link, Apps and Contracts supply their own sources and checks. Apps assembles the appliance with Network and Contracts. Historical audit replay uses the frozen Phase 30 recipe.
 
 ## Ownership checks
 
@@ -21,7 +21,7 @@ bash suite-harness.sh release32 preflight t0 t1
 bash suite-harness.sh release32 run t0 t1
 ```
 
-Preparation fetches eight pinned child commits and checks the map, contracts, local receipt and Git bundle targets. The generated commits are local descendants of the two recorded bases. The local harness uses station-core/P at marscom-release. It disables result reuse, remote archive execution and legacy mode table writes. Use the bench environment for test dependencies, short runtime scratch, private station configuration, slot and station locks. Store evidence outside the tracked trees. Repeat both tiers for this candidate. Earlier T0 and dry runs cover different inputs.
+Preparation fetches nine pinned child commits and checks the map, contracts, local receipt and Git bundle targets. The generated commits are local descendants of the two recorded bases. The local harness uses station-core/P at marscom-release. It disables result reuse, remote archive execution and legacy mode table writes. Use the bench environment for test dependencies, short runtime scratch, private station configuration, slot and station locks. Store evidence outside the tracked trees. Repeat both tiers for this candidate. Earlier T0 and dry runs cover different inputs.
 
 ## Bench only
 
