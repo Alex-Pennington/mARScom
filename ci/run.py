@@ -248,6 +248,9 @@ def names(text, roots=()):
             ctests.add('ctest ' + ctest.group(1))
     found = (tests or crosses) | ctests
     found |= {norm(line) for line in lines if CAUSE.search(line)}
+    # A step or a unit file that fails is named even when other failures in the same case have test names.
+    found |= {norm(line) for line in lines if line.startswith('FAIL step ')}
+    found |= {f'{name} failed' for name in re.findall(r'\b(tests/\S+\.py) (?:exit -?\d+|timed out)', text)}
     if not tests and not crosses:
         cause = re.compile(r'(?i)\bFAIL(ED)?\b|error:|mismatch|difference|AssertionError|core-api\.json')
         found |= {norm(line) for line in lines if cause.search(line)}
