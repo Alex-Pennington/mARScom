@@ -11,7 +11,6 @@ git -C mars checkout -q f1e2d4024907cf46389875acc77d6846b5e70cc2
 ln -s $W/mars /home/bench/phoenix_nest_mars
 [[ $SIDE == heads ]] && { mkdir -p heads; python3 -IB idx/ci/heads.py idx ale heads; }
 if ! bash idx/prepare-suite.sh $W/s $W/ale $W/mars > logs/prepare.log 2>&1; then
-    grep -E '^unmapped' logs/prepare.log || true
     grep -q 'index inputs changed' logs/prepare.log || { tail -60 logs/prepare.log; exit 1; }
     python3 -IB idx/ci/receipt.py idx s
     python3 -IB idx/check-candidate.py s
