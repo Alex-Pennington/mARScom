@@ -859,3 +859,7 @@ web e2e/chat-plain.spec.ts apps/gale-web/e2e/chat-plain.spec.ts
 web src/screens/chat/Chat.tsx apps/gale-web/src/screens/chat/Chat.tsx
 web src/screens/chat/acts.ts apps/gale-web/src/screens/chat/acts.ts
 web src/screens/rxlog/rx.ts apps/gale-web/src/screens/rxlog/rx.ts
+station docs/radio-install.md docs/radio-install.md
+station examples/scripts/ale_scan_alpha.sh examples/scripts/ale_scan_alpha.sh
+station scripts/ale_engine_station.sh scripts/ale_engine_station.sh
+station scripts/lib_store.sh scripts/lib_store.sh
