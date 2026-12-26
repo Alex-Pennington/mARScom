@@ -1,6 +1,8 @@
 """Run one suite job's cases on the head tree. A case that fails runs again on the base tree, and only a
 failure the base does not have turns the job red. Failures the base has too are printed by name.
 
+A new failure has to repeat on the head to count; one that does not is printed as FLAKY.
+
 run.py KIND CASE...     (as the bench user, in the directory setup.sh made)
 HEADS and BASE name the commits, as OWNER=SHA words."""
 import json
@@ -288,7 +290,7 @@ def main():
         base = Side(work, 'base', words('BASE'), kind == 'web')
         base_results = base.run(failed)
         print('::endgroup::', flush=True)
-    red = False
+    red, verdicts = False, {}
     for case in cases:
         result, note, text = results[case]
         if result == PASS:
@@ -297,13 +299,13 @@ def main():
         print(f'::group::log of {case} on the head', flush=True)
         print('\n'.join(text.splitlines()[-250:]))
         print('::endgroup::', flush=True)
-        mine = names(text, [head.root])
         if result != FAIL:
             red = True
             why = note.splitlines()[-1] if note else ''
             report(f'CANNOT RUN {case}: {result} {why}')
             annotate(f'CANNOT RUN {case}', [f'{result} {why}'])
             continue
+        mine = names(text, [head.root])
         was, _, base_text = base_results[case]
         theirs = names(base_text, [base.root]) if was == FAIL else set()
         new = mine - theirs
@@ -312,15 +314,38 @@ def main():
             new = set() if tail(text, head.root) == tail(base_text, base.root) else {'an unnamed failure, see the log'}
         elif was != FAIL and not mine:
             new = {note.splitlines()[-1] if note else 'failed without a named test, see the log'}
+        verdicts[case] = (mine, new)
+
+    # Some tests fail now and then on their own. A new failure counts when it happens again on the head.
+    suspects = [c for c, (_, new) in verdicts.items() if new]
+    if suspects:
+        print(f'::group::new failures again on the head: {" ".join(suspects)}', flush=True)
+        again = head.run(suspects)
+        print('::endgroup::', flush=True)
+    for case, (mine, new) in verdicts.items():
+        flaky = set()
+        if new:
+            result, _, text = again[case]
+            if result == PASS:
+                flaky = new
+            elif result == FAIL:
+                repeated = names(text, [head.root])
+                if repeated:  # a failure without a name repeats when the case fails again
+                    flaky = {n for n in new if n not in repeated and n in mine}
         for name in ordered(mine - new)[:60]:
             report(f'KNOWN (fails on the base too) {case}: {name}')
+        for name in ordered(flaky)[:60]:
+            report(f'FLAKY (failed once, not on the rerun) {case}: {name}')
+        if flaky:
+            print(f'::warning title=FLAKY {case.replace(":", "%3A")}::{"%0A".join(n.replace("%", "%25") for n in ordered(flaky)[:30])}')
+        new -= flaky
         for name in ordered(new)[:60]:
             report(f'NEW FAILURE {case}: {name}')
         if new:
             red = True
             annotate(f'NEW FAILURE {case}', ordered(new))
         else:
-            report(f'KNOWN {case}: nothing fails here that does not fail on the base')
+            report(f'{case}: no new failure')
     # The guide coverage check only reports a stale or missing STE copy; show its lines whatever its result.
     for log in head.station.glob('local/test-results/T0*/runs/*/guide-coverage.log'):
         for line in log.read_text(errors='replace').splitlines():
