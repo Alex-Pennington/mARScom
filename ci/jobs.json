@@ -1,0 +1,21 @@
+[
+  {"name": "documents", "kind": "web", "limit": 30, "cases": []},
+  {"name": "t0", "kind": "web", "limit": 60, "cases": ["t0:*", "core-guide"]},
+  {"name": "browser-pair", "kind": "web", "limit": 60, "cases": ["spec-check", "pair", "fresh"]},
+  {"name": "browser-roundtrip", "kind": "web", "limit": 60, "cases": ["roundtrip-all"]},
+  {"name": "contracts", "kind": "plain", "limit": 30, "cases": ["contracts-gate"]},
+  {"name": "ctest", "kind": "plain", "limit": 90, "cases": ["ctest-station", "ctest-core"]},
+  {"name": "modem", "kind": "plain", "limit": 120, "cases": ["unit:modem", "unit:live-110d", "unit:rx-offline", "summary-page-without-cluster"]},
+  {"name": "real-decoders", "kind": "plain", "limit": 90, "cases": ["real-decoders"]},
+  {"name": "m110-rx-tx", "kind": "plain", "limit": 60, "cases": ["unit:m110-modem-rx", "unit:m110-modem-tx"]},
+  {"name": "m110-m75-lan", "kind": "plain", "limit": 60, "cases": ["unit:m110-modem-m75", "unit:m110-modem-lan"]},
+  {"name": "s5066", "kind": "plain", "limit": 60, "cases": ["unit:5066"]},
+  {"name": "rx", "kind": "web", "limit": 60, "cases": ["unit:rx", "unit:ale", "unit:ale-rx", "unit:controller-layers", "unit:emcon", "unit:standing", "unit:scan-clock"]},
+  {"name": "radio", "kind": "web", "limit": 60, "cases": ["unit:radio", "unit:keying", "unit:lqa", "unit:voice", "unit:harness", "unit:tutorial", "unit:kiosk"]},
+  {"name": "core", "kind": "web", "limit": 60, "cases": ["unit:core-services", "unit:install-core-*"]},
+  {"name": "t1-modem", "kind": "web", "limit": 60, "cases": ["t1:appa-tx", "t1:wid0-poor", "t1:110d-channel", "t1:payload-modes"]},
+  {"name": "t1-aqc", "kind": "web", "limit": 180, "cases": ["t1:aqc"]},
+  {"name": "t1-stand", "kind": "web", "limit": 75, "cases": ["t1:stand", "t1:groundzero", "t1:wwv-clock"]},
+  {"name": "t1-rx", "kind": "web", "limit": 75, "cases": ["t1:pair", "t1:standing-routing", "t1:emcon", "t1:idle-cpu", "t1:lqa", "t1:frontend", "t1:power", "t1:tuner"]},
+  {"name": "other", "kind": "web", "limit": 75, "cases": ["*"]}
+]
