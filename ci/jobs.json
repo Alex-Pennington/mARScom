@@ -1,0 +1,4 @@
+[
+{"name": "assemble-a", "kind": "plain", "limit": 20, "cases": "contracts-gate", "side": "base"},
+{"name": "assemble-b", "kind": "plain", "limit": 20, "cases": "contracts-gate", "side": "base"}
+]
