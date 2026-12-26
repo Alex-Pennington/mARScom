@@ -226,3 +226,36 @@ None. In-process subagents only, all finished.
 - The review record of the two changed help cards holds the author's review only.
 - `test_gale_term.py`, `test_a_send_naming_a_private_name_needs_y`, fails in Web's own staged test on main and with the change alike.
 - Three workspaces stay because the removal guard protects scratch files or copies in them: `pins-6` and `proof-5` in this repo, and `nostation-5-web` in mARScom-web.
+
+## 2026-12-26 — tyr-marscom-orchestrator-1223-2050 (stations from scratch, first exchange between them)
+
+### What changed
+
+- `scripts/install.sh` in mARScom-station builds a station from a plain computer: core, screen, radio, records, health, time, GPS, SDR receiver, modem programs and live decoders (Station PRs 81, 84 to 89). It runs again without a change to a station in service, and it stops if the transmit state is looser than at the start.
+- A radio on a Raspberry Pi is supported, with live decoders on the Pi's sound stream (Station PRs 86, 89).
+- Message text goes out as written: no frequency check, and any classification of the list (Alex, 2026-12-25; Apps PRs 25, 26, Web PRs 21 to 23, Network PR 14, Contracts PR 11).
+- Index: pins the Station main with all of this, so `install.sh` downloaded alone installs the modem programs, and the receiver when the SDRplay file is given (PRs 44, 45).
+
+### Verified
+
+- Both stations installed with the script at Station `39af8ee`, every stage done, no failed service.
+- On the two stations, 5 W into dummy loads, one channel, reception through the air between the dummy loads:
+  - 110A 600S in both directions and 110D D3S from Har to Gangleri: every byte correct.
+  - ALE call, answer and link in both directions. Answer 1.14 s, limit 1.31 s.
+  - Formal message from Har, receipt from Gangleri, shown at the message on Har.
+- Index suite: https://github.com/Alex-Pennington/mARScom/actions/runs/51878137935, 18 jobs, the same case results as PR 44's run. New user's path: https://github.com/Alex-Pennington/mARScom/actions/runs/51878137945, 5 of 5.
+- Not tested: an antenna, more than 5 W, the tuner in the RF path, 110D and a formal message from Gangleri, 110B App. C on the air, voice.
+
+### Sessions started
+
+None. In-process subagents only, all finished.
+
+### Tokens
+
+`weekly-tokens.py 2026-12-23T20:51:01Z`, exit 0. This session since its start: 1,118 requests, 279,985,544 tokens, peak context 366,829, 12 compactions. 47 subagents.
+
+### Next
+
+- Station #90: the station's own ALE and ARQ link frames are not marked as its own transmission.
+- Station #91: two install and health tests are not in the full suite.
+- #3, #15 and the bench items in #20. The tuner stays out of the RF path until its RF intrusion problem is solved (Alex, 2026-12-25).
