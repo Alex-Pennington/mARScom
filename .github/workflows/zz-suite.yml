@@ -1,8 +1,8 @@
-# TEMPORARY, verify/pins-harness-1226 only. Never merge.
+# TEMPORARY, verify/t0t1-published-1226 only. Never merge.
 name: station pin suite
 on:
   push:
-    branches: [verify/pins-harness-1226]
+    branches: [verify/t0t1-published-1226]
 permissions:
   contents: read
 jobs:
