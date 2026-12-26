@@ -31,7 +31,15 @@ To change the roadmap, change this file and its date.
 5. Do the two STANAG 4415 interference tests at 75 bps.
 6. Do the JITC scan test for ALE on a station.
 7. Complete the framework for the tutorials.
-8. Make the setup tool for the station files:
+8. Make the service modules:
+   - The program contains only the ACP standards.
+   - A module for a service has two optional parts: the message form, with its digest, and the cipher.
+   - The message form part reads a message and gives its kind, its fields and the digest result. It also writes a
+     message from the fields.
+   - The service file names the module. An agency adds its own module. A private module does not go into these repos.
+   - The MARS message forms and the MARS digest move into a MARS module. The messages on the air stay the same.
+9. Make the setup tool for the station files:
+   - The tool installs the module that the service file names.
    - The tool asks for each value in plain words and explains it.
    - The tool finds the radio, the sound card and the ports where possible.
    - The tool sets up each service, with encryption on or off. It explains the effect and the responsibility of the
@@ -39,9 +47,9 @@ To change the roadmap, change this file and its date.
    - The tool examines the values with the same checks as the install script, and writes the station files.
    - Encryption stays in the service file. The operator does not change it during operation, and SETTINGS does not show it.
    - The software names no law of a country as the reason for a setting.
-9. Install the appliance on the computer of a real tester, with the setup tool.
-10. Update the leadership brief and the proofs page.
-11. Alex examines all the screens at the station.
+10. Install the appliance on the computer of a real tester, with the setup tool.
+11. Update the leadership brief and the proofs page.
+12. Alex examines all the screens at the station.
 
 **Complete when:** each condition has a test result in the repo.
 
