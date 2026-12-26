@@ -1,6 +1,6 @@
 # mARScom
 
-[Station integration and bench handoff](STATIONS.md) · [Coordination #20](https://github.com/Alex-Pennington/mARScom/issues/20) (succeeds [#1](https://github.com/Alex-Pennington/mARScom/issues/1))
+**[Current roadmap, 2026-12-26](ROADMAP.md)** · [Station integration and bench handoff](STATIONS.md) · [Coordination #20](https://github.com/Alex-Pennington/mARScom/issues/20) (succeeds [#1](https://github.com/Alex-Pennington/mARScom/issues/1))
 
 **[Issue 3 · Modem-only engineering test](https://github.com/Alex-Pennington/mARScom/issues/3)**
 
