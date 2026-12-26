@@ -1,5 +1,5 @@
 # TEMPORARY, verify/pins-station-1226 only. Never merge.
-name: station pin verify
+name: station pin suite
 on:
   push:
     branches: [verify/pins-station-1226]

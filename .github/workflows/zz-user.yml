@@ -1,0 +1,147 @@
+# TEMPORARY, verify/pins-station-1226 only. Never merge.
+# The new user's path: scripts/install.sh downloaded alone from Station main, never from a checkout.
+# Then the Station repository's own install test (stand-in radios and SDRplay file) with this index.
+name: station pin new user
+on:
+  push:
+    branches: [verify/pins-station-1226]
+permissions:
+  contents: read
+env:
+  PR_HEAD: 10b8967366e639f0201e741d4852053e78816407
+  STATION: 39af8eeb3eec97ae40e21367393811a412993047
+jobs:
+  container:
+    name: alone, clean ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux Mint 22.3
+            image: linuxmintd/mint22.3-amd64
+          - name: Ubuntu 24.04
+            image: ubuntu:24.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Download the script alone
+        run: |
+          curl -fsSL -o install.sh https://raw.githubusercontent.com/Alex-Pennington/mARScom-station/main/scripts/install.sh
+          sha256sum install.sh
+          ls -A
+      - name: Start the computer
+        run: |
+          docker build -t station - <<'DOCKERFILE'
+          FROM ${{ matrix.image }}
+          ENV DEBIAN_FRONTEND=noninteractive
+          RUN apt-get update && apt-get install -y --no-install-recommends systemd systemd-sysv dbus dbus-user-session libpam-systemd sudo
+          DOCKERFILE
+          docker run -d --name pc --hostname field-box --privileged --cgroupns=host \
+            -v /sys/fs/cgroup:/sys/fs/cgroup:rw --tmpfs /run --tmpfs /run/lock station /sbin/init
+          docker exec pc sh -c 'for i in $(seq 60); do systemctl show-environment >/dev/null 2>&1 && exit 0; sleep 1; done; exit 1'
+          docker exec pc sh -c 'useradd -m -s /bin/bash op-7 && echo "op-7 ALL=(ALL) NOPASSWD: ALL" >/etc/sudoers.d/op-7'
+          docker exec pc install -d -o op-7 -g op-7 /home/op-7/Downloads
+          docker cp install.sh pc:/home/op-7/Downloads/install.sh
+          docker exec pc chown op-7:op-7 /home/op-7/Downloads/install.sh
+      - name: Run it as user op-7
+        shell: bash
+        run: |
+          docker exec pc runuser -l op-7 -c "MARSCOM_INDEX_REF=$PR_HEAD bash Downloads/install.sh" 2>&1 | tee out.txt
+      - name: Check the result
+        shell: bash
+        run: |
+          grep -E '^ +8 +Radio +controller runs, no radio connected$' out.txt
+          grep -E '^ +9 +Receiver +records folder, health and time.*\(done\)$' out.txt
+          grep -E '^ +10 +Lock check +done$' out.txt
+          grep -F 'SDR receiver: not installed. It needs --sdrplay-run' out.txt
+          if grep -E 'sources here have no scripts/|No such file or directory|command not found' out.txt; then exit 1; fi
+          docker exec pc runuser -l op-7 -c 'set -e; src=.local/share/marscom-install/src
+            for r in mARScom mARScom-station mARScom-modem mARScom-link; do echo "$r $(git -C $src/$r rev-parse HEAD)"; done
+            test "$(git -C $src/mARScom rev-parse HEAD)" = '"$PR_HEAD"'
+            test "$(git -C $src/mARScom-station rev-parse HEAD)" = '"$STATION"'
+            lib=.local/lib/greybeard-ale/rx-sched/bin
+            for f in m110a_rx m110d_rx m110d_tx m110_lan appc_rx appc_tx ale-rx ale-link s5066-node m110a_tx_file; do test -x $lib/$f && echo "program $f"; done
+            for f in m110a_rx appc_rx reencode_serial.py; do test -f greybeard-ale/bin/$f && echo "engine $f"; done
+            for f in live_110a.py live_110d.py rtp_send.py; do test -f .local/share/marscom-install/station/tools/$f && echo "live decoder source $f"; done
+            systemctl is-active gale-rx
+            bash Downloads/install.sh --verify'
+          [ "$(docker exec pc runuser -l op-7 -c 'ls Downloads')" = install.sh ]
+      - name: Log
+        if: failure()
+        run: docker exec pc sh -c 'tail -n 80 /home/op-7/.local/state/marscom-install/run-*.log' || true
+  runner:
+    name: alone, runner ubuntu-24.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Download the script alone and run it
+        shell: bash
+        run: |
+          mkdir "$HOME/Downloads-new" && cd "$HOME/Downloads-new"
+          curl -fsSL -O https://raw.githubusercontent.com/Alex-Pennington/mARScom-station/main/scripts/install.sh
+          sha256sum install.sh
+          ls -A
+          export XDG_RUNTIME_DIR=/run/user/$(id -u)
+          MARSCOM_INDEX_REF=$PR_HEAD bash install.sh 2>&1 | tee out.txt
+          grep -E '^ +8 +Radio +controller runs, no radio connected$' out.txt
+          grep -E '^ +9 +Receiver +records folder, health and time.*\(done\)$' out.txt
+          grep -E '^ +10 +Lock check +done$' out.txt
+          grep -F 'SDR receiver: not installed. It needs --sdrplay-run' out.txt
+          if grep -E 'sources here have no scripts/' out.txt; then exit 1; fi
+          test "$(git -C "$HOME/.local/share/marscom-install/src/mARScom-station" rev-parse HEAD)" = "$STATION"
+          test -x "$HOME/.local/lib/greybeard-ale/rx-sched/bin/ale-link"
+  # The receiver build and the live decoders need an SDRplay file and a radio: Station's own test brings stand-ins.
+  standin:
+    name: stand-in radio and receiver, ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu 24.04
+            image: ubuntu:24.04
+            kiosk: '0'
+          - name: Linux Mint 22.3
+            image: linuxmintd/mint22.3-amd64
+            kiosk: '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Alex-Pennington/mARScom-station
+          ref: ${{ env.STATION }}
+          path: station
+          persist-credentials: false
+      - name: Free the first terminal
+        run: |
+          sudo systemctl stop getty@tty1 || true
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Start the computer
+        run: |
+          docker build -t station - <<'DOCKERFILE'
+          FROM ${{ matrix.image }}
+          ENV DEBIAN_FRONTEND=noninteractive
+          RUN apt-get update && apt-get install -y --no-install-recommends systemd systemd-sysv dbus dbus-user-session libpam-systemd sudo
+          DOCKERFILE
+          docker run -d --name pc --hostname field-box --privileged --cgroupns=host \
+            -v /sys/fs/cgroup:/sys/fs/cgroup:rw --tmpfs /run --tmpfs /run/lock station /sbin/init
+          docker exec pc sh -c 'for i in $(seq 60); do systemctl show-environment >/dev/null 2>&1 && exit 0; sleep 1; done; exit 1'
+          docker exec pc sh -c 'useradd -m -s /bin/bash op-7 && echo "op-7 ALL=(ALL) NOPASSWD: ALL" >/etc/sudoers.d/op-7'
+          docker cp station pc:/home/op-7/station
+          docker exec pc chown -R op-7:op-7 /home/op-7/station
+      - name: Put the index at the PR head
+        run: |
+          git clone -q https://github.com/Alex-Pennington/mARScom.git index
+          git -C index checkout -q --detach "$PR_HEAD"
+          src=/home/op-7/.local/share/marscom-install/src
+          docker exec pc runuser -l op-7 -c "mkdir -p $src"
+          docker cp index "pc:$src/mARScom"
+          docker exec pc chown -R op-7:op-7 "$src/mARScom"
+      - name: Install and check as user op-7
+        shell: bash
+        run: |
+          docker exec pc runuser -l op-7 -c "MARSCOM_DISPOSABLE=1 MARSCOM_KIOSK=${{ matrix.kiosk }} station/integration/scripts/test_install.sh" 2>&1 | tee out.txt
+          test "$(docker exec pc runuser -l op-7 -c 'git -C .local/share/marscom-install/src/mARScom rev-parse HEAD')" = "$PR_HEAD"
+      - name: Log
+        if: failure()
+        run: docker exec pc sh -c 'tail -n 80 /home/op-7/.local/state/marscom-install/run-*.log' || true
