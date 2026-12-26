@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 env:
-  PR_HEAD: 10b8967366e639f0201e741d4852053e78816407
+  PR_HEAD: 0acf3428e57af70df805c9360f36897ce3f5ba95
   STATION: 39af8eeb3eec97ae40e21367393811a412993047
 jobs:
   container:
