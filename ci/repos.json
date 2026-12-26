@@ -1,0 +1,19 @@
+{
+  "about": "What starts for a change in each repository whatever its paths. tools/harness.py select adds what the changed paths need.",
+  "web": ["t0:core-api-json", "t0:testids", "t0:types", "t0:build", "t0:unit-tests", "t0:guide-coverage", "t0:ui-audit-*",
+          "t0:ste-check-tests", "t0:ste-check-warnings-only", "t0:stub-e2e", "t0:path-map", "unit:tutorial", "core-guide",
+          "spec-check", "pair", "fresh", "roundtrip-all"],
+  "apps": ["@web", "contracts-gate", "ctest-core", "unit:core-services"],
+  "network": ["contracts-gate", "ctest-core", "t0:core-api-json", "unit:core-services", "unit:5066", "pair"],
+  "contracts": ["contracts-gate", "ctest-core", "t0:core-api-json", "t0:guide-coverage", "core-guide"],
+  "link": ["ctest-station", "unit:5066", "t0:path-map"],
+  "station": ["ctest-station", "t0:path-map", "t0:harness-tests"],
+  "modem": ["real-decoders", "summary-page-without-cluster", "t0:path-map"],
+  "audit": ["t0:path-map", "t0:harness-tests"],
+  "documents": ["t0:ste-check-tests", "t0:ste-check-warnings-only", "t0:guide-coverage", "t0:jitc-coverage", "t0:ui-audit-*"],
+  "not_hosted": {
+    "t1:station-tables": "reads the station table files, which are on Saga",
+    "t1:110d-full": "the full Appendix D measurement, run on request",
+    "bare-plans": "compares plans with the station bare sets on Saga"
+  }
+}

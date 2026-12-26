@@ -1,0 +1,109 @@
+# The suite harness for a pull request or a push to main of a suite repository. A child repository calls it
+# (mARScom-station docs/harness.md, "Pull requests"). It assembles the suite from station-pins.txt with the caller's commit in place of
+# its pin, runs what tools/harness.py selects for the changed paths, and fails only on failures the base
+# commit does not have.
+name: suite
+on:
+  workflow_call:
+    inputs:
+      repo:
+        description: The calling repository without its mARScom- prefix
+        required: true
+        type: string
+      index-ref:
+        description: The index commit or branch that holds the pins and ci/
+        default: main
+        type: string
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+      head: ${{ steps.p.outputs.head }}
+      base: ${{ steps.p.outputs.base }}
+      blocked: ${{ steps.p.outputs.blocked }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Alex-Pennington/mARScom
+          ref: ${{ inputs.index-ref }}
+          persist-credentials: false
+      - name: Which jobs
+        id: p
+        env:
+          SUITE_REPO: ${{ inputs.repo }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The body is read now, not from the event, so a re-run sees an edited Suite-With line.
+          if [[ -n $PR_NUMBER ]]; then
+            PR_BODY=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.body // ""')
+            export PR_BODY
+          fi
+          unset GH_TOKEN
+          python3 -IB ci/plan.py
+  test:
+    needs: plan
+    if: needs.plan.outputs.jobs != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.limit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Alex-Pennington/mARScom
+          ref: ${{ inputs.index-ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash ci/setup.sh
+      - name: Browser system packages
+        if: matrix.kind == 'web'
+        run: sudo npx --yes playwright@1.65.1 install-deps chromium >/dev/null
+      - name: Cases
+        env:
+          HEADS: ${{ needs.plan.outputs.head }}
+          BASE: ${{ needs.plan.outputs.base }}
+          KIND: ${{ matrix.kind }}
+          CASES: ${{ matrix.cases }}
+        run: |
+          ssh -i "$HOME/bench_key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=30 bench@localhost \
+            "umask 022; cd /home/work/w && HEADS='$HEADS' BASE='$BASE' SUMMARY=/home/work/w/summary.md python3 -IB idx/ci/run.py $KIND $CASES"
+      - name: Summary and logs
+        if: always()
+        run: |
+          cd /home/work/w
+          if [[ -f summary.md ]]; then cat summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+          { sudo find head/logs head/units base/logs base/units head/s/station/local/test-results base/s/station/local/test-results -type f 2>/dev/null || true; } |
+            sudo tar -czf "$GITHUB_WORKSPACE/logs.tgz" -T -
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ matrix.name }}
+          path: logs.tgz
+          retention-days: 7
+  result:
+    # One status for the whole run.
+    needs: [plan, test]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          PLAN: ${{ needs.plan.result }}
+          TEST: ${{ needs.test.result }}
+          BLOCKED: ${{ needs.plan.outputs.blocked }}
+        run: |
+          echo "plan $PLAN, test $TEST"
+          if [[ -n $BLOCKED ]]; then echo "::error::cannot run on hosted runners: $BLOCKED"; exit 1; fi
+          [[ $PLAN == success && ( $TEST == success || $TEST == skipped ) ]]
