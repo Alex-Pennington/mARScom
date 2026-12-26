@@ -882,3 +882,4 @@ harness apps/gale-web/e2e-roundtrip/station.ts apps/gale-web/e2e-roundtrip/stati
 harness apps/gale-web/e2e-roundtrip/strip-fit.spec.ts apps/gale-web/e2e-roundtrip/strip-fit.spec.ts
 harness apps/gale-web/e2e-roundtrip/voice.spec.ts apps/gale-web/e2e-roundtrip/voice.spec.ts
 harness apps/gale-web/e2e-roundtrip/voice.ts apps/gale-web/e2e-roundtrip/voice.ts
+web kiosk/gale-kiosk-walk-relay apps/gale-web/kiosk/gale-kiosk-walk-relay
