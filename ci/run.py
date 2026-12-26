@@ -218,7 +218,7 @@ def names(text, roots=()):
     # A passing test's title may say "failed", and a runner's totals name nothing.
     lines = [x for x in text.splitlines()
              if not re.match(r'\s*(✓|↓|⎯|Test Files |Tests |\d+% tests passed|The following tests FAILED|'
-                             r'\d+/\d+ Test +#|require\()', x)]
+                             r'\d+/\d+ Test +#|require\(|\d+\|)', x)]
     title, frame = None, False
     for line in lines:
         head = re.match(r'(?:FAIL|ERROR): (\S.*\))\s*$', line)
