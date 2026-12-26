@@ -278,3 +278,37 @@ None. In-process subagents only, all finished.
 - Link #16: stopping ALE link control during a frame may leave the key window open. Not tested.
 - #15, Station #37 and the bench items in #20.
 - The stations need no new install: only tests changed.
+
+## 2026-12-26 — tyr-marscom-orchestrator-1223-2050 (T6 prepared, handed off)
+
+All work is paused on Alex's word ("pull your workers back and wait"). T6 has not run on the stations. The brief for the successor is `docs/briefs/2026-12-26-tyr-marscom-orchestrator-1223-2050-handoff.md`.
+
+### What changed
+
+- The installer builds every program from source with `--fresh`, and T6 sets up both installed stations with it (Station PR 105, Audit PR 15). The fresh setup writes through the records guard (Station PR 107).
+- The live test has its own repo, mARScom-harness. 83 files moved, each identical to its source (Harness PR 1). `WHY.md` and `RULES.md` hold the reasons and the rules (Harness PRs 2 and 3). The layers and their check are in mARScom-contracts (PR 17).
+- The net screen shows `j/k Pick station`, and `keymap.py --check` fails when a key with a specific action is shown nowhere (Web PR 34).
+- The faults against ACP 126 in the program's default rules are repaired (Apps PRs 36 and 37).
+
+### Verified
+
+- `gh run view 51972817810 -R Alex-Pennington/mARScom-station --json conclusion,jobs`: success, 26 jobs, the fresh build from source included.
+- `gh pr view N --json state` for the 15 merged PRs in section 2 of the brief: all `MERGED`.
+- Index run 51983963970, on pins older than the repairs: 47 of 49 `t0:` and `t1:` cases passed. `t0:store-guard` was red and is repaired. `t1:110d-full` was stopped; it is not part of T6.
+- Not proven: T0 and T1 on the final T6 version, the route to Munin (Station PR 108, Harness PR 5), and T6 itself.
+
+### Sessions started
+
+- `tyr-marscom-orchestrator-1226-2117`, job `940ea36d`, running: the successor. It acknowledged the brief. Stop: `claude stop 940ea36d`.
+- `tyr-marscom-orchestrator-1226-2115`, job `a4981cdf` on Munin: already stopped. The launcher placed it on the wrong computer. It changed nothing in its clone.
+- Besides these, in-process subagents only. None is running.
+
+### Tokens
+
+`weekly-tokens.py 2026-12-23T20:50:00Z`, exit 0. This session since its start: 1,594 requests, 402,179,681 tokens, peak context 366,829, 18 compactions. 85 subagents: 4,675 requests, 886,984,349 tokens, peak context 366,814, 19 compactions.
+
+### Next
+
+- Wait for Alex. The audit of the harness is in mARScom-harness issues 6 to 23 and PR 24.
+- Then Station PR 108 with Harness PR 5, index PR 56 with PR 57, T0 and T1, and T6.
+- mARScom-web issue 33 (Tab between the lists of the net screen) comes after T6.
