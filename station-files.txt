@@ -863,3 +863,8 @@ station docs/radio-install.md docs/radio-install.md
 station examples/scripts/ale_scan_alpha.sh examples/scripts/ale_scan_alpha.sh
 station scripts/ale_engine_station.sh scripts/ale_engine_station.sh
 station scripts/lib_store.sh scripts/lib_store.sh
+station tests/test_install_radio.py tests/test_install_radio.py
+station tests/test_station_health.py tests/test_station_health.py
+station tools/station_health.py tools/station_health.py
+station scripts/station_radio.py scripts/station_radio.py
+station scripts/station_values.py scripts/station_values.py
