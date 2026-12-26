@@ -1,1 +1,1 @@
-[{"name": "t1-aqc", "kind": "web", "limit": 60, "cases": "t1:aqc", "side": "base"}, {"name": "t1-unlisted", "kind": "web", "limit": 90, "cases": "t1:power t1:tuner t1:groundzero t1:wwv-clock t1:frontend t1:lqa", "side": "base"}]
+[{"name": "t1-aqc", "kind": "web", "limit": 60, "cases": "t1:aqc", "side": "base"}, {"name": "t1-unlisted", "kind": "web", "limit": 90, "cases": "t1:power t1:tuner t1:groundzero t1:wwv-clock t1:frontend t1:lqa", "side": "base"}, {"name": "real-decoders", "kind": "plain", "limit": 60, "cases": "real-decoders", "side": "base"}]

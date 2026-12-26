@@ -116,8 +116,10 @@ for c in "$@"; do
     test_harness.py) mkdir -p $S/.t/tmp; in_station "$c" env TMPDIR=$S/.t/tmp python3 -I tests/test_harness.py -v ;;
     content-check-v) mkdir -p $S/.t/tmp; in_station "$c" env TMPDIR=$S/.t/tmp python3 -I tests/test_content_check.py -v; cat "$W/logs/$c.log" ;;
     real-decoders)
-        in_station qualify_bigbrain python3 -IB verification/qualify_bigbrain.py --modem $W/s/mARScom-modem \
-            --link $W/s/mARScom-link --work $W/q --report $W/logs/qualify-report.json
+        # The qualification configures the Station checkout itself (its CMake assembles runtime/tools);
+        # the assembled tree has the Audit harness's build file, which does not.
+        S=$W/s/mARScom-station in_station qualify_bigbrain python3 -IB verification/qualify_bigbrain.py \
+            --modem $W/s/mARScom-modem --link $W/s/mARScom-link --work $W/q --report $W/logs/qualify-report.json
         for t in test_bigbrain test_content_serial test_m110d_stream; do
             in_station "real $t" env BIGBRAIN_BIN=$W/q/bin M110D_BIN=$W/q/bin APPC_BIN=$W/q/bin python3 -I tests/$t.py -v
         done ;;
