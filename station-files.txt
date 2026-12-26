@@ -868,6 +868,7 @@ station tests/test_station_health.py tests/test_station_health.py
 station tools/station_health.py tools/station_health.py
 station scripts/station_radio.py scripts/station_radio.py
 station scripts/station_values.py scripts/station_values.py
+station scripts/station_scan.sh scripts/station_scan.sh
 harness apps/gale-web/e2e-roundtrip/audio.spec.ts apps/gale-web/e2e-roundtrip/audio.spec.ts
 harness apps/gale-web/e2e-roundtrip/idle-cpu.spec.ts apps/gale-web/e2e-roundtrip/idle-cpu.spec.ts
 harness apps/gale-web/e2e-roundtrip/payload-air.ts apps/gale-web/e2e-roundtrip/payload-air.ts
