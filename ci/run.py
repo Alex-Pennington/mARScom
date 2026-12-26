@@ -196,9 +196,13 @@ class Side:
         return out
 
 
+# Lines that say why, wherever they are in a log. They are also listed first.
+CAUSE = re.compile(r'contract break|differs from|API drift|\bstale\b|\bmissing ste/|\bno (text|key|screen key) |error TS\d+')
+
+
 def names(text, roots=()):
-    """The names of what failed in a log, stable between two trees: test titles with their messages, else the
-    lines that state a cause."""
+    """The names of what failed in a log, stable between two trees: test titles with their messages, and for
+    logs without test titles the lines that state a cause."""
     text = ANSI.sub('', text)
     for root in roots:
         text = text.replace(str(root), 'TREE')
@@ -208,15 +212,18 @@ def names(text, roots=()):
         line = re.sub(r'0x[0-9a-fA-F]+|\b[0-9a-f]{12,64}\b', 'H', line)
         return re.sub(r'\d+', 'N', line)[:300]
 
-    found = set()
-    lines = text.splitlines()
+    tests, ctests, crosses = set(), set(), set()
+    # A passing test's title may say "failed", and a runner's totals name nothing.
+    lines = [x for x in text.splitlines()
+             if not re.match(r'\s*(✓|↓|⎯|Test Files |Tests |\d+% tests passed|The following tests FAILED|'
+                             r'\d+/\d+ Test +#|require\()', x)]
     title, frame = None, False
     for line in lines:
         head = re.match(r'(?:FAIL|ERROR): (\S.*\))\s*$', line)
         if head:
             title, frame = head.group(1), False
-            found.add(title)
-        elif title and (re.match(r'={20,}|Ran \d+ test', line)):
+            tests.add(title)
+        elif title and re.match(r'={20,}|Ran \d+ test', line):
             title = None
         elif title:
             if line.startswith('  File "'):
@@ -224,28 +231,41 @@ def names(text, roots=()):
             elif frame:
                 frame = False
             elif line.strip() and not re.match(r'-{20,}|Traceback|\s*[\^~]+\s*$', line):
-                found.add(f'{title} | {norm(line)}')
-    for line in lines:
+                tests.add(f'{title} | {norm(line)}')
         playwright = re.match(r'\s+\d+\) (?:\[[^\]]*\] › )?(\S+\.spec\.ts)(?::\d+:\d+)? › (.+?)[ ─]*$', line)
-        vitest = re.match(r'\s*FAIL\s+(\S+\.(?:test|spec)\.\w+(?: > .*)?)$', line) or re.match(r'\s+×\s+(.+?)(?: \d+ ?ms)?$', line)
+        vitest = re.match(r'\s*FAIL\s+(\S+\.(?:test|spec)\.\w+(?: > .*)?)$', line)
+        cross = re.match(r'\s+×\s+(.+?)(?: +\d+ ?ms)?$', line)
         ctest = re.match(r'\s*\d+ - (\S+) \((?!Disabled)[A-Za-z_ ]+\)', line)
         if playwright:
-            found.add(f'{playwright.group(1)} › {playwright.group(2)}')
+            tests.add(f'{playwright.group(1)} › {playwright.group(2)}')
         elif vitest:
-            found.add(vitest.group(1).strip())
+            tests.add(vitest.group(1).strip())
+        elif cross:
+            crosses.add(cross.group(1).strip())
         elif ctest:
-            found.add('ctest ' + ctest.group(1))
-    if not any(' › ' in n or ' | ' in n for n in found):
-        cause = re.compile(r'(?i)\bFAIL(ED)?\b|error( TS\d+)?:|differs|drift|\bstale\b|\bmissing\b|\bno (text|key|screen key) |'
-                           r'mismatch|difference|AssertionError|core-api\.json')
+            ctests.add('ctest ' + ctest.group(1))
+    found = (tests or crosses) | ctests
+    found |= {norm(line) for line in lines if CAUSE.search(line)}
+    if not tests and not crosses:
+        cause = re.compile(r'(?i)\bFAIL(ED)?\b|error:|mismatch|difference|AssertionError|core-api\.json')
         found |= {norm(line) for line in lines if cause.search(line)}
     return found
+
+
+def ordered(found):
+    return sorted(found, key=lambda n: (not CAUSE.search(n), n))
 
 
 def report(line):
     print(line, flush=True)
     with open(os.environ['SUMMARY'], 'a') as f:
-        f.write(line.replace('::error::', '') + '\n\n')
+        f.write(line + '\n\n')
+
+
+def annotate(title, found):
+    """One annotation per case: GitHub keeps only ten of a step's."""
+    body = '%0A'.join(n.replace('%', '%25') for n in found[:30])
+    print(f'::error title={title.replace(":", "%3A")}::{body}', flush=True)
 
 
 def main():
@@ -280,7 +300,9 @@ def main():
         mine = names(text, [head.root])
         if result != FAIL:
             red = True
-            report(f'::error::CANNOT RUN {case}: {result} {note.splitlines()[-1] if note else ""}')
+            why = note.splitlines()[-1] if note else ''
+            report(f'CANNOT RUN {case}: {result} {why}')
+            annotate(f'CANNOT RUN {case}', [f'{result} {why}'])
             continue
         was, _, base_text = base_results[case]
         theirs = names(base_text, [base.root]) if was == FAIL else set()
@@ -290,14 +312,22 @@ def main():
             new = set() if tail(text, head.root) == tail(base_text, base.root) else {'an unnamed failure, see the log'}
         elif was != FAIL and not mine:
             new = {note.splitlines()[-1] if note else 'failed without a named test, see the log'}
-        for name in sorted(mine - new)[:60]:
+        for name in ordered(mine - new)[:60]:
             report(f'KNOWN (fails on the base too) {case}: {name}')
-        for name in sorted(new)[:60]:
-            report(f'::error::NEW FAILURE {case}: {name}')
+        for name in ordered(new)[:60]:
+            report(f'NEW FAILURE {case}: {name}')
         if new:
             red = True
+            annotate(f'NEW FAILURE {case}', ordered(new))
         else:
             report(f'KNOWN {case}: nothing fails here that does not fail on the base')
+    # The guide coverage check only reports a stale or missing STE copy; show its lines whatever its result.
+    for log in head.station.glob('local/test-results/T0*/runs/*/guide-coverage.log'):
+        for line in log.read_text(errors='replace').splitlines():
+            gap = re.match(r'Report only: ((?:stale|missing) ste/\S+)', line)
+            if gap:
+                report(f'guide-coverage reports {gap.group(1)}')
+                print(f'::warning title=guide-coverage::{gap.group(1)}: its English page changed without it', flush=True)
     return int(red)
 
 
