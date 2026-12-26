@@ -24,15 +24,22 @@ To change the roadmap, change this file and its date.
 
 ## Step 2. Complete the open conditions
 
-1. Add the encryption that Alex specified.
-2. Change the name of the amateur service to ARS.
-3. Make the idle CPU notice use its limits file.
-4. Send a first message on a real station with fewer than 10 keys.
-5. Correct the ACP 126 documents. They do not agree.
-6. Do the two STANAG 4415 interference tests at 75 bps.
-7. Do the JITC scan test for ALE on a station.
-8. Complete the framework for the tutorials.
-9. Install the appliance on the computer of a real tester.
+1. Change the name of the amateur service to ARS.
+2. Make the idle CPU notice use its limits file.
+3. Send a first message on a real station with fewer than 10 keys.
+4. Correct the ACP 126 documents. Complete: mARScom-apps PR 27.
+5. Do the two STANAG 4415 interference tests at 75 bps.
+6. Do the JITC scan test for ALE on a station.
+7. Complete the framework for the tutorials.
+8. Make the setup tool for the station files:
+   - The tool asks for each value in plain words and explains it.
+   - The tool finds the radio, the sound card and the ports where possible.
+   - The tool sets up each service, with encryption on or off. It explains the effect and the responsibility of the
+     operator. The person confirms with Y.
+   - The tool examines the values with the same checks as the install script, and writes the station files.
+   - Encryption stays in the service file. The operator does not change it during operation, and SETTINGS does not show it.
+   - The software names no law of a country as the reason for a setting.
+9. Install the appliance on the computer of a real tester, with the setup tool.
 10. Update the leadership brief and the proofs page.
 11. Alex examines all the screens at the station.
 
@@ -49,7 +56,7 @@ To change the roadmap, change this file and its date.
 ## Step 4. Make the computer for a member (stage 8)
 
 1. Make the system image.
-2. Make the first start operate from a USB stick, without a terminal command.
+2. Make the first start operate from a USB stick, with the setup tool and without a terminal command.
 3. Test the installation, the upgrade and the rollback.
 4. Examine the licences.
 5. Specify the minimum memory.
