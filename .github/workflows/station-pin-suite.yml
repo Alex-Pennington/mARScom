@@ -1,0 +1,55 @@
+# T0, T1 and the unit cases of the published pins. T6 reads this proof (tools/station_read.py, hosted_suite):
+# it accepts push runs of this workflow name only, and reads every t0: and t1: case of ci/jobs.json from the logs.
+# A job succeeds over a failed case: the CASE lines are the result, not the conclusion.
+name: station pin suite
+on:
+  push:
+    branches: [main, 'pins/**']
+    paths: [station-pins.txt, station-files.txt, station-candidate.json, station-tree.py, 'ci/**', .github/workflows/station-pin-suite.yml]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.j.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: j
+        run: echo "jobs=$(jq -c . ci/jobs.json)" >> "$GITHUB_OUTPUT"
+  test:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    name: ${{ matrix.side }} ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.limit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash ci/setup.sh
+      - run: cd /home/bench && as-bench bash /home/work/w/idx/ci/bench-assemble.sh
+      - name: Browser system packages
+        if: matrix.kind == 'web'
+        run: |
+          cd /home/work/w/s/station/apps/gale-web 2>/dev/null || cd /home/bench
+          sudo npx --yes playwright@latest install-deps chromium >/dev/null
+      - name: Cases
+        run: ssh -i "$HOME/bench_key" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=30 bench@localhost "umask 022; bash /home/work/w/ci/bench.sh ${{ matrix.kind }} ${{ matrix.cases }}"
+      - name: Collect
+        if: always()
+        run: cd /home/work/w && { sudo find logs units s/station/local/test-results -type f; sudo find s/station/.t/tmp -type f -name '*.log'; } | sudo tar -czf "$GITHUB_WORKSPACE/logs.tgz" -T -
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ matrix.side }}-${{ matrix.name }}
+          path: logs.tgz
