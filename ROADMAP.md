@@ -56,7 +56,8 @@ and the payload modes other than 600S, 75S, 75L and 1200S.
    - The service file names the module. An agency adds its own module. A private module does not go into these repos.
    - All deviations that come from the MSC program or from MARS practice move into the module of the MARS service. The
      MARS messages on the air stay the same.
-   - All other services, with the amateur service, send the ACP form only.
+   - ARS has its own module: its message adapter together with its encryption (Alex, 2026-12-27). Candidate 5 builds it.
+   - A service with no module sends the ACP form only.
 9. Make the setup tool for the station files:
    - The tool installs the module that the service file names.
    - The tool asks for each value in plain words and explains it.
