@@ -178,7 +178,7 @@ the first message.
 
 ## Step 8. Examine the "ready" screen
 
-This step holds the only key before step 10: the bench key.
+This step holds the only keys before step 10: the bench key, and "first on air" into the dummy load.
 
 | Item | Plan |
 | --- | --- |
@@ -191,7 +191,7 @@ This step holds the only key before step 10: the bench key.
 | Most frequent problem | The radio does not key: wrong PTT line or wrong switch on the interface. The screen offers step 5 again |
 | Also | The data transmitter program is off, and a later send blames the far station (station#121). The ready screen must show it here |
 | Invalid when | The antenna setup changes (dummy load record void). The PTT line changes (PTT record void). The dummy load is cleared. The computer changes |
-| Radio | **Can be keyed: the bench key only.** Locks: the dummy load record, the person's y at the station, radio silence (EMCON) off, and the keying service's own checks |
+| Radio | **Can be keyed: the bench key and "first on air", both into the dummy load.** Locks: the dummy load record, the person's y at the station, radio silence (EMCON) off, and the keying service's own checks |
 | Today | STEPS screen: DUMMY LOAD, FIRST ON AIR, ALE ANSWER. The bench key and the PTT line are in the engineering menu only (`tools/bench_steps.py`), and the record says that an agent saw them. `install.sh` prints terminal commands to start the keying service and `gale-appa-tx`. HEALTH and STATION show parts of the state |
 | Missing | The ready screen (#66). Start of the keying service and data transmitter from the screen (no issue; station#121). Bench key and PTT confirmation on the operator screen, recorded as seen by the person (no issue). Proof that no other key can occur (#67) |
 
@@ -227,7 +227,7 @@ This step holds the only key before step 10: the bench key.
 | Invalid when | A new attempt is a new message. An old result does not count |
 | Radio | **Can be keyed.** Locks: the y at the station (a mouse click is not a y), the step records, radio silence off, the service table and the channel |
 | Today | MSG-COMPOSE asks "Send it?" after Ctrl+Enter. OUTBOX shows the states. The keying service refuses an on-air key without the PTT record and the "first on air" record. Tutorials T04 and T05 |
-| Missing | A way to send on the bench without the "first on air" step (decision 1). The true failure reason (station#121, web#11). The completion screen (#66). The test with a second station (#68, #69) |
+| Missing | The true failure reason (station#121, web#11). The completion screen (#66). The test with a second station (#68, #69) |
 
 The test "a first message with fewer than 10 keys" (ROADMAP step 2 item 3) starts at the ready screen.
 The plan above uses 5 keys, when the other station is in the address book: Enter to start the test
@@ -278,7 +278,7 @@ operator step that cannot be complete without the part.
 | 12 | Guided practice exercise and receive check | 7 | #66 |
 | 13 | Start of the keying service and data transmitter from the screen | 8, 10 | station#121; start: no issue |
 | 14 | Bench key and PTT confirmation on the operator screen, recorded as seen by the person | 8 | no issue |
-| 15 | Bench send permission for the first message (after decision 1) | 10 | no issue |
+| 15 | "First on air" on the bench: the step into the dummy load, with new screen words | 8, 10 | no issue |
 | 16 | Ready screen | 8 | #66 |
 | 17 | Test message screen, send result and true failure reason | 9, 10 | #66, station#121, web#11 |
 | 18 | Setup of the second bench station | 9, 10 | #68, #69 |
@@ -286,27 +286,13 @@ operator step that cannot be complete without the part.
 | 20 | Real tester on a bench | all | #69 |
 | 21 | Short guide, with the start menu key, and the supported equipment list | 1, 5 | #70 |
 
-## Decisions for Alex
+## Decisions of Alex (2026-12-27)
 
-A standard, an earlier ruling or a default answers the other questions. These two remain.
-
-**Decision 1. How must the bench station permit the first message of step 10?** Today the keying
-service refuses each message until the "first on air" step is done. That step also keys the radio, and
-its words say that the radio is on its antenna.
-
-- A. Add a bench permission: a message can be keyed while the dummy load is confirmed. "First on air"
-  stays undone until a real antenna is used. (Recommended: only the bench key occurs before step 10,
-  and "first on air" keeps its meaning.)
-- B. The person does "first on air" into the dummy load in step 8, as a second bench key step. The
-  screen words change.
-
-**Decision 2. Must the disk of a member's station be encrypted?** An encrypted disk needs a password at
-each start. The station then does nothing after a power loss until a person types it.
-
-- A. The person selects at step 3, and "encrypted" is preselected. (Recommended: the screen explains
-  the two effects.)
-- B. Always encrypted.
-- C. Never encrypted.
+1. **The first message on the bench.** The person does the step "first on air" on the bench, into the dummy load, in
+   step 8. It is a second bench key step. Its screen words change: today they say that the radio is on its antenna.
+   There is no separate bench permission.
+2. **The disk of a member's station.** The person selects at step 3 whether the disk is encrypted. The setup explains the
+   two effects. "Encrypted" is preselected.
 
 ## Not known
 
