@@ -74,6 +74,10 @@ message after a restart (a person must type the disk password), and the payload 
     operator steps" below is the first version.
 12. Prove that the installation, the setup and the recovery cannot key a radio (#67). A simulated radio counts each key
     order. The count must be zero, also after a restart, a cancelled step, an incorrect value or an unplugged cable.
+    Complete for these cases: mARScom-station PR 125 and mARScom-harness PR 27, 2026-12-27. The test cannot see the
+    short pulse that a real serial port can give when a program opens it. Thus the setup asks first for a dummy load or
+    for a radio that is off. The setup tool must keep this step. The tests of radio silence (EMCON), of the rollback and
+    of a lost answer in #67 are open.
 13. Make the install script complete when an operator runs it alone (mARScom-station #114 and #5).
 14. Install the appliance on the computer of a real tester, with the setup tool.
 15. Update the leadership brief and the proofs page.
