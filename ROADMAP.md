@@ -22,6 +22,11 @@ To change the roadmap, change this file and its date.
 
 **Complete when:** the full test passes on the two stations.
 
+**Result: complete, 2026-12-27.** All 22 station steps passed in one run on Gangleri and Har, and T0 and T1 passed before
+it. Version: index `c5f4757`, mARScom-station `2abce2e`. Not in this test: MELPe voice (it is not installed), the first
+message after a restart (a person must type the disk password), and the payload modes other than 600S, 75S, 75L and
+1200S (the test `mode-matrix` does them).
+
 ## Step 2. Complete the open conditions
 
 1. Change the name of the amateur service to ARS.
