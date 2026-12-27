@@ -1,6 +1,6 @@
 # Roadmap of the mARScom appliance
 
-**Date: 2026-12-26.** This is the current roadmap. It replaces all earlier roadmaps, which are only history now:
+**Date: 2026-12-27.** This is the current roadmap. It replaces all earlier roadmaps, which are only history now:
 
 - `ROADMAP.md`, `push_to_phase_8.md` and the audit of 2026-12-14 in the archived parent project
 - the roadmaps of 2026-12-22 on the `pool/` branches of this repo
@@ -49,9 +49,26 @@ To change the roadmap, change this file and its date.
    - The tool examines the values with the same checks as the install script, and writes the station files.
    - Encryption stays in the service file. The operator does not change it during operation, and SETTINGS does not show it.
    - The software names no law of a country as the reason for a setting.
-10. Install the appliance on the computer of a real tester, with the setup tool.
-11. Update the leadership brief and the proofs page.
-12. Alex examines all the screens at the station.
+   - The tool uses the checks that the install script has now. There is no second set of checks (#65).
+   - The tool only reads when it looks for the radio, the sound card and the ports. If it finds more than one, the
+     person selects (#65).
+   - A missing device, an incorrect value or a radio that is not supported gives a message that tells the person what
+     to do. It cannot permit transmission (#65).
+   - No identity of another station is in the tool or in its files (#65).
+10. Make a list of what the installation needs (#60):
+    - each file that the install script gets from the network, and what the network must supply
+    - each value that applies only to Gangleri or Har
+    - each part of the old member USB stick and of the image builder: use it again, or remove it
+    - a test installation on a clean computer that is not a station
+11. Write the plan of the ten operator steps, from the USB stick to the first message (#61). For each step, the plan
+    gives the start condition, the action, the sign that it is complete, and how to recover. The section "The ten
+    operator steps" below is the first version.
+12. Prove that the installation, the setup and the recovery cannot key a radio (#67). A simulated radio counts each key
+    order. The count must be zero, also after a restart, a cancelled step, an incorrect value or an unplugged cable.
+13. Make the install script complete when an operator runs it alone (mARScom-station #114 and #5).
+14. Install the appliance on the computer of a real tester, with the setup tool.
+15. Update the leadership brief and the proofs page.
+16. Alex examines all the screens at the station.
 
 **Complete when:** each condition has a test result in the repo.
 
@@ -66,11 +83,32 @@ To change the roadmap, change this file and its date.
 ## Step 4. Make the computer for a member (stage 8)
 
 1. Make the system image.
-2. Make the first start operate from a USB stick, with the setup tool and without a terminal command.
-3. Test the installation, the upgrade and the rollback.
-4. Examine the licences.
-5. Specify the minimum memory.
-6. Offer only the radios that were tested on real hardware.
+2. Put all that the installation needs on the USB stick (#62):
+   - The installation operates with no network. It uses the same install script.
+   - The stick has a list of its contents, with version, size, licence and check value.
+   - Two builds from the same versions give the same contents.
+   - A damaged or missing file stops the installation before it writes to the computer.
+   - Private modules, MELPe, station identities and secrets are not on the stick.
+3. Make the first start operate from a USB stick, with the setup tool and without a terminal command (#63):
+   - The person can stop before anything is written.
+   - The person selects the disk and confirms the loss of its data. The USB stick and the other disks stay unchanged.
+4. Test the installation, the upgrade and the rollback (#64):
+   - An installation that stops can continue or go back.
+   - The records, the settings and the identity of the station stay.
+   - After a restart, the station does not send by itself, and an old permission to send is not valid.
+5. Make the ten operator steps on the screen, with the keyboard only (#66):
+   - The person can stop, restart the computer, and continue at the correct step.
+   - A changed device causes its check to run again.
+   - A computer without a transmitter completes as a receive-only station.
+   - The practice exercise cannot transmit.
+6. Do all the ten steps two times on a clean computer, with no network, a simulated radio and a simulated second station
+   (#68).
+7. Do the ten steps with a real tester who gets no help. The first message goes to a second station on the bench, on
+   dummy loads (#69).
+8. Make the short guide for these steps, and the list of the supported equipment (#70).
+9. Examine the licences.
+10. Specify the minimum memory.
+11. Offer only the radios that were tested on real hardware.
 
 **Complete when:** a new computer becomes a station from the image and the USB stick only.
 
@@ -81,10 +119,33 @@ To change the roadmap, change this file and its date.
 
 **Complete when:** each operator task has a tested tutorial.
 
+## The ten operator steps
+
+This is the first version. Issue #61 makes it final. The numbers in brackets are issues in this repo; #59 lists them.
+
+| Step | What the person does | The step is complete when |
+|---|---|---|
+| 1 | Starts the computer from the USB stick | The setup opens, and the check of the stick passes |
+| 2 | Examines the hardware and selects the disk | The other disks are protected |
+| 3 | Confirms the installation and restarts | The computer starts without the stick, and cannot transmit |
+| 4 | Enters the station identity and the service | The values pass the checks |
+| 5 | Confirms the radio, the control port and the sound card | The screen shows what the station can do, or "receive only" |
+| 6 | Examines the channels, the schedule and the clock | The screen and the radio control agree |
+| 7 | Does the practice exercise and the receive checks | The exercise is complete, and nothing was transmitted |
+| 8 | Examines the "ready" screen | The station is ready, or the screen gives the reason why not |
+| 9 | Selects the other station and examines the test message | The address and the message are on the screen |
+| 10 | Confirms one transmission | The other station confirms the same message, or the screen shows the failure |
+
+The test "a first message with fewer than 10 keys" (step 2, item 3) starts at the "ready" screen. It is a different
+measurement.
+
 ## Later
 
-1. Send MARS messages on the air, after the frequency allocation.
-2. Send a message through a third station.
+1. After the first version is released: a member at home sends the first message to a real station on the air, and that
+   station confirms it (Alex, 2026-12-27). This needs an antenna, a permitted frequency and a station that is always on.
+   Until then, steps 9 and 10 are done on a bench with a second station.
+2. Send MARS messages on the air, after the frequency allocation.
+3. Send a message through a third station.
 
 ## Work that does not stop this roadmap
 
