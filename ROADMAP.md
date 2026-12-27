@@ -29,7 +29,8 @@ message after a restart (a person must type the disk password), and the payload 
 
 ## Step 2. Complete the open conditions
 
-1. Change the name of the amateur service to ARS.
+1. Change the name of the amateur service to ARS. In the program since 2026-12-27; it goes to the stations with the next
+   version.
 2. Make the idle CPU notice use its limits file.
 3. Send a first message on a real station with fewer than 10 keys.
 4. Correct the ACP 126 documents. Complete: mARScom-apps PR 27.
@@ -37,7 +38,9 @@ message after a restart (a person must type the disk password), and the payload 
    the limit with a synthetic voice. The test with a second, stronger 75 bps signal does not meet it: 11 of 2000 messages
    are lost.
 6. Do the JITC scan test for ALE on a station.
-7. Complete the framework for the tutorials.
+7. Complete the framework for the tutorials. Complete: mARScom-tutorials PR 5, 2026-12-27. A command on our computers
+   finds help pages and lessons that are old or have an incorrect key. No person has examined the Simplified Technical
+   English texts.
 8. Make the service modules:
    - The program that we distribute, with its own PN cipher module, follows the ACP standards as written.
    - A module for a service has two optional parts: the message form, with its digest, and the cipher.
