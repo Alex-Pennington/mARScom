@@ -6,6 +6,7 @@ harness apps/gale-web/e2e-roundtrip/roundtrip.spec.ts apps/gale-web/e2e-roundtri
 harness apps/gale-web/e2e-roundtrip/roundtrip.ts apps/gale-web/e2e-roundtrip/roundtrip.ts
 harness apps/gale-web/e2e-roundtrip/screenshots.spec.ts apps/gale-web/e2e-roundtrip/screenshots.spec.ts
 harness apps/gale-web/e2e-roundtrip/screenshots.ts apps/gale-web/e2e-roundtrip/screenshots.ts
+station docs/gale-tx.md docs/gale-tx.md
 station docs/gale-web-walk.md docs/gale-web-walk.md
 harness docs/harness.md docs/harness.md
 station docs/services.md docs/services.md
@@ -13,6 +14,7 @@ station examples/deploy/stations/alpha.map examples/deploy/stations/alpha.map
 station examples/deploy/stations/bravo.map examples/deploy/stations/bravo.map
 station plans/services/amateur.json plans/services/amateur.json
 web plans/services/amateur.json apps/gale-web/plans/services/amateur.json
+link src/ale_link.h src/ale_link.h
 link src/s5066_node.cpp src/s5066_node.cpp
 station tests/fixtures/services/amateur.json tests/fixtures/services/amateur.json
 harness tests/fixtures/t6_video/event-times.json tests/fixtures/t6_video/event-times.json
