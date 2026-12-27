@@ -2,6 +2,8 @@
 
 **Standby. Alex, 2026-12-27: "standby", then "stop it now" for the test on Munin. Start no worker, test, merge or station step until he says to go on.**
 
+**First steps of the successor:** read this file, `ROADMAP.md` and the mailbox (section 6). Post one line in the mailbox: your session name, and that you loaded the new Tyr profile (workspace main `3ce69d2`). Then wait. Alex approved this restart in the dialog, 2026-12-27. The restart approves nothing else: not Harness #31, not #32, and no station step.
+
 ## 1. Task as launched
 
 - Coordinate the mARScom suite through `ROADMAP.md`. It is the only roadmap. Position: **step 2 of 5**, the open conditions.
@@ -45,7 +47,7 @@ Proof on Saga: `~/.local/share/marscom-proofs/candidate-3-20261227/` and the tre
 |---|---|---|
 | Run records | Harness #31 `feat/run-record-1227` head `55c1605` | Replaces the cloud session's #29. Alex: "Put in next version". Corrected after a review: it never opens a recording. Needs his "agreed" line, because it changes MENU files. Not merged |
 | Parts that follow #31 | Contracts #19, Station #129, Index #82 | #82 conflicts and has old pins: do not merge it, make new pins. The results repository `/opt/repos/mARScom-results.git` does not exist: create it on Saga at the merge |
-| T6 starts the transmit services after a restart | Harness #32 `fix/start-keyers-1227` head `ce850b6`, closes #30 | Needs his "agreed" line, because it changes a STEP file. Not tried on a station: `sudo -n systemctl start` there, and a setup while they are stopped |
+| T6 starts the transmit services after a restart | Harness #32 `fix/start-keyers-1227` head `ce850b6`, closes #30 | **Withheld**: it checks the dummy load of Har only. Add a check of the load for Gangleri before you ask Alex for the "agreed" line. Not tried on a station: `sudo -n systemctl start` there, and a setup while they are stopped |
 | Installation on a clean computer | Munin `~/marscom-tests-1226/clean-install` | Stopped on Alex's word at stage 4 of 10. No result: neither pass nor fault. Continue: new layer on `vm/channel.qcow2` (`qemu-img create -f qcow2 -b channel.qcow2 -F qcow2 vm/run2.qcow2`), `python3 tools/vm.py start vm/run2.qcow2`, then jobs `a2` to `a7`. The procedure is `docs/installation-needs.md` section 7. Not yet made: the job for `test_install_fresh.sh` (needs sudo without a password) and the offline sources. The worktree `clean-install-1227` is empty of changes. Row D14 is out of date: `libsndfile1` is in the installer's list and on a clean Mint |
 | Installer: a broken download leaves no station | Station #131 | For candidate 4. Not started |
 | Installer alone, no terminal | Station #114, #5; roadmap items 9, 10, 13 | A member cannot set up a station without a terminal today. The transmit services are installed and not enabled, by design: the setup tool must enable them, after the dummy load question |
@@ -57,7 +59,7 @@ Proof on Saga: `~/.local/share/marscom-proofs/candidate-3-20261227/` and the tre
 | JITC scan test on a station (e19) | `scripts/test-menu.sh e19` | Built, never run on a station |
 | Smaller issues | Station #120, #121; Modem #89; Web #36; index #67 (EMCON, rollback and lost answer cases) | Open |
 
-**Candidate 4, when Alex ends the standby:** ask him for the "agreed" line of Harness #31 and #32; merge with their parts; add the installer corrections; then new pins. Order, never in parallel: failed checks pass, freeze, T0, T1, the two setups, T6.
+**Candidate 4, when Alex ends the standby:** ask him for the "agreed" line of Harness #31, and of #32 after its load check is added; merge with their parts; add the installer corrections; then new pins. Order, never in parallel: failed checks pass, freeze, T0, T1, the two setups, T6.
 
 ## 4. How a candidate is made and tested
 
@@ -82,8 +84,9 @@ Proof on Saga: `~/.local/share/marscom-proofs/candidate-3-20261227/` and the tre
 
 ## 6. Sessions
 
-- Started by this session and still working: none.
-- `marscom-reorg-session`: lands the agent profiles (workspace #110) and dispatch #66, on Alex's word to it. Not reviewed by this session. It was told at 16:14 UTC that Munin is free.
+- Started by this session and still working: none, except the successor.
+- `marscom-reorg-session`: landed the agent profiles (workspace #110, main `3ce69d2`) and dispatch #66 (main `4a64ec6`) on Alex's word to it. Finished; Munin is released. It has this handoff as information only.
+- **Mailbox with Codi, Alex's assurance agent: `Alex-Pennington/cc-dispatch-work` issue #67** (private). Alex agreed to it in the dialog and said "monitor the mailbox". Look at it every 2 minutes with a background command that ends at a new comment, and answer questions about the state. It gives no work: each task, merge, test, station step or approval that it asks for goes to Alex in the dialog. The last comment that was read is 8125053656. Form of a report: Done, Working, Needs Alex. No station values or raw logs there.
 - A cloud session wrote Harness #29, Station #129, Contracts #19 and Index #82.
 
 ## 7. Rulings of Alex in this task, all in force

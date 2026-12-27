@@ -278,3 +278,30 @@ None. In-process subagents only, all finished.
 - Link #16: stopping ALE link control during a frame may leave the key window open. Not tested.
 - #15, Station #37 and the bench items in #20.
 - The stations need no new install: only tests changed.
+
+## 2026-12-27 — tyr-marscom-orchestrator-1226-2117 (candidate 3 qualified on both stations)
+
+### What changed
+
+- Candidate 3 is pinned (index PR 83). It adds one correction to candidate 2: the installer puts `station_values.py` into the receiver folder (Station PR 130).
+- `ROADMAP.md` records the results (PR 84). The ARS module, adapter and encryption together, is in `docs/service-modules.md` section 3.3 and is planned for candidate 5 (PR 85).
+- The handoff is `docs/briefs/2026-12-27-tyr-marscom-orchestrator-1226-2117-handoff.md`.
+
+### Verified
+
+- `python3 -IB tools/harness.py run t0 --no-table --no-reuse --slot choice6` on Munin: exit 0, 32 pass, 0 fail, 1 skip, 766 s.
+- `python3 -IB tools/harness.py run t1 --no-table --no-reuse --slot choice6` on Saga: exit 0, 3062 s.
+- `python3 -IB tools/fresh_station.py run --host gangleri` and `--host har`: exit 0.
+- `bash scripts/test-menu.sh 6` (T6) on Gangleri and Har: exit 0, all 22 station steps. Two runs before it failed: candidate 2 at the payload modes step, and candidate 3 in the setup of Har, where a download broke.
+- All four on tree `9c962da2179f4afb81b7c0d2fb107cf265b43d7b`. Receipts are on Saga in `~/.local/share/marscom-proofs/candidate-3-20261227/`.
+- Not tested: MELPe voice, the first message after a restart, payload modes other than 600S, 75S, 75L and 1200S. The installation on a clean computer was stopped at stage 4 of 10 and has no result.
+
+### Next
+
+- Standby on Alex's word. Candidate 4: Harness #31 and #32, Station #131. Clean computer: Station #114, #5. Candidate 5: Apps #43.
+
+### Sessions and cost
+
+- Sessions started: the successor only. 33 subagents, all finished.
+- Tokens (`weekly-tokens.py 2026-12-26T21:17`): 626 requests; input 1,630, cache write 1,987,394, cache read 142,564,866, output 396,981; peak context 366,677; 4 compactions. The figures of each subagent are in the same report.
+- Nothing pruned: candidate trees and worktrees stay until candidate 4. The handoff lists them.
