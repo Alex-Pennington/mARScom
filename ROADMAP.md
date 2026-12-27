@@ -33,7 +33,9 @@ message after a restart (a person must type the disk password), and the payload 
 2. Make the idle CPU notice use its limits file.
 3. Send a first message on a real station with fewer than 10 keys.
 4. Correct the ACP 126 documents. Complete: mARScom-apps PR 27.
-5. Do the two STANAG 4415 interference tests at 75 bps.
+5. Do the two STANAG 4415 interference tests at 75 bps. Complete: mARScom-modem PR 86, 2026-12-26. The voice test meets
+   the limit with a synthetic voice. The test with a second, stronger 75 bps signal does not meet it: 11 of 2000 messages
+   are lost.
 6. Do the JITC scan test for ALE on a station.
 7. Complete the framework for the tutorials.
 8. Make the service modules:
@@ -60,12 +62,14 @@ message after a restart (a person must type the disk password), and the payload 
    - A missing device, an incorrect value or a radio that is not supported gives a message that tells the person what
      to do. It cannot permit transmission (#65).
    - No identity of another station is in the tool or in its files (#65).
-10. Make a list of what the installation needs (#60):
+10. Make a list of what the installation needs (#60). The list is complete: `docs/installation-needs.md`. The test
+    installation is open:
     - each file that the install script gets from the network, and what the network must supply
     - each value that applies only to Gangleri or Har
     - each part of the old member USB stick and of the image builder: use it again, or remove it
     - a test installation on a clean computer that is not a station
-11. Write the plan of the ten operator steps, from the USB stick to the first message (#61). For each step, the plan
+11. Write the plan of the ten operator steps, from the USB stick to the first message (#61). Complete:
+    `docs/ten-steps.md`. For each step, the plan
     gives the start condition, the action, the sign that it is complete, and how to recover. The section "The ten
     operator steps" below is the first version.
 12. Prove that the installation, the setup and the recovery cannot key a radio (#67). A simulated radio counts each key
