@@ -302,6 +302,6 @@ None. In-process subagents only, all finished.
 
 ### Sessions and cost
 
-- Sessions started: the successor only. 33 subagents, all finished.
+- Sessions started: `tyr-marscom-orchestrator-1227-1635` (job bb3c47ba, Saga, the successor, running; `claude stop bb3c47ba`). `tyr-marscom-orchestrator-1227-1634` (job b1b77778, Munin): already stopped, the launcher placed it on the wrong host and it did no work. 33 subagents, all finished.
 - Tokens (`weekly-tokens.py 2026-12-26T21:17`): 626 requests; input 1,630, cache write 1,987,394, cache read 142,564,866, output 396,981; peak context 366,677; 4 compactions. The figures of each subagent are in the same report.
 - Nothing pruned: candidate trees and worktrees stay until candidate 4. The handoff lists them.
