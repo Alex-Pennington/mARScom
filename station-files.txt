@@ -61,6 +61,7 @@ harness tests/test_key_order_leg.py tests/test_key_order_leg.py
 harness tests/test_lqa_service_leg.py tests/test_lqa_service_leg.py
 harness tests/test_payload_modes_leg.py tests/test_payload_modes_leg.py
 harness tests/test_rlsu_leg.py tests/test_rlsu_leg.py
+harness tests/test_run_record.py tests/test_run_record.py
 harness tests/test_scan_services_leg.py tests/test_scan_services_leg.py
 station tests/test_services.py tests/test_services.py
 station tests/test_setup_never_keys.py tests/test_setup_never_keys.py
@@ -121,6 +122,7 @@ station tests/test_test_menu.py tests/test_test_menu.py
 station tests/test_station_files.py tests/test_station_files.py
 station tests/test_mode_table.py tests/test_mode_table.py
 harness tools/leg_stop.py tools/leg_stop.py
+harness tools/run_record.py tools/run_record.py
 harness tools/ale_off.py tools/ale_off.py
 harness tools/first_send_live.py tools/first_send_live.py
 station tools/station_logs_compare.py tools/station_logs_compare.py
@@ -915,6 +917,7 @@ station integration/tools/health_sample.py integration/tools/health_sample.py
 station tests/test_station_values.py tests/test_station_values.py
 station tests/test_install_idle_cpu.py tests/test_install_idle_cpu.py
 station tests/test_install_gaps.py tests/test_install_gaps.py
+station tests/test_install_download.py tests/test_install_download.py
 station tests/test_fresh_records.py tests/test_fresh_records.py
 station scripts/install_modems.sh scripts/install_modems.sh
 station scripts/install_receiver.sh scripts/install_receiver.sh
