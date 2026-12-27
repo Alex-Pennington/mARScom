@@ -357,7 +357,20 @@ Each step is one set of pull requests that keeps T0 and T1 passing. Pins move to
 
 Steps 1 to 4 need no decision and change nothing on the air.
 
-## 7. Decisions for Alex
+## 7. What the coordinator decided (2026-12-27)
+
+These follow from the rulings of Alex. Change them if one is wrong.
+
+- **No helper process in the first version.** The form part is loaded as the cipher module is loaded today: only from the
+  folder that root owns, and only after the checks of section 2.6 items 1 and 2. Section 2.6 items 3 to 6 and the
+  enforcement in section 2.9 come later, if modules from other people are offered. Until then, section 2.9 is a rule
+  for the author of a module, and the program does not enforce it. Step 8 becomes smaller: no `pna-module-host`.
+- **Items 2 to 5 below: as recommended.** The ruling is that all other services send the ACP form only. "Plain text" has
+  no form, so it stays.
+- **Item 6 below: as recommended.** The setup tool installs the module that the service file names.
+- **Item 1 below is open.** Alex decides before step 7. Steps 1 to 6 do not need it.
+
+## 8. The items for Alex
 
 These change what an operator sees or what goes on the air.
 
