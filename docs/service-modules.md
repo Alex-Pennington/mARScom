@@ -15,7 +15,8 @@ written.
 3. The service file names the module. An agency adds its own module. A private module does not go into these repos.
 4. All deviations from MSC or from MARS practice move into the module of the MARS service. The MARS messages on the air
    stay the same, byte for byte.
-5. All other services, with the amateur service (ARS), send the ACP form only.
+5. A service with no module sends the ACP form only. The amateur service (ARS) has its own module, with its message
+   adapter and its encryption (Alex, 2026-12-27; section 3.3).
 6. Encryption is in the service file. The setup tool sets it. SETTINGS does not show it.
 7. The software filters no message text without a cited ACP section.
 
@@ -300,7 +301,23 @@ the rule hooks that have no service name.
 
 The ten golden files that exist today stay without change.
 
-## 4. The other services: ACP only
+### 3.3 The ARS module
+
+Alex, 2026-12-27: ARS has an adapter, and it goes in with the encryption module. Build it in candidate 5.
+
+- The module `ars` is one folder (section 2.1). It has a form part, the *adapter*, and a cipher part. It uses the same
+  contract as each other module. The program gets no special case for ARS.
+- The form part holds what ARS uses and the ACP documents do not permit as written. The first example is an amateur call
+  sign in the routing line of ACP 127: ACP 127(G) 204.a permits only routing indicators from ACP 117. ACP 126(C) 301.a
+  permits call signs.
+- Files and encrypted messages: the program builds them only in the ACP 127 form today. The adapter must supply a form
+  for them, so that ARS does not lose them.
+- The cipher part goes through `sdk/pna_cipher.h`, as each cipher does. `messages.encryption` in the service file stays
+  the only switch. The shipped amateur table has it off.
+- Before the first code change, make golden messages of ARS with the program of that day, as in section 3.2.
+- **Open:** the full list of the forms that go into the adapter. Alex sees the list before step 7.
+
+## 4. The services with no module: ACP only
 
 A service with `"module": null` sends the ACP forms only.
 
@@ -315,8 +332,8 @@ Tests:
 5. Each row of section 1.3 has one case that shows the ACP behaviour. Add a case for F1: a call sign with a digit.
 6. The test `test_no_service_names` stays.
 
-The test tables of AMARS and AFMARS name the module `mars`. The test table of ARS and the shipped amateur table have
-`null`.
+The test tables of AMARS and AFMARS name the module `mars`. The test table of ARS and the shipped amateur table name the
+module `ars`. A test table with `null` stays, for the ACP forms.
 
 ## 5. The setup tool
 
@@ -347,9 +364,9 @@ Each step is one set of pull requests that keeps T0 and T1 passing. Pins move to
 | 2 | Repair F1. Add the ACP golden cases for call signs | apps | Low. MARS output does not change |
 | 3 | Keep the original bytes and the writer identity in the record | apps, network | Medium: store upgrade. Copy the store before the upgrade |
 | 4 | Move the MARS and MSC parts that are still in the program behind the interface: chat forms, receipt, stream split, link format, templates, `fl3`, training samples. Add the interface calls that are needed | apps, contracts, network | Medium. Golden files prove no change |
-| 5 | Add the optional column `messages.module` to both loaders. The install script adds `"module": null` to the amateur table that it installed. It changes no other table. It tells the operator to set the name in each other table | network, station | Low. Loaders first, tables second |
+| 5 | Add the optional column `messages.module` to both loaders. The install script adds `"module": "ars"` to the amateur table that it installed. It changes no other table. It tells the operator to set the name in each other table | network, station | Low. Loaders first, tables second |
 | 6 | Select the rules per service. All call sites get the service. `"mars"` gives the MARS rules; `null` gives ACP; no column still gives MARS | apps, network | Medium to high: many call sites. A message with no service is read but never answered |
-| 7 | Make the column required. Amateur table: `null`. **ARS changes on the air in this step.** Update the walks, the guide pages and the station tests | apps, network, station, web, audit, harness | High. Needs decisions 1 to 5. Both stations of a test pair get the same version |
+| 7 | Make the column required. Amateur table: `ars`. **Alex sees the list of the ARS forms before this step.** Update the walks, the guide pages and the station tests | apps, network, station, web, audit, harness | High. Needs decisions 1 to 5. Both stations of a test pair get the same version |
 | 8 | Add `sdk/pna_form.h`, the module folder, `pna-module-host` and its limits, and `pna-form-check`. Build the MARS rules as `form.so`. Remove them from the program | apps, contracts, station | High: new process and packaging. Golden files prove no change |
 | 9 | Move the cipher to the same loader, one cipher per service. Existing installed cipher modules move to the new folder | apps, station | High: encryption. A failed move leaves codress off, not changed |
 | 10 | The setup tool part of section 5 (with roadmap item 9) | station | Medium |
@@ -368,13 +385,15 @@ These follow from the rulings of Alex. Change them if one is wrong.
 - **Items 2 to 5 below: as recommended.** The ruling is that all other services send the ACP form only. "Plain text" has
   no form, so it stays.
 - **Item 6 below: as recommended.** The setup tool installs the module that the service file names.
-- **Item 1 below is open.** Alex decides before step 7. Steps 1 to 6 do not need it.
+- **Item 1 below: decided by Alex, 2026-12-27.** ARS gets its own module (section 3.3). Candidate 5 builds it. Items 3
+  and 4 below then belong to the ARS adapter. Steps 1 to 6 do not depend on them.
 
 ## 8. The items for Alex
 
 These change what an operator sees or what goes on the air.
 
-1. **ARS loses ACP 127.** ACP 127 permits only routing indicators (204.a). An amateur call sign is not one. With the ACP
+1. **ARS loses ACP 127.** *Replaced on 2026-12-27 by the ARS module, section 3.3. The text below is the state before.*
+   ACP 127 permits only routing indicators (204.a). An amateur call sign is not one. With the ACP
    rules ARS gets ACP 126, chat and plain text. It gets no 16L and no ACP 127. The program has codress and file transfer only in ACP 127, so ARS also cannot send a file, and ARS with encryption on has no encrypted form until ACP 126 codress (406) is built. This also ends the use of your
    ruling of 2026-11-29 (bare `VZCZC` in ARS), because ACP 126 needs no `VZCZC` line.
    *Recommendation: accept, and add ACP 126 codress as a later step.*
