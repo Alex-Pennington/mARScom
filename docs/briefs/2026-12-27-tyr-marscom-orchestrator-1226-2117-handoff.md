@@ -50,7 +50,7 @@ Proof on Saga: `~/.local/share/marscom-proofs/candidate-3-20261227/` and the tre
 | Installer: a broken download leaves no station | Station #131 | For candidate 4. Not started |
 | Installer alone, no terminal | Station #114, #5; roadmap items 9, 10, 13 | A member cannot set up a station without a terminal today. The transmit services are installed and not enabled, by design: the setup tool must enable them, after the dummy load question |
 | **ARS adapter** | `docs/service-modules.md` section 3.3; Apps #43 | Alex: add it to the design with the encryption module, build it in **candidate 5**. He sees the list of ARS forms before step 7 of the design |
-| Call signs with digits in ACP 126 | Apps #42 `fix/acp126-call-digits-1227` head `063f8f2` | Reviewed as design step 2. Not merged |
+| Call signs with digits in ACP 126 | Apps #42 `fix/acp126-call-digits-1227` head `063f8f2` | Step 2 of the design. Examine it before the merge |
 | Message rules for each service | Apps #38, Network #19, Station #104, Contracts #16 | Drafts, to be used again for the service modules |
 | Removal of second copies of T6 files | Station #106, Web #32, Audit #16 | Drafts. Compare again before the removal |
 | Harness list of test obligations | Harness #24 | Draft of a cloud session |
