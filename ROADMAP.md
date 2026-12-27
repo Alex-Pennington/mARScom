@@ -29,12 +29,14 @@ message after a restart (a person must type the disk password), and the payload 
 
 ## Step 2. Complete the open conditions
 
-**Tested version: candidate 3, 2026-12-27.** Index `4d5caf1`, station tree commit `dab2a58`. T0 passed (32 checks, 1 not
-applicable: there is no lint configuration). T1 passed. T6 passed: all 22 station steps in one run on Gangleri and Har.
-The earlier runs of this day did not pass. Candidate 2 failed the payload modes step, because the installer left out one
-file (mARScom-station PR 130). The first T6 run on candidate 3 stopped in the setup of Har, because an internet download
-broke (mARScom-station #131). Not in this test: MELPe voice (it is not installed), the first message after a restart,
-and the payload modes other than 600S, 75S, 75L and 1200S.
+**Tested version: candidate 4, 2026-12-27.** Index `3daf0aa`, station tree commit `9df505a`. T0 passed (31 checks passed, 1
+skipped: there is no lint configuration). T1 passed. The new setups of Gangleri and Har passed. T6 passed: all 22 station
+steps in one run on Gangleri and Har. Each run has a run record. The first T0 run of this candidate failed on one check,
+because the installer named one repository in two places. mARScom-station PR 134 corrected it. A new setup now does all
+downloads before it stops or removes anything (mARScom-station #131). Not in this test: MELPe voice (it is not installed),
+the first message after a restart, and the payload modes other than 600S, 75S, 75L and 1200S.
+
+The version before it is candidate 3, 2026-12-27: index `4d5caf1`, station tree commit `dab2a58`. It passed the same tests.
 
 1. Change the name of the amateur service to ARS. Complete: the T6 run of candidate 3 read the name on both stations.
 2. Make the idle CPU notice use its limits file. The setup of candidate 3 installed the file on both stations. No
