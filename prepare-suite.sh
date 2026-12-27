@@ -17,3 +17,5 @@ done < "$index/station-pins.txt"
 bash "$index/station-assembly.sh"
 python3 -IB "$index/check-candidate.py" .
 python3 -IB "$index/test-candidate.py" .
+# The run records name the release from these copies. The recorder checks the checkout against them itself.
+cp "$index/station-candidate.json" "$index/station-pins.txt" .
