@@ -29,9 +29,16 @@ message after a restart (a person must type the disk password), and the payload 
 
 ## Step 2. Complete the open conditions
 
-1. Change the name of the amateur service to ARS. In the program since 2026-12-27; it goes to the stations with the next
-   version.
-2. Make the idle CPU notice use its limits file.
+**Tested version: candidate 3, 2026-12-27.** Index `4d5caf1`, station tree commit `dab2a58`. T0 passed (32 checks, 1 not
+applicable: there is no lint configuration). T1 passed. T6 passed: all 22 station steps in one run on Gangleri and Har.
+The earlier runs of this day did not pass. Candidate 2 failed the payload modes step, because the installer left out one
+file (mARScom-station PR 130). The first T6 run on candidate 3 stopped in the setup of Har, because an internet download
+broke (mARScom-station #131). Not in this test: MELPe voice (it is not installed), the first message after a restart,
+and the payload modes other than 600S, 75S, 75L and 1200S.
+
+1. Change the name of the amateur service to ARS. Complete: the T6 run of candidate 3 read the name on both stations.
+2. Make the idle CPU notice use its limits file. The setup of candidate 3 installed the file on both stations. No
+   station test of the notice itself exists.
 3. Send a first message on a real station with fewer than 10 keys.
 4. Correct the ACP 126 documents. Complete: mARScom-apps PR 27.
 5. Do the two STANAG 4415 interference tests at 75 bps. Complete: mARScom-modem PR 86, 2026-12-26. The voice test meets
@@ -81,7 +88,10 @@ message after a restart (a person must type the disk password), and the payload 
     short pulse that a real serial port can give when a program opens it. Thus the setup asks first for a dummy load or
     for a radio that is off. The setup tool must keep this step. The tests of radio silence (EMCON), of the rollback and
     of a lost answer in #67 are open.
-13. Make the install script complete when an operator runs it alone (mARScom-station #114 and #5).
+13. Make the install script complete when an operator runs it alone (mARScom-station #114 and #5). Also:
+    - A broken download must not leave the computer without a station (mARScom-station #131).
+    - After a restart, a station with a USB radio cannot transmit until a person starts two services with a terminal
+      command. The setup tool must do this step, with the dummy load question first. For T6, see mARScom-harness #30.
 14. Install the appliance on the computer of a real tester, with the setup tool.
 15. Update the leadership brief and the proofs page.
 16. Alex examines all the screens at the station.
