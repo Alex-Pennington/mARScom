@@ -278,3 +278,33 @@ None. In-process subagents only, all finished.
 - Link #16: stopping ALE link control during a frame may leave the key window open. Not tested.
 - #15, Station #37 and the bench items in #20.
 - The stations need no new install: only tests changed.
+
+## 2026-12-28 — tyr-marscom-orchestrator-1227-1635 (candidates 4 and 5, handoff)
+
+### What changed
+
+- Candidate 5 is pinned (index PR 91) and installed on Gangleri and Har: the ARS message forms, ARS encryption with the published all-zero key (off in the shipped file), the TX indicator, and the RLSU listen correction (Link #22). `ROADMAP.md` records it (PR 92). Candidate 4 came before it, on 2026-12-27.
+- The first-send step reads the message core from the station user's manager (Harness PR 37). This is on Harness main and not in candidate 5.
+- The handoff is `docs/briefs/2026-12-28-tyr-marscom-orchestrator-1227-1635-handoff.md`. The successor is `tyr-marscom-orchestrator-1228-1336`. It acknowledged the brief; its first step is its readiness in mailbox issue 67, then the watch and the 15-minute status, then roadmap 2.8.
+
+### Verified
+
+All on tree `64e49a933109be3b596f4789fb7716d607f5834e`, reused receipts:
+
+- `python3 -IB tools/harness.py run t0 --no-table --no-reuse --slot choice6` on Munin: exit 0, 32 pass, 1 skip, 810 s.
+- T1 on Saga: exit 0, 3082 s. Setups of Gangleri and Har: exit 0.
+- `bash scripts/test-menu.sh 6` (T6) on Gangleri and Har: exit 0, 27 of 27 steps, 4368 s.
+- `python3 -I tools/run_record.py verify RUN` for the T0, T1 and T6 runs: exit 0 for each. Receipts are on Saga in `~/.local/share/marscom-proofs/candidate-5-20261228/` and on the NAS.
+- `python3 -IB tests/test_first_send_live.py` on Munin for Harness PR 37: 7 pass; 1 of 7 fails with the old file.
+- `scripts/test-menu.sh first-send-live --station gangleri`: exit 2, 0 key presses, no message sent. The step is not proven with the repair.
+- Not tested: ARS encrypted text on the air, the picture of the TX indicator on a station screen, MELPe voice, the first message after a restart, payload modes other than 600S, 75S, 75L and 1200S.
+
+### Next
+
+- Roadmap 2.8 (module loader), 2.3 (needs the next candidate), 2.9 (#65), 2.10, 2.14. Link #24, Apps #47 and #49, Station #137, Harness #32.
+
+### Sessions and cost
+
+- Session started: `tyr-marscom-orchestrator-1228-1336` (job 27c628a7, Saga, the successor, running; `claude stop 27c628a7`). The launcher refused the first start because the pool on Munin is off. Alex selected Saga. In-process subagents: all finished.
+- Tokens (`weekly-tokens.py 2026-12-27T16:35:00`, exit 0): 612 requests, 151,801,733 tokens, peak context 366,551, 4 compactions. Workers (requests, tokens, peak, compactions): RLSU listen 41, 5,401,351, 198,962, 0; message rules with a radio 28, 2,868,090, 140,330, 0; ARS module 151, 30,768,091, 364,155, 1; ARS cipher 148, 30,138,702, 365,310, 1; ARS compose form 110, 23,008,679, 366,880, 1; TX indicator 122, 27,434,502, 366,775, 1; installer download 22, 3,121,445, 182,768, 0.
+- Pruned: the worktrees `pins-c4-1227`, `pins-c5-1228` and the harness worktree `first-send-1228`, all merged. The worktree `handoff-1228` stays, because the successor reads the brief there.
