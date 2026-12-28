@@ -938,3 +938,7 @@ web src/screens/keys/Keys.tsx apps/gale-web/src/screens/keys/Keys.tsx
 web src/screens/settings/Services.tsx apps/gale-web/src/screens/settings/Services.tsx
 web src/screens/settings/published-key.test.tsx apps/gale-web/src/screens/settings/published-key.test.tsx
 station plans/services-before-module.txt plans/services-before-module.txt
+web src/screens/compose-start-form.test.tsx apps/gale-web/src/screens/compose-start-form.test.tsx
+web e2e/first-send-body.ts apps/gale-web/e2e/first-send-body.ts
+web e2e/first-send-body.spec.ts apps/gale-web/e2e/first-send-body.spec.ts
+web e2e/first-send.spec.ts apps/gale-web/e2e/first-send.spec.ts
