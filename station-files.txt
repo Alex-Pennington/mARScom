@@ -937,3 +937,4 @@ web src/frame/tx.ts apps/gale-web/src/frame/tx.ts
 web src/screens/keys/Keys.tsx apps/gale-web/src/screens/keys/Keys.tsx
 web src/screens/settings/Services.tsx apps/gale-web/src/screens/settings/Services.tsx
 web src/screens/settings/published-key.test.tsx apps/gale-web/src/screens/settings/published-key.test.tsx
+station plans/services-before-module.txt plans/services-before-module.txt
