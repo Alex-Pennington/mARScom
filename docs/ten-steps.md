@@ -229,7 +229,7 @@ This step holds the only keys before step 10: the bench key, and "first on air" 
 | Today | MSG-COMPOSE asks "Send it?" after Ctrl+Enter. OUTBOX shows the states. The keying service refuses an on-air key without the PTT record and the "first on air" record. Tutorials T04 and T05 |
 | Missing | The true failure reason (station#121, web#11). The completion screen (#66). The test with a second station (#68, #69) |
 
-The test "a first message with fewer than 10 keys" (ROADMAP step 2 item 3) starts at the ready screen.
+The test "a first message with the fewest steps" (ROADMAP step 2 item 3) starts at the ready screen.
 The plan above uses 5 keys, when the other station is in the address book: Enter to start the test
 message, one arrow key and Enter for the station, Ctrl+Enter, and y. This is a planned count.
 

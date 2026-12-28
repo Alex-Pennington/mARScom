@@ -52,7 +52,13 @@ that date.
 1. Change the name of the amateur service to ARS. Complete: the T6 run of candidate 3 read the name on both stations.
 2. Make the idle CPU notice use its limits file. The setup of candidate 3 installed the file on both stations. No
    station test of the notice itself exists.
-3. Send a first message on a real station with fewer than 10 keys.
+3. Send a first message on a real station with the fewest steps possible. That number is not known yet (Alex,
+   2026-12-28). Two limits show if the count grows. They are not the goal:
+   - After a restart, the station is in EMCON (radio silence). The message takes at most 11 keys, with the release of
+     EMCON counted.
+   - With EMCON released before, the message takes fewer than 10 keys.
+   Both confirmations stay: the release of EMCON, and the send. The other station must receive the exact message. With
+   a simulated station the counts are 11 and 9. The test on a real station is open.
 4. Correct the ACP 126 documents. Complete: mARScom-apps PR 27.
 5. Do the two STANAG 4415 interference tests at 75 bps. Complete: mARScom-modem PR 86, 2026-12-26. The voice test meets
    the limit with a synthetic voice. The test with a second, stronger 75 bps signal does not meet it: 11 of 2000 messages
@@ -178,7 +184,7 @@ This is the first version. Issue #61 makes it final. The numbers in brackets are
 | 9 | Selects the other station and examines the test message | The address and the message are on the screen |
 | 10 | Confirms one transmission | The other station confirms the same message, or the screen shows the failure |
 
-The test "a first message with fewer than 10 keys" (step 2, item 3) starts at the "ready" screen. It is a different
+The test "a first message with the fewest steps" (step 2, item 3) starts at the "ready" screen. It is a different
 measurement.
 
 ## Later
