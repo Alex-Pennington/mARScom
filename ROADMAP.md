@@ -29,14 +29,25 @@ message after a restart (a person must type the disk password), and the payload 
 
 ## Step 2. Complete the open conditions
 
-**Tested version: candidate 4, 2026-12-27.** Index `3daf0aa`, station tree commit `9df505a`. T0 passed (31 checks passed, 1
-skipped: there is no lint configuration). T1 passed. The new setups of Gangleri and Har passed. T6 passed: all 22 station
-steps in one run on Gangleri and Har. Each run has a run record. The first T0 run of this candidate failed on one check,
-because the installer named one repository in two places. mARScom-station PR 134 corrected it. A new setup now does all
-downloads before it stops or removes anything (mARScom-station #131). Not in this test: MELPe voice (it is not installed),
-the first message after a restart, and the payload modes other than 600S, 75S, 75L and 1200S.
+**Tested version: candidate 5, 2026-12-28.** Index `58bfa75`, station tree commit `9acbabf`. T0 passed (32 checks passed, 1
+skipped: there is no lint configuration). T1 passed. The new setups of Gangleri and Har passed. T6 passed: all 27 station
+steps in one run on Gangleri and Har, into dummy loads. `run_record.py verify` passes for the T0, T1 and T6 runs.
 
-The version before it is candidate 3, 2026-12-27: index `4d5caf1`, station tree commit `dab2a58`. It passed the same tests.
+New in candidate 5:
+- ARS has its own message forms: ACP 126 and ACP 127 with amateur calls, files, chat, QSL receipt, service messages, free
+  text and plain text. The MARS report forms and the marking `UNCLAS FOUO` are only in the MARS module.
+- ARS encryption uses the published all-zero key. Encryption is off in the service file that we distribute.
+- The screen shows a TX indicator next to INCOMING. It shows the order to key.
+- The RLSU listen reads a channel as occupied on three blocks above the limit, not on one (mARScom-link PR 23). The T6 run
+  of the freeze before this one failed on that step.
+
+Not in this test: ARS encrypted text on the air, MELPe voice (it is not installed), the first message after a restart, and
+the payload modes other than 600S, 75S, 75L and 1200S. The TX indicator was read from its source on the two stations in
+the freeze before this one, not from the picture of the screen. Detection of BW0 calls at -9 dB and -6 dB does not meet
+MIL-STD-188-141B table C-II, before or after this change (mARScom-link #24).
+
+The version before it is candidate 4, 2026-12-27: index `3daf0aa`, station tree commit `9df505a`. It passed the tests of
+that date.
 
 1. Change the name of the amateur service to ARS. Complete: the T6 run of candidate 3 read the name on both stations.
 2. Make the idle CPU notice use its limits file. The setup of candidate 3 installed the file on both stations. No
@@ -58,7 +69,9 @@ The version before it is candidate 3, 2026-12-27: index `4d5caf1`, station tree 
    - The service file names the module. An agency adds its own module. A private module does not go into these repos.
    - All deviations that come from the MSC program or from MARS practice move into the module of the MARS service. The
      MARS messages on the air stay the same.
-   - ARS has its own module: its message adapter together with its encryption (Alex, 2026-12-27). Candidate 5 builds it.
+   - ARS has its own module: its message adapter together with its encryption (Alex, 2026-12-27). Complete: candidate 5.
+   - Open: the program loads a module from outside its own source. This is a milestone of its own after candidate 5
+     (Alex, 2026-12-27). The MARS messages must stay the same, byte for byte. Item 8 stays open until this is proven.
    - A service with no module sends the ACP form only.
 9. Make the setup tool for the station files:
    - The tool installs the module that the service file names.
@@ -96,7 +109,7 @@ The version before it is candidate 3, 2026-12-27: index `4d5caf1`, station tree 
     - After a restart, a station with a USB radio cannot transmit until a person starts two services with a terminal
       command. The setup tool must do this step, with the dummy load question first. For T6, see mARScom-harness #30.
 14. Install the appliance on the computer of a real tester, with the setup tool.
-15. Update the leadership brief and the proofs page.
+15. Update the brief and the proofs page.
 16. Alex examines all the screens at the station.
 
 **Complete when:** each condition has a test result in the repo.
