@@ -942,3 +942,14 @@ web src/screens/compose-start-form.test.tsx apps/gale-web/src/screens/compose-st
 web e2e/first-send-body.ts apps/gale-web/e2e/first-send-body.ts
 web e2e/first-send-body.spec.ts apps/gale-web/e2e/first-send-body.spec.ts
 web e2e/first-send.spec.ts apps/gale-web/e2e/first-send.spec.ts
+harness tools/emcon_start.py tools/emcon_start.py
+station docs/guided-setup.md docs/guided-setup.md
+station plans/message-rules.json plans/message-rules.json
+station scripts/guided_setup.py scripts/guided_setup.py
+station tests/test_guided_setup.py tests/test_guided_setup.py
+web e2e-roundtrip/emcon.ts apps/gale-web/e2e-roundtrip/emcon.ts
+web src/confirm/emcon-release.test.tsx apps/gale-web/src/confirm/emcon-release.test.tsx
+web src/core/emcon.ts apps/gale-web/src/core/emcon.ts
+web src/core/calls.guard.ts apps/gale-web/src/core/calls.guard.ts
+web src/core/calls.guard.test.ts apps/gale-web/src/core/calls.guard.test.ts
+web src/core/types.ts apps/gale-web/src/core/types.ts
