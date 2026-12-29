@@ -974,3 +974,12 @@ web src/core/emcon.ts apps/gale-web/src/core/emcon.ts
 web src/core/calls.guard.ts apps/gale-web/src/core/calls.guard.ts
 web src/core/calls.guard.test.ts apps/gale-web/src/core/calls.guard.test.ts
 web src/core/types.ts apps/gale-web/src/core/types.ts
+station tests/test_live_check_chain.py tests/test_live_check_chain.py
+web src/screens/check.ts apps/gale-web/src/screens/check.ts
+web src/screens/check.test.tsx apps/gale-web/src/screens/check.test.tsx
+web src/screens/msg/check-mark.test.tsx apps/gale-web/src/screens/msg/check-mark.test.tsx
+web src/screens/msg/common.ts apps/gale-web/src/screens/msg/common.ts
+web src/screens/msg/Inbox.tsx apps/gale-web/src/screens/msg/Inbox.tsx
+web src/screens/rxlog/RxLog.tsx apps/gale-web/src/screens/rxlog/RxLog.tsx
+web src/screens/rxlog/rxlog.test.tsx apps/gale-web/src/screens/rxlog/rxlog.test.tsx
+web e2e/msg-pending-outbox.spec.ts apps/gale-web/e2e/msg-pending-outbox.spec.ts
