@@ -982,3 +982,4 @@ web src/screens/msg/common.ts apps/gale-web/src/screens/msg/common.ts
 web src/screens/msg/Inbox.tsx apps/gale-web/src/screens/msg/Inbox.tsx
 web src/screens/rxlog/RxLog.tsx apps/gale-web/src/screens/rxlog/RxLog.tsx
 web src/screens/rxlog/rxlog.test.tsx apps/gale-web/src/screens/rxlog/rxlog.test.tsx
+web e2e/msg-pending-outbox.spec.ts apps/gale-web/e2e/msg-pending-outbox.spec.ts
