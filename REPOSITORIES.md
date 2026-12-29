@@ -19,6 +19,10 @@ All eight repositories exist under Alex-Pennington. The sequence below describes
 
 Keep the legacy Phoenix CP, SMLinux and propagation code in Phoenix until there is a separate migration case. Keep original licenses and import revisions with code. The modem import record identifies the Greybeard copy as the maintained tree. Do not restart from the frozen upstream project. Keep external reference codecs outside public children.
 
+## Agent repository
+
+[mARScom-agents](https://github.com/Alex-Pennington/mARScom-agents) was added on 2026-12-28. It holds the instructions, roles and tools of the AI agents that work on these repositories. It holds no product code, so it has no migration gate and is not part of an appliance release pin.
+
 ## Boundaries requiring a split inside files
 
 | Current location | Proposed ownership decision | Test that protects the split |
@@ -35,6 +39,10 @@ Keep the legacy Phoenix CP, SMLinux and propagation code in Phoenix until there 
 | G apps/gale-web and P api/core-api.json | Generate bindings from one approved contract. Keep guide content in the application source and test its versioned copy. | core-api.mjs check, core-guide.mjs check, core-api.test.ts |
 
 Phoenix paths in this table are relative to src/appliance-core. UI and API files are classified by the layer they observe when that aids auditing. The implementing adapters remain on their own side of the interface.
+
+## User repository
+
+[mARScom-ask](https://github.com/Alex-Pennington/mARScom-ask) was added on 2026-12-29. A station user clones it to put Ask, the help window on the station screen, on his own station with his own Claude Code or Codex. The user installs it after the station itself. It is not part of the suite installer or of an appliance release pin, and it has no migration gate. Read the warnings at the top of its README first: the AI has full tools on the station.
 
 ## Release rule
 
