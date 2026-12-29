@@ -66,6 +66,19 @@ if removed:
 tests=set(git(station,'ls-files','tests','scripts/test_*').splitlines())
 if tests - targets:
     sys.exit('tests missing from the suite owner map: '+str(sorted(tests-targets)))
+# A child's file that the map does not name leaves the base's old copy in the release: stop. The root documents and
+# build files of a child are its own, and the network's files are all in the core.
+own={'README.md','PROGRESS.md','CLAUDE.md','.gitignore','CMakeLists.txt'}|targets|set(removed)
+def blobs(root,*args):
+    rows=(row.split('\t',1) for row in git(root,*args).splitlines())
+    return {name:meta.split() for meta,name in rows}
+mapped={tuple(line.split()[:2]) for line in (index/'station-files.txt').read_text().splitlines()}
+held={name:meta[1] for name,meta in blobs(station,'ls-files','-s').items()}
+stale=[repo+' '+name for repo in pins if repo!='mARScom-network'
+       for name,meta in blobs(base/repo,'ls-tree','-r','HEAD').items()
+       if name not in own and (repo.removeprefix('mARScom-'),name) not in mapped and held.get(name,meta[2])!=meta[2]]
+if stale:
+    sys.exit('old base files in place of pinned ones, missing from station-files.txt: '+str(stale))
 git(station,'commit','-qm','Assemble mARScom station and test harness')
 for dest in (station,core):
     print(dest.name,git(dest,'rev-parse','HEAD'),git(dest,'rev-parse','HEAD^{tree}'))
