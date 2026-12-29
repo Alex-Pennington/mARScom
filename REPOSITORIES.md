@@ -36,6 +36,10 @@ Keep the legacy Phoenix CP, SMLinux and propagation code in Phoenix until there 
 
 Phoenix paths in this table are relative to src/appliance-core. UI and API files are classified by the layer they observe when that aids auditing. The implementing adapters remain on their own side of the interface.
 
+## User repository
+
+[mARScom-ask](https://github.com/Alex-Pennington/mARScom-ask) was added on 2026-12-29. A station user clones it to put Ask, the help window on the station screen, on his own station with his own Claude Code or Codex. The user installs it after the station itself. It is not part of the suite installer or of an appliance release pin, and it has no migration gate. Read the warnings at the top of its README first: the AI has full tools on the station.
+
 ## Release rule
 
 Extract one boundary per change. First run the old and new paths on the same fixture and seed. Keep the existing target as a fallback through compatibility review. Record failures and skips alongside performance. Advance the index pin only after parity review. Revert the pin if the candidate changes delivery semantics or breaks a safety check.
