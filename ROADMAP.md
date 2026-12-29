@@ -1,6 +1,6 @@
 # Roadmap of the mARScom appliance
 
-**Date: 2026-12-27.** This is the current roadmap. It replaces all earlier roadmaps, which are only history now:
+**Date: 2026-12-29.** This is the current roadmap. It replaces all earlier roadmaps, which are only history now:
 
 - `ROADMAP.md`, `push_to_phase_8.md` and the audit of 2026-12-14 in the archived parent project
 - the roadmaps of 2026-12-22 on the `pool/` branches of this repo
@@ -29,7 +29,26 @@ message after a restart (a person must type the disk password), and the payload 
 
 ## Step 2. Complete the open conditions
 
-**Tested version: candidate 5, 2026-12-28.** Index `58bfa75`, station tree commit `9acbabf`. T0 passed (32 checks passed, 1
+**Tested version: candidate 6, 2026-12-29.** Index `8379cdd`, station tree commit `8ff636c`. T0 passed (32 checks passed, 1
+skipped: there is no lint configuration). T1 passed. The new setups of Gangleri and Har passed. T6 passed: all 27 station
+steps in one run on Gangleri and Har, into dummy loads. `run_record.py verify` passes for the T0, T1 and T6 runs.
+
+New in candidate 6:
+- Each start of a station is in EMCON (radio silence). The release shows the messages that wait and the automatic modes,
+  and asks yes or no (Alex, 2026-12-28). T6 proved on both stations that nothing is keyed before the release.
+- The guided setup for the station files (item 9). It was used on a clean computer without a radio. The setups of Gangleri
+  and Har use their approved station files, not the guided setup.
+
+Three freezes before it failed: `cef6320` in its candidate checks, `493d374` in T1, and `764e17d` in the setup of both
+stations. In each, an older step expected a station without EMCON or a file list was not complete.
+
+Not in this test: the first message after a restart, MELPe voice (it is not installed), and the payload modes other than
+600S, 75S, 75L and 1200S. The repair of a memory fault at 75 bps (mARScom-modem PR 93) is not in it. It goes in the next
+candidate (Alex, 2026-12-28). Known failures: mARScom-web #45, mARScom-harness #43. Not tested: mARScom-apps #52.
+
+The version before it is candidate 5, 2026-12-28.
+
+**Candidate 5, 2026-12-28.** Index `58bfa75`, station tree commit `9acbabf`. T0 passed (32 checks passed, 1
 skipped: there is no lint configuration). T1 passed. The new setups of Gangleri and Har passed. T6 passed: all 27 station
 steps in one run on Gangleri and Har, into dummy loads. `run_record.py verify` passes for the T0, T1 and T6 runs.
 
