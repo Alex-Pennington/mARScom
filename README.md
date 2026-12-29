@@ -333,6 +333,7 @@ The [Phase 1 report](PHASE1.md) records measured results for Greybeard, Phoenix 
 | [mARScom-network](https://github.com/Alex-Pennington/mARScom-network) | L3–L4 | Routing, network control, queues, retries, delivery and SIS clients |
 | [mARScom-apps](https://github.com/Alex-Pennington/mARScom-apps) | L5–L7 | Sessions, ACP, file transfers, BBS, forms, voice, storage and API host |
 | [mARScom-web](https://github.com/Alex-Pennington/mARScom-web) | UI | Kiosk, terminal overlay, browser client, generated bindings and tests · [Phase 7](PHASE7.md) |
+| [mARScom-agents](https://github.com/Alex-Pennington/mARScom-agents) | Agents | Instructions, roles and tools of the AI agents that work on these repositories. No product code, and not part of a release pin |
 | [mARScom-ask](https://github.com/Alex-Pennington/mARScom-ask) | User | Ask, the AI help window on the station screen. The user installs it with his own Claude Code or Codex. Not part of the suite installer or a release pin |
 
 ## Historical source inputs
