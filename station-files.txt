@@ -20,6 +20,10 @@ web plans/services/amateur.json apps/gale-web/plans/services/amateur.json
 link src/ale_link.h src/ale_link.h
 web src/confirm/other-names.test.ts apps/gale-web/src/confirm/other-names.test.ts
 web src/core/ale.ts apps/gale-web/src/core/ale.ts
+web src/core/address-cases.json apps/gale-web/src/core/address-cases.json
+web src/core/address-cases.ts apps/gale-web/src/core/address-cases.ts
+web src/core/addresses.test.ts apps/gale-web/src/core/addresses.test.ts
+web src/core/stub-addresses.test.ts apps/gale-web/src/core/stub-addresses.test.ts
 web src/core/scanner.ts apps/gale-web/src/core/scanner.ts
 web src/core/services.test.ts apps/gale-web/src/core/services.test.ts
 web src/core/services.ts apps/gale-web/src/core/services.ts
@@ -695,6 +699,7 @@ station docs/rx-events.md docs/rx-events.md
 station docs/ldg-tuner.md docs/ldg-tuner.md
 station tests/test_tuner_key.py tests/test_tuner_key.py
 web e2e-real/core.ts apps/gale-web/e2e-real/core.ts
+web e2e-real/addresses.spec.ts apps/gale-web/e2e-real/addresses.spec.ts
 web e2e-real/w3-tuner.spec.ts apps/gale-web/e2e-real/w3-tuner.spec.ts
 web e2e/classic-removed.spec.ts apps/gale-web/e2e/classic-removed.spec.ts
 web e2e/emcon.spec.ts apps/gale-web/e2e/emcon.spec.ts
@@ -832,6 +837,7 @@ web src/guide-page.mjs apps/gale-web/src/guide-page.mjs
 web src/screens/Compose.tsx apps/gale-web/src/screens/Compose.tsx
 web src/screens/Main.tsx apps/gale-web/src/screens/Main.tsx
 web src/screens/compose.test.tsx apps/gale-web/src/screens/compose.test.tsx
+web src/screens/compose/service.ts apps/gale-web/src/screens/compose/service.ts
 web src/screens/compose/keys.ts apps/gale-web/src/screens/compose/keys.ts
 web src/screens/compose/test-more.ts apps/gale-web/src/screens/compose/test-more.ts
 web src/screens/decode.test.tsx apps/gale-web/src/screens/decode.test.tsx
