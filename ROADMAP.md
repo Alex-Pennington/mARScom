@@ -29,7 +29,34 @@ message after a restart (a person must type the disk password), and the payload 
 
 ## Step 2. Complete the open conditions
 
-**Tested version: candidate 6, 2026-12-29.** Index `8379cdd`, station tree commit `8ff636c`. T0 passed (32 checks passed, 1
+**Tested version: candidate 7, 2026-12-29.** Index `ccae877`, station tree commit `f903d64`. T0 passed (32 checks passed, 1
+skipped: there is no lint configuration). T1 passed. The new setups of Gangleri and Har passed. T6 passed: all station
+steps in one run on Gangleri and Har, into dummy loads. After T6, Gangleri was restarted and sent the first message.
+`run_record.py verify` passes for the T0, T1 and first message runs. For the T6 run it reports 130 of 132 files: the later
+run overwrote two files of an earlier check (mARScom-harness #47).
+
+New in candidate 7:
+- The programs that key the radio start with the computer after the yes of a person (Alex, 2026-12-29). Each start is
+  in EMCON. Proved on Gangleri with real restarts.
+- A short name from the address book in To becomes the call of the station before the heading is made.
+- The test of the first message passes only when the other station has the exact text. It passed: 11 keys after the
+  restart, and Har had the message about 10 seconds after it was made.
+- The screen shows the state of the keyer itself.
+- The repair of the memory fault at 75 bps (mARScom-modem PR 93). The new features of mARScom-modem PR 90 and 91 are off.
+- The assembly stops when an old file stands in place of a new one.
+
+Four freezes before it were not accepted: `fa2a557` failed in T0 (old review lists), `77d66d8` in T1 (modem files missing
+from the file list), and `5381be6` in the setup of Gangleri. `4e9770a` was stopped for a second setup fault: the choice
+"Make the station ready to transmit" failed on Mint. Candidate 6 has that fault too.
+
+Not in this test: MELPe voice (it is not installed), the payload modes other than 600S, 75S, 75L and 1200S, and a first
+message on a real station with EMCON released before. The screen of the sender shows "sent", without a receipt. Known
+failures: mARScom-web #45 and #50, mARScom-harness #43. Open findings on the content check of a live burst:
+mARScom-station #151 and #152, mARScom-web #52.
+
+The version before it is candidate 6, 2026-12-29.
+
+**Candidate 6, 2026-12-29.** Index `8379cdd`, station tree commit `8ff636c`. T0 passed (32 checks passed, 1
 skipped: there is no lint configuration). T1 passed. The new setups of Gangleri and Har passed. T6 passed: all 27 station
 steps in one run on Gangleri and Har, into dummy loads. `run_record.py verify` passes for the T0, T1 and T6 runs.
 
@@ -77,7 +104,8 @@ that date.
      EMCON counted.
    - With EMCON released before, the message takes fewer than 10 keys.
    Both confirmations stay: the release of EMCON, and the send. The other station must receive the exact message. With
-   a simulated station the counts are 11 and 9. The test on a real station is open.
+   a simulated station the counts are 11 and 9. On a real station the first limit is proved: candidate 7, 11 keys,
+   exact text at the other station. The second is open there.
 4. Correct the ACP 126 documents. Complete: mARScom-apps PR 27.
 5. Do the two STANAG 4415 interference tests at 75 bps. Complete: mARScom-modem PR 86, 2026-12-26. The voice test meets
    the limit with a synthetic voice. The test with a second, stronger 75 bps signal does not meet it: 11 of 2000 messages
@@ -131,8 +159,8 @@ that date.
     of a lost answer in #67 are open.
 13. Make the install script complete when an operator runs it alone (mARScom-station #114 and #5). Also:
     - A broken download must not leave the computer without a station (mARScom-station #131).
-    - After a restart, a station with a USB radio cannot transmit until a person starts two services with a terminal
-      command. The setup tool must do this step, with the dummy load question first. For T6, see mARScom-harness #30.
+    - The programs that key the radio start with the computer. The setup tool does this once, with the dummy load question
+      first. Complete: candidate 7. For T6, see mARScom-harness #30.
 14. Install the appliance on the computer of a real tester, with the setup tool.
 15. Update the brief and the proofs page.
 16. Alex examines all the screens at the station.
