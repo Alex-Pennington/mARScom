@@ -19,6 +19,10 @@ All eight repositories exist under Alex-Pennington. The sequence below describes
 
 Keep the legacy Phoenix CP, SMLinux and propagation code in Phoenix until there is a separate migration case. Keep original licenses and import revisions with code. The modem import record identifies the Greybeard copy as the maintained tree. Do not restart from the frozen upstream project. Keep external reference codecs outside public children.
 
+## Agent repository
+
+[mARScom-agents](https://github.com/Alex-Pennington/mARScom-agents) was added on 2026-12-28. It holds the instructions, roles and tools of the AI agents that work on these repositories. It holds no product code, so it has no migration gate and is not part of an appliance release pin.
+
 ## Boundaries requiring a split inside files
 
 | Current location | Proposed ownership decision | Test that protects the split |
