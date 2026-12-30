@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/loopback.yml', 'loopback-assembly.sh']
+    paths: ['.github/workflows/loopback.yml', 'history/phases/loopback-assembly.sh']
 permissions:
   contents: read
 jobs:
@@ -25,9 +25,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y strace libsqlite3-dev
       - name: Verify baseline and assemble both releases
         run: |
-          bash verify-phase14.sh "$RUNNER_TEMP/m15"
+          bash history/phases/verify-phase14.sh "$RUNNER_TEMP/m15"
           cd "$RUNNER_TEMP/m15"
-          bash "$GITHUB_WORKSPACE/loopback-assembly.sh"
+          bash "$GITHUB_WORKSPACE/history/phases/loopback-assembly.sh"
       - name: Build both binaries before timing
         run: |
           cd "$RUNNER_TEMP/m15"

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/workers.yml', 'workers-assembly.sh']
+    paths: ['.github/workflows/workers.yml', 'history/phases/workers-assembly.sh']
 permissions:
   contents: read
 jobs:
@@ -25,9 +25,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
       - name: Verify baseline and assemble both releases
         run: |
-          bash verify-phase20.sh "$RUNNER_TEMP/m21"
+          bash history/phases/verify-phase20.sh "$RUNNER_TEMP/m21"
           cd "$RUNNER_TEMP/m21"
-          bash "$GITHUB_WORKSPACE/workers-assembly.sh"
+          bash "$GITHUB_WORKSPACE/history/phases/workers-assembly.sh"
       - name: Build both binaries before timing
         run: |
           cd "$RUNNER_TEMP/m21"

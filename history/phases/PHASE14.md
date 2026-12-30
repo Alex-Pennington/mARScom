@@ -22,7 +22,7 @@
 
 ## Reproduction
 
-Run `bash verify-phase14.sh /path/to/new-directory` to check the historical baselines, assemble the pinned overlays, verify contracts, exercise the Station regressions and check archived evidence. Use `PHASE14_FULL=1` with the [workflow dependencies](.github/workflows/performance.yml) for a fresh build, simulated controller run and performance catalog. `PHASE14_STRICT=1` makes timing reviews fail that live run.
+Run `bash verify-phase14.sh /path/to/new-directory` to check the historical baselines, assemble the pinned overlays, verify contracts, exercise the Station regressions and check archived evidence. Use `PHASE14_FULL=1` with the [workflow dependencies](../../.github/workflows/performance.yml) for a fresh build, simulated controller run and performance catalog. `PHASE14_STRICT=1` makes timing reviews fail that live run.
 
 | Component | Revision |
 | --- | --- |
