@@ -28,7 +28,7 @@ Other pins carry forward from [Phase 15](PHASE15.md). The [assembly](shared-asse
 
 ## Reproduce
 
-Use the [performance workflow](.github/workflows/performance.yml) for dependencies. Run from this checkout with a new destination, a shared local lock directory, Linux cgroup v2, CPUs 0 and 1, CMake and SQLite development headers.
+Use the [performance workflow](../../.github/workflows/performance.yml) for dependencies. Run from this checkout with a new destination, a shared local lock directory, Linux cgroup v2, CPUs 0 and 1, CMake and SQLite development headers.
 
 ```bash
 bash verify-phase16.sh release16

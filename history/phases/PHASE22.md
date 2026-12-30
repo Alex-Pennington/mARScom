@@ -1,8 +1,8 @@
 # Phase 22 · ACK scheduling and status under writer load
 
-[Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) · [Hosted run](https://github.com/Alex-Pennington/mARScom/actions/runs/50396176669) · [Measurements and reproduction](https://github.com/Alex-Pennington/mARScom-audit/tree/5e182078b7a8fb0dee5abf188659deaa3ccde774/phase22) · [Station handoff](STATIONS.md)
+[Network #6](https://github.com/Alex-Pennington/mARScom-network/issues/6) · [Hosted run](https://github.com/Alex-Pennington/mARScom/actions/runs/50396176669) · [Measurements and reproduction](https://github.com/Alex-Pennington/mARScom-audit/tree/5e182078b7a8fb0dee5abf188659deaa3ccde774/phase22) · [Station handoff](../../STATIONS.md)
 
-Start with the [station pins](station-pins.txt), then advance [Apps to fe2d33c](https://github.com/Alex-Pennington/mARScom-apps/commit/fe2d33ce420f89723d2ac628eb5af1dde54e0385). Network delivery logic and SQLite durability are unchanged. Diagnostic hooks run only in a relinked Audit executable.
+Start with the [station pins](../../station-pins.txt), then advance [Apps to fe2d33c](https://github.com/Alex-Pennington/mARScom-apps/commit/fe2d33ce420f89723d2ac628eb5af1dde54e0385). Network delivery logic and SQLite durability are unchanged. Diagnostic hooks run only in a relinked Audit executable.
 
 ## Status
 

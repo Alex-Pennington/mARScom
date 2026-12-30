@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/scan.yml', 'scan-assembly.sh']
+    paths: ['.github/workflows/scan.yml', 'history/phases/scan-assembly.sh']
 permissions:
   contents: read
 jobs:
@@ -25,9 +25,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
       - name: Verify baseline and assemble both releases
         run: |
-          bash verify-phase17.sh "$RUNNER_TEMP/m18"
+          bash history/phases/verify-phase17.sh "$RUNNER_TEMP/m18"
           cd "$RUNNER_TEMP/m18"
-          bash "$GITHUB_WORKSPACE/scan-assembly.sh"
+          bash "$GITHUB_WORKSPACE/history/phases/scan-assembly.sh"
       - name: Build both binaries before timing
         run: |
           cd "$RUNNER_TEMP/m18"

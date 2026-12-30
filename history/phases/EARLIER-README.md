@@ -1,10 +1,10 @@
 # mARScom
 
-**[Current roadmap, 2026-12-26](ROADMAP.md)** · [Station integration and bench handoff](STATIONS.md) · [Coordination #20](https://github.com/Alex-Pennington/mARScom/issues/20) (succeeds [#1](https://github.com/Alex-Pennington/mARScom/issues/1))
+**[Current roadmap, 2026-12-26](../../ROADMAP.md)** · [Station integration and bench handoff](../../STATIONS.md) · [Coordination #20](https://github.com/Alex-Pennington/mARScom/issues/20) (succeeds [#1](https://github.com/Alex-Pennington/mARScom/issues/1))
 
 **[Issue 3 · Modem-only engineering test](https://github.com/Alex-Pennington/mARScom/issues/3)**
 
-[Bench handoff and telemetry](STATIONS.md#issue-3--engineering-e17) · [Release receipt](station-candidate.json) · [Coordination](https://github.com/Alex-Pennington/mARScom/issues/20)
+[Bench handoff and telemetry](../../STATIONS.md#issue-3--engineering-e17) · [Release receipt](../../station-candidate.json) · [Coordination](https://github.com/Alex-Pennington/mARScom/issues/20)
 
 Engineering e17 compares fresh payloads in both directions through the existing station gates and far-end SDR. A burst ID joins private CAT, waveform, timing, SDR and decoder records. All 198 standalone vector checks passed. Live evidence remains with the bench lead. The [Pi cluster](https://github.com/Alex-Pennington/greybeard-pi-cluster) workload is limited to offline prechecks and exploratory short runs.
 
@@ -144,7 +144,7 @@ Across six runs, compact, split3 and dual3 each passed 288/288 timing checks. Th
 
 **Phase 32 · Shared-host timing and paired station harness**
 
-[Results and throughput](PHASE32.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/e2b09e7058b24e1541471fd1d3301a04fb602903/phase32) · [Verify](verify-phase32.sh) · [Prepare the suite](prepare-suite.sh) · [Ownership map](station-files.txt)
+[Results and throughput](PHASE32.md) · [Evidence](https://github.com/Alex-Pennington/mARScom-audit/tree/e2b09e7058b24e1541471fd1d3301a04fb602903/phase32) · [Verify](verify-phase32.sh) · [Prepare the suite](../../prepare-suite.sh) · [Ownership map](../../station-files.txt)
 
 All 21 prior reviews were reconstructed. Hosted alternatives passed 480/480 checks. Strict qualification remains open with 47 timing misses and one replay review. All 418 baseline outcomes and five simulated browser scenarios passed. Station and core are now built together from pinned suite inputs. Bench validation is pending.
 
@@ -380,4 +380,4 @@ Use a group such as **ARQ** across the tables. Start at the interface, look up t
 | L7 | Messaging, chat, files, BBS, forms and reporting | P compose, received, filemsg, bbs, forms, ops |
 | UI and management | Kiosk, API, configuration, deployment and telemetry | G gale-web and health tools, P web_server, API handlers and settings |
 
-These engineering labels follow the existing networking-controller and link-controller split. Some files implement several responsibilities. The [boundary decisions](REPOSITORIES.md) take precedence over a path's primary label when planning a move.
+These engineering labels follow the existing networking-controller and link-controller split. Some files implement several responsibilities. The [boundary decisions](../../REPOSITORIES.md) take precedence over a path's primary label when planning a move.

@@ -20,7 +20,7 @@ The application and network code remain pinned to [Phase 16](PHASE16.md). The be
 
 All 73 native tests and four queue checks passed. The application workflow matched its reference byte for byte. All five simulated browser cases passed, covering refusal without a controller, bidirectional delivery, EMCON revocation, routing through a third station and protected traffic. The clean assembly matched the tested tree. Historical verification checked 117 profiles, 11 binary hashes, API bindings, 47 guide pages, layer rules, station control, scanner and SIS.
 
-Run `bash verify-phase17.sh release17` from a clean index checkout with the [workflow dependencies](.github/workflows/performance.yml). This checks the archived controls, contracts, baselines and test evidence. Use the [runner instructions](STORAGE-RUNNER.md) for the live two-volume experiment. The bench agent retains control of all lab work.
+Run `bash verify-phase17.sh release17` from a clean index checkout with the [workflow dependencies](../../.github/workflows/performance.yml). This checks the archived controls, contracts, baselines and test evidence. Use the [runner instructions](STORAGE-RUNNER.md) for the live two-volume experiment. The bench agent retains control of all lab work.
 
 ## Single-volume results
 

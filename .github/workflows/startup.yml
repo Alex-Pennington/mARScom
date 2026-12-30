@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/startup.yml', 'prepare-startup.sh']
+    paths: ['.github/workflows/startup.yml', 'history/phases/prepare-startup.sh']
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,7 @@ jobs:
       - run: python -m pip install jsonschema==4.26.0
       - name: Build release and diagnostic pair
         run: |
-          bash prepare-startup.sh "$RUNNER_TEMP/m27"
+          bash history/phases/prepare-startup.sh "$RUNNER_TEMP/m27"
           cd "$RUNNER_TEMP/m27"
           cmake -S P/src/appliance-core -B bP -DCMAKE_BUILD_TYPE=Release
           cmake --build bP --target appliance-core test_core -j4

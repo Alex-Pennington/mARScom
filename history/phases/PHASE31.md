@@ -61,4 +61,4 @@ The local rerun used the Phase 30 binaries. The collector invoked the pinned App
 
 Run `bash verify-phase31.sh release31` with a new directory. PHASE31_FULL=1 adds live software checks. PHASE31_STRICT=1 rejects any release timing review across both comparisons and the baseline replay. A successful evidence verification can reproduce a failed strict qualification.
 
-The scheduling change is opt-in. No application, radio, durability, threshold or station pins changed. The [station handoff](STATIONS.md) remains in effect.
+The scheduling change is opt-in. No application, radio, durability, threshold or station pins changed. The [station handoff](../../STATIONS.md) remains in effect.

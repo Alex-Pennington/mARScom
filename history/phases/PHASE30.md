@@ -51,4 +51,4 @@ The first native run overlapped browser work and aborted in test_web after an em
 
 Use `bash verify-phase30.sh release30` with a new destination. PHASE30_FULL=1 adds live software suites. PHASE30_STRICT=1 rejects replay and non-control timing reviews. A green evidence verification job can reproduce a failed qualification. No threshold changes.
 
-See [station handoff](STATIONS.md) for offline packaging checks and remaining promotion and bench gates. No deployment, physical radio tests or parent changes.
+See [station handoff](../../STATIONS.md) for offline packaging checks and remaining promotion and bench gates. No deployment, physical radio tests or parent changes.

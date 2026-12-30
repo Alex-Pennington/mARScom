@@ -31,4 +31,4 @@ The tests ran offline. ARQ uses simulated bursts. MELPe transport used synthetic
 
 ## Run the audit
 
-Run `bash verify-phase11.sh /tmp/m11-check` from this index with a new destination. Push and PR jobs regenerate the pinned evidence reports. The [weekly workflow](.github/workflows/performance.yml) builds the stack and collects fresh samples. For a local full run, use `GALE_CHROME=/usr/bin/chromium PHASE11_FULL=1 bash verify-phase11.sh /tmp/m11-live`. Add `PHASE11_STRICT=1` to fail on timing reviews. Inspect the base report and its extension together.
+Run `bash verify-phase11.sh /tmp/m11-check` from this index with a new destination. Push and PR jobs regenerate the pinned evidence reports. The [weekly workflow](../../.github/workflows/performance.yml) builds the stack and collects fresh samples. For a local full run, use `GALE_CHROME=/usr/bin/chromium PHASE11_FULL=1 bash verify-phase11.sh /tmp/m11-live`. Add `PHASE11_STRICT=1` to fail on timing reviews. Inspect the base report and its extension together.
