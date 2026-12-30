@@ -987,3 +987,7 @@ station docs/install-from-scratch.md docs/install-from-scratch.md
 station tests/test_install_tx.py tests/test_install_tx.py
 web src/screens/Setup.tsx apps/gale-web/src/screens/Setup.tsx
 web src/screens/setup.test.tsx apps/gale-web/src/screens/setup.test.tsx
+station docs/operator-setup.md docs/operator-setup.md
+station scripts/station_review.py scripts/station_review.py
+station scripts/station_setup.py scripts/station_setup.py
+station tests/test_station_setup.py tests/test_station_setup.py
