@@ -29,7 +29,35 @@ message after a restart (a person must type the disk password), and the payload 
 
 ## Step 2. Complete the open conditions
 
-**Tested version: candidate 7, 2026-12-29.** Index `ccae877`, station tree commit `f903d64`. T0 passed (32 checks passed, 1
+**Tested version: candidate 8, 2026-12-30.** Index `026e613`, station tree commit `f5ffd46`. T0 passed (32 checks passed, 1
+skipped: there is no lint configuration). T1 passed (39 checks). The new setups of Gangleri and Har passed. T6 passed at
+its second run: all 27 station steps in one run on Gangleri and Har, into dummy loads. After T6, Gangleri was restarted
+and sent the first message: 11 keys, and Har had the exact text. `run_record.py verify` passes for all four runs.
+
+New in candidate 8:
+- The INBOX marks the text of a live burst when its content check ends. The text comes first and is not held (Alex,
+  2026-12-29). The mark was read on both stations. For the first message it came 6 seconds after the text, with all 391
+  bytes verified. In T6, one message of 1943 bytes on Gangleri has the mark "part", with 810 bytes verified.
+- The port that keys the radio can be on a second USB adapter (mARScom-station #154). Tested without that hardware.
+- A broken or stalled download ends with a message, and the same command completes the setup (mARScom-station #131).
+  Measured on virtual machines: see `docs/installation-needs.md`, section 8.
+- A test record stays complete after later runs in the same place (mARScom-harness #47).
+
+The first run of T6 failed in the setup of Gangleri. The check of the station screen failed although the screen worked
+(mARScom-station #158). The next setup then gave a wrong alarm, "transmit is not locked" (mARScom-station #159). Nothing was
+loosened. The same command then passed. Both faults are in candidate 7 too.
+
+Four freezes before it were not accepted: `34e5a82` failed in T0 (a browser test used a word of the test language).
+`c155948` passed T0 and T1, but a stalled package download could wait without end. `8f6435b` failed in T0 (a race in a
+browser test). `7b188d7` had an incorrect comment.
+
+Not in this test: MELPe voice (it is not installed), the payload modes other than 600S, 75S, 75L and 1200S, a first
+message on a real station with EMCON released before, and a power loss during a download. Known failures: mARScom-web #50.
+Open for the next candidate: mARScom-station #155, #156, #158 and #159.
+
+The version before it is candidate 7, 2026-12-29.
+
+**Candidate 7, 2026-12-29.** Index `ccae877`, station tree commit `f903d64`. T0 passed (32 checks passed, 1
 skipped: there is no lint configuration). T1 passed. The new setups of Gangleri and Har passed. T6 passed: all station
 steps in one run on Gangleri and Har, into dummy loads. After T6, Gangleri was restarted and sent the first message.
 `run_record.py verify` passes for the T0, T1 and first message runs. For the T6 run it reports 130 of 132 files: the later
@@ -104,7 +132,7 @@ that date.
      EMCON counted.
    - With EMCON released before, the message takes fewer than 10 keys.
    Both confirmations stay: the release of EMCON, and the send. The other station must receive the exact message. With
-   a simulated station the counts are 11 and 9. On a real station the first limit is proved: candidate 7, 11 keys,
+   a simulated station the counts are 11 and 9. On a real station the first limit is proved: candidates 7 and 8, 11 keys,
    exact text at the other station. The second is open there.
 4. Correct the ACP 126 documents. Complete: mARScom-apps PR 27.
 5. Do the two STANAG 4415 interference tests at 75 bps. Complete: mARScom-modem PR 86, 2026-12-26. The voice test meets
@@ -158,7 +186,8 @@ that date.
     for a radio that is off. The setup tool must keep this step. The tests of radio silence (EMCON), of the rollback and
     of a lost answer in #67 are open.
 13. Make the install script complete when an operator runs it alone (mARScom-station #114 and #5). Also:
-    - A broken download must not leave the computer without a station (mARScom-station #131).
+    - A broken download must not leave the computer without a station (mARScom-station #131). In candidate 8 a new setup
+      keeps the old station. A normal update can still leave the sources partly new (mARScom-station #155).
     - The programs that key the radio start with the computer. The setup tool does this once, with the dummy load question
       first. Complete: candidate 7. For T6, see mARScom-harness #30.
 14. Install the appliance on the computer of a real tester, with the setup tool.

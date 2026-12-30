@@ -202,9 +202,8 @@ In this order. The installer prints some of these at its end (`S:scripts/install
 
 - The branch `codex/portable-station-from-suite` was not found.
 - The content of the old member stick was not read. Only scripts and notes about it were read.
-- No installed size, download size or download time on a clean computer.
+- The installed size on a clean computer. For the download size, see section 8.
 - The full apt dependency set for a clean Mint 22.3 computer.
-- Whether `apt-get update` and `npm ci` succeed or stop when the network is absent. No run was made.
 - Whether a clean Mint 22.3 has `libsndfile1` already. The installer does not ask for it.
 - The licence of each apt package and of the index and contracts repositories.
 - The integrity check for the source repositories is the git commit id only. No signature is checked.
@@ -240,3 +239,49 @@ USB devices or the sound card. Test these later on one spare PC with a monitor.
 11. Confirm that stage 10 reports transmit locked. No step of this test keys a radio.
 
 **Pass:** steps 5, 7 and 11 pass with a network, and step 10 gives a full list of what is missing.
+
+## 8. Internet needs and broken downloads, measured
+
+Virtual machines with Linux Mint 22.3 on Munin, 2026-12-29. The slow and broken lines were made in software. No real slow
+line was used.
+
+### What a plain install downloads
+
+One complete install of candidate 7, with a record of all connections:
+
+| Address | Data | What | Check |
+|---|---|---|---|
+| `archive.ubuntu.com`, `security.ubuntu.com`, port 80 | 79.0 MB | Package lists 12.9 MB and 377 packages 65.7 MB | apt signatures |
+| `github.com` | 34.6 MB | The sources of 7 repositories, and the person's own copy of mARScom-station | Git commit id, pins |
+| `registry.npmjs.org` | 24.85 MB | 181 packages | Hashes of the lock file |
+| `packages.linuxmint.com` | 2 kB | Package list | apt signatures |
+
+The system itself also uses a time server and `connectivity-check.ubuntu.com`. Nothing comes from pip, and cmake downloads
+nothing. The downloads for a monitor, a receiver and a transmitter on a Pi were not measured.
+
+### When the line breaks, candidate 8
+
+Each time is from the break to the message "The internet connection broke. The download of ... did not finish. You can
+start the setup again." The rows with "start of the run" count from there.
+
+| Download | Line gone | Silent line | The same command again |
+|---|---|---|---|
+| Package lists | 292 s, start of the run | 658 s, start of the run | Not run |
+| Packages | 163 s | 334 s | Finished, `--verify` 0 |
+| Sources | 133 s, earlier code | 341 s, earlier code | Finished after "gone", `--verify` 0; not run after "silent" |
+| npm packages | 141 s | About 13 minutes, calculated | Finished after "gone", `--verify` 0; not run after "silent" |
+
+- Three breaks of 30 s during the npm packages: the setup continued by itself and finished.
+- 100 kB/s: all system packages arrived in 865 s, and all npm packages in 284 s, without an error.
+
+### When the line breaks during an update of a working station
+
+| Command | Running programs | `--verify` of the old release | The same command again |
+|---|---|---|---|
+| `--fresh` | Not changed | Passes | Finished |
+| Normal update to a new version | Not changed | **Fails** until the update is completed (mARScom-station #155) | Finished |
+
+### Not tested
+
+A power cut during a download, a silent line during the npm packages with the final code, and a break during `--fresh` on a
+clean computer.
