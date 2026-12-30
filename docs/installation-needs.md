@@ -281,6 +281,8 @@ start the setup again." The rows with "start of the run" count from there.
 | `--fresh` | Not changed | Passes | Finished |
 | Normal update to a new version | Not changed | **Fails** until the update is completed (mARScom-station #155) | Finished |
 
+The second row is candidate 8. In candidate 9 a normal update downloads all sources before it changes one.
+
 ### Not tested
 
 A power cut during a download, a silent line during the npm packages with the final code, and a break during `--fresh` on a
