@@ -1,6 +1,6 @@
 # mARScom
 
-mARScom makes one Linux computer into a complete MARS radio station. It has the modems, automatic link establishment (ALE), message handling and an operator screen that you control with the keyboard. It follows the published standards for HF data and messages: MIL-STD-188-110, MIL-STD-188-141, STANAG 5066 and the ACP message procedures.
+mARScom makes one Linux computer into a complete MARS radio station. It has the modems, automatic link establishment (ALE), message handling and an operator screen that you control with the keyboard. It is built to the published standards for HF data and messages: MIL-STD-188-110, MIL-STD-188-141, STANAG 5066 and the ACP message procedures. The [roadmap](ROADMAP.md) names the known differences.
 
 This repository is the index of the project. It holds the roadmap and the list of versions that belong together. The programs are in the [child repositories](#child-repositories).
 
@@ -15,15 +15,18 @@ This repository is the index of the project. It holds the roadmap and the list o
 
 You need an x86-64 computer with Linux Mint 22.3 or Ubuntu 24.04, 3 GiB of free space in the home folder and an internet connection. You do not need a radio to try it.
 
-Read [Install or edit a station](https://github.com/Alex-Pennington/mARScom-station/blob/main/docs/operator-setup.md) first. Then get the installer and start it as your normal user, without sudo:
+Read [Install or edit a station](https://github.com/Alex-Pennington/mARScom-station/blob/main/docs/operator-setup.md) first. Install Git. Then get the installer and start it as your normal user, without sudo:
 
 ```sh
 git clone --branch RELEASE https://github.com/Alex-Pennington/mARScom-station.git
 cd mARScom-station
+export MARSCOM_INDEX_REF=INDEX
 scripts/install.sh --guided
 ```
 
-Replace `RELEASE` with the version name that you received. No version name is published yet. The installer gets the other programs. It changes the services of the computer, so use a computer that you can set up again.
+A release has two versions that belong together. `RELEASE` is the version of the installer. `INDEX` is the commit of this repository, and it selects the versions of all other programs. Use the two values that you received with your invitation. Without `INDEX`, the installer takes the newest state of this repository, which can be a version that is still in test.
+
+Keep the folder `mARScom-station` in place after the installation, because the station uses it. The installer changes the services of the computer, so use a computer that you can set up again.
 
 Keep the radio off, or connected to a dummy load, until the station checks are complete. You are responsible for your licence, your frequencies and each transmission.
 
@@ -44,12 +47,12 @@ Keep the radio off, or connected to a dummy load, until the station checks are c
 | [mARScom-ask](https://github.com/Alex-Pennington/mARScom-ask) | Ask, an optional AI help window. The user installs it with his own Claude Code or Codex. It is not part of the installer |
 | [mARScom-agents](https://github.com/Alex-Pennington/mARScom-agents) | Instructions for the AI agents that work on these repositories. No product code |
 
-The [repository plan](REPOSITORIES.md) tells which repository owns which part.
+The [repository plan](REPOSITORIES.md) tells how the first eight repositories divide the work.
 
 ## For developers
 
 - [STATIONS.md](STATIONS.md): build the release from its parts and run the tests.
-- [station-pins.txt](station-pins.txt): the commit of each repository in this version. [station-files.txt](station-files.txt): the owner and place of each file. [station-candidate.json](station-candidate.json): the receipt of the build.
+- [station-pins.txt](station-pins.txt): the commit of each repository that is part of the release. [station-files.txt](station-files.txt): the owner and place of each file. [station-candidate.json](station-candidate.json): the receipt of the build.
 - The scripts and `station-*` files at the root build and check a release. The installer and the tests read some of them by name, so they stay at the root.
 - [Installation needs](docs/installation-needs.md), [service modules](docs/service-modules.md) and [the ten operator steps](docs/ten-steps.md): design documents.
 

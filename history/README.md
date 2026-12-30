@@ -4,7 +4,7 @@ These files show how the project came to its present state. They are records. Fo
 
 ## Moved files
 
-The files below were at the root of this repository until 2026-12-30. They are now in [phases](phases) with the same names. The folder `inventory` moved with them.
+The files below were at the root of this repository until 2026-12-30. They are now in [phases](phases) with the same names. Only the old `README.md` has a new name, `EARLIER-README.md`. The folder `inventory` moved with them.
 
 To correct an old link, put `history/phases/` before the file name. For example, `blob/main/PHASE51.md` is now `blob/main/history/phases/PHASE51.md`. Links that contain a commit number still work.
 
@@ -15,7 +15,7 @@ To correct an old link, put `history/phases/` before the file name. For example,
 - [Phase 0 findings](phases/AUDIT.md) and [how to read the inventory](phases/METHOD.md). The tables are in [inventory](phases/inventory).
 - [phase30](phase30): the release files of phase 30. An old script uses them.
 
-The timing work of phases 9 to 51 stopped on 2026-12-22. The earlier README gives the reason.
+The work on delivery and status latency stopped on 2026-12-22. The timing "failures" in phases 33 to 51 are review flags, not faults. The earlier README gives the reason.
 
 ## Phase reports
 
@@ -82,7 +82,7 @@ The timing work of phases 9 to 51 stopped on 2026-12-22. The earlier README give
 
 The scripts rebuild and check one old phase each. They call each other by name, so keep them in one folder. Start them from `history/phases`, for example `bash verify-phase9.sh /path/to/new-folder`. They get old versions from the network. They are not for a station.
 
-`download-source.sh` in that folder is a link to the file at the root, because the current build uses it too. The workflows of the old phases are in [.github/workflows](../.github/workflows). They use the new paths.
+`download-source.sh` in that folder is a link to the file at the root, because the current build uses it too. The workflows of the old phases are in [.github/workflows](../.github/workflows). They use the new paths. GitHub Actions are off for this repository, so they do not run.
 
 All moved scripts and data files:
 
