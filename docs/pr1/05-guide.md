@@ -1,180 +1,142 @@
-# Alpha test guide | Install, edit and restart
+# Alpha test guide | Install, change and restart
 
-**PR1 · Review draft · C8 reference only · No radio**
+**PR1 · Draft · Candidate 10 · No radio**
 
-Do not start a test from this draft. Wait for a build and instructions
-approved for you. If the build changes, the reviewer must check the commands
-and labels again. This is a source installation. The planned USB stick and
-the separate one-command installer are outside this exercise.
+Do not start a test from this draft. Wait for your invitation. This is an installation from the internet. The planned
+USB stick is not part of this test.
 
 ## Test card
 
-Use only the following fictitious values on a clean, isolated test computer.
-Keep the radio, receiver, control cables and keying devices disconnected.
-Leave radio silence (EMCON) **on**. Never select **Make the station ready to
-transmit**. Never approve a send or release radio silence.
+Use only these fictitious values. Keep the radio, the receiver, the control cables and the keying devices disconnected.
+Leave radio silence (EMCON) **on**. Never approve a send.
+
+**The installer prints how to turn radio silence off with F11 and `y`. Do not do that in this test.** It also prints
+`guided_setup.py` commands and lines with "manual". You do not need them here.
 
 | Entry | Test value |
 | --- | --- |
 | Station call | `TEST-A` |
-| Service | `ARS` (Amateur Radio Service) |
-| Encryption | `Off` for this exercise |
+| Service | ARS (Amateur Radio Service) |
+| Encryption | Off |
 | Your ARS address | `TESTA`, later `TESTZ` |
 | Your node address | `0x101` |
-| Channels | Keep the supplied ARS list |
-| Radio | `No transmitter` |
-| First contact | Name `FAR`, address `TESTB`, peer node `0x102` |
-| Second contact | Name `NEXT`, address `TESTC`, no peer node |
+| Channels | Keep the supplied list |
+| Radio | No transmitter |
+| First contact | Name `FAR`, address `TESTB`, node address `0x102` |
+| Second contact | Name `NEXT`, address `TESTC`, no node address |
 
-A contact is a name in your address book. A peer is a station with a
-data-link node number. Removing one does not prove that the other is gone.
+A contact is a name in your address book. A node address is the number of a station for data links. They are two
+separate entries. When you remove one, the other can stay.
 
-## 1. Check the computer and the test kit
+## 1. Check the computer
 
-Read the [requirements](03-support.md). Open a copy of the [report form](06-report.txt).
-Record the build and start time. If you need help, write down the first step
-where you need it. A hint counts as assistance.
+Read the [requirements](03-support.md). Open a copy of the [report form](06-report.txt). Write down the start time. If
+you need help at a step, write down that step. A hint counts as help.
 
-The invitation must include the Station checkout, both revision numbers,
-a matching command to set `MARSCOM_INDEX_REF` and a private report route.
-Stop if any item is missing. Never select a moving branch in place of the
-supplied revision. Open a terminal in the supplied folder as the station user.
-Use the supplied command to set the index revision. Keep this terminal open.
-Check the two entries against your invitation. The first must show the
-Station revision and the second must show the index revision. If either
-one is blank or different, stop.
+Your invitation gives two commits: INSTALLER and INDEX. Both have 40 characters. If one is missing, stop.
+
+## 2. Get the installer
+
+Install Git. Open a terminal as your normal user, and run these lines. Put your two commits in place of INSTALLER and
+INDEX.
 
 ```sh
+git clone https://github.com/Alex-Pennington/mARScom-station.git
+cd mARScom-station
+git checkout INSTALLER
+export MARSCOM_INDEX_REF=INDEX
 git rev-parse HEAD
 printenv MARSCOM_INDEX_REF
 ```
 
-Check the proposed installation.
+The last two lines show the two commits. Compare them with your invitation. If one is different, stop.
+
+Keep this folder in its place after the installation. The station uses it. If you open a new terminal before the
+installation is complete, go to the folder again and give the `export` line again.
+
+## 3. Install
 
 ```sh
-scripts/install.sh --dry-run --screen none --keep-desktop
+scripts/install.sh --guided
 ```
 
-Read the plan. It must keep the desktop. If a check fails, stop and record
-the reason. A dry run does not prove that installation will finish.
+Do not use sudo with this command.
 
-## 2. Install the programs
+1. **Select the display.** Select **Local browser**.
+2. **Select the equipment to check.** Select **No transmitter**.
+3. The installer checks the computer. If it refuses, write down the reason and stop.
+4. It asks to install the station programs and the startup check. Type `Y`. Type your password only when the computer
+   asks for it. Do not write it in the report.
+5. Wait for stages 0 to 10. If a stage fails, write down the stage, the name of the failed check and the time. Mark the
+   installation **FAIL** and the later steps **NOT RUN**. Stop there, also when the installer offers to try again.
 
-This step installs packages, changes system services and disables
-ModemManager. Use the test computer only. Run the following command.
+## 4. Enter the station details
 
-```sh
-scripts/install.sh --screen none --keep-desktop
-```
+The setup starts by itself after the installation. The bold words are on the screen.
 
-Enter your local password only at the computer's sudo prompt. Do not put it
-in the form. Check that the installer completes through stage 10, the lock
-check, with no failure. A working screen alone is insufficient. Stop on
-any failed test or lock warning. Do not skip tests or use a reset option.
+1. Enter the station call of the test card. If the setup says that the station has another call already, stop: the
+   computer is not clean.
+2. Select ARS. For the encryption select **Off**. The setup says that the ARS key is published. Read the
+   question and type `Y`.
+3. Enter your ARS address and your node address. The first run does not ask for channels: it takes the supplied list.
+4. For the radio, select **No transmitter**.
+5. Add both contacts. For the second one, press Enter when the setup asks for the node address. Leave the next name
+   empty to finish.
+6. The list **YOUR VALUES** opens. To correct a value, select its number. Press Enter to finish.
+7. At **INSTALL NOW?** select **Install**. If a question about a radio opens, stop.
+8. Read the review. It lists each change. Compare it with the test card, then type `Y`.
+9. Wait for **The installation is complete**. A check of the station follows at once. Write down its result, and any
+   text that names a problem.
 
-## 3. Enter the station details
+`stop` at a question leaves the setup. It keeps a draft. A draft does not change the station.
 
-In the same terminal, start the C8 editor. Use this same command to edit
-the station later. The editor saves your choices in
-`~/.config/marscom-station-files`. Keep that folder private.
+## 5. Restart and check
 
-```sh
-python3 scripts/guided_setup.py
-```
+Restart the computer and sign in. Open `http://127.0.0.1:4101/` in the browser. The screen must show that radio silence
+(EMCON) is **on**.
 
-1. Enter the station call from the test card. The editor keeps a call once
-   the station uses it. If a different call is already present, stop.
-2. Select **ARS**. Select **Off** for encryption. Read the confirmation.
-   Type **Y** only if the stated choice agrees with the card.
-3. Enter your ARS address and your node address. Keep the supplied channels.
-4. Select **No transmitter**. Add both contacts. When asked for the second
-   peer's node number, press Enter. Leave the next name blank to finish.
-5. Read **YOUR VALUES**. Select a row to correct a value. Press Enter to
-   finish. At **INSTALL NOW?**, select **Install**. If the installer asks
-   whether the station has a monitor, answer **n** to keep the desktop path.
-6. Wait for the installation result. Stop if a radio safety question appears
-   or the station says it kept different values.
-
-In the editor, type `stop` at a question to leave. It can keep a draft.
-A saved draft does not establish that the station uses those settings.
-
-## 4. Restart and check the running station
-
-Restart the computer. Sign in again. Follow the checks below. In step 5,
-do the checks once before the second restart and once after it.
-
-### Checks
-
-Open `http://127.0.0.1:4101/` on the test computer. Look for
-**radio silence ON (EMCON)** on the station screen.
-A practice display reports a separate state. If the station is in practice,
-the call is missing or radio silence is off, stop.
-
-Use a terminal in the supplied folder. Run these inspection commands one
-at a time. Do not paste the output into a public report.
+Then run these lines in a terminal, one at a time. They change nothing and send nothing.
 
 ```sh
-scripts/install.sh --verify && echo "Record matches"
-systemctl --user is-active appliance-core
-systemctl is-active gale-rx
-~/.local/bin/appliance-cli api setup_status
+~/.local/bin/marscom-setup --check
 ~/.local/bin/appliance-cli api identity_get service=amateur
 ~/.local/bin/appliance-cli api book_list
 ```
 
-Look for **Record matches**, then **active** twice. Find the call, the
-`addresses` list and the contact names in the last three answers. The
-internal service name for ARS is `amateur`. Check the installed peer file
-separately. This check reports file contents, not a working radio link.
+The first command can show the result of the check at the last start, and then **Check now:**. The line after that must
+say **Station services are running. Checked values agree. Radio silence (EMCON) is on.** Read it to its end. The check
+compares the station with your saved setup, also the node addresses. The next two commands show your address and the contacts of the
+station. `amateur` is the internal name of ARS.
 
-```sh
-folder="$HOME/greybeard-ale/local/amateur"
-peer="$folder/peer_5066_addresses.txt"
-if ! test -d "$folder" || ! test -x "$folder"; then
-    echo "Cannot check the peer folder"
-elif test -f "$peer"; then
-    cat "$peer"
-elif test -e "$peer" || test -L "$peer"; then
-    echo "Unexpected peer file type"
-else
-    echo "No peer file"
-fi
-```
-
-If a command fails or you cannot check the folder, mark that check
-**BLOCKED**. Only **No peer file** confirms that the file is absent.
-
-| Check | After first restart | After edit and again after second restart |
+| Check | After the first restart | After the change, and again after the second restart |
 | --- | --- | --- |
+| Check of the station | Values agree | Values agree |
+| Radio silence | On | On |
 | Station call | TEST-A | TEST-A |
 | ARS address | TESTA | TESTZ |
 | Contacts | FAR and NEXT | NEXT only |
-| Installed peer file | TESTB with node 0x102, possibly with leading zeros | No peer file |
-| Services and EMCON | Both active, silence on | Both active, silence on |
 
-## 5. Edit and repeat the checks
+If a line fails, write **BLOCKED** for that check.
 
-1. Restore the supplied index setting in the new terminal. Repeat the two
-   revision checks in step 1. If the revisions match, run
-   `python3 scripts/guided_setup.py` again.
-2. In **YOUR VALUES**, select **ARS: your address**. Change it to `TESTZ`.
-3. Select the ARS node addresses of the other stations. Select **Remove a
-   station** and choose `TESTB`. Return to **YOUR VALUES**.
-4. Open **Address book**. Remove `FAR`. Keep `NEXT`. Check the summary.
-   Record whether the editor names each removal and asks for confirmation.
-   C8 may omit that preview. Do not guess at an unclear choice.
-5. Finish and install the changes as in step 3. Check the running station
-   immediately, before you restart. Record the result. Restart again and
-   repeat the same checks.
-   If a removed value returns, record the failure. Do not repair it by hand.
+## 6. Change values and check again
 
-## 6. Return the result
+1. Open **mARScom Station Setup** from the desktop menu. The list **YOUR VALUES** opens.
+2. Select **ARS: your address**. Change it to `TESTZ`.
+3. Select **ARS: node addresses of the other stations**, then **Remove a station**. Remove `TESTB`.
+4. Select **Address book**, then **Remove a station**. Remove `FAR`. Keep `NEXT`.
+5. Press Enter to finish. Select **Install**. The review must list the new address, the removal of `FAR` and the
+   removal of the installed ARS list of node addresses. Write down what it lists. Then type `Y`. The computer can ask
+   for your password.
+6. Do the checks of step 5 now, before the restart. Write down the results.
+7. Restart the computer. Do the checks again.
 
-Record a separate outcome for each step. Report the first refusal, the help
-you needed and anything the editor showed differently from the running
-station. Mark steps you could not reach **NOT RUN**. A mismatch is a failure
-even if the installer reported success.
+If a removed value comes back, or a kept value is gone, write it down as FAIL. Do not repair it.
 
-Use only the private route supplied with the test. Keep the computer isolated
-until the reviewer tells you how to restore it. This exercise provides no
-proof of reception, transmission, offline installation or full alpha readiness.
+## 7. Return the report
+
+Give each step its own result. Write down the first refusal, the help that you got, and each difference between the
+setup and the station. Mark each step that you did not reach **NOT RUN**. A difference is a failure, also when the
+installer reported success.
+
+Use only the private way of your invitation. This test does not prove reception, transmission, or an installation
+without the internet.

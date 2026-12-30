@@ -8,8 +8,8 @@ Test ID ______________________     Date (UTC) _______________________
 Start (UTC) __________________     End (UTC) ________________________
 Guide revision _______________     Attempt number ___________________
 Build label __________________     Physical PC or VM ________________
-Index revision _____________________________________________________
-Station revision ___________________________________________________
+Index commit _______________________________________________________
+Installer commit ____________________________________________________
 Computer model _______________     CPU type _________________________
 Operating system and version _______________________________________
 Memory (GiB) _________________     Disk type (SSD or hard disk) _____
@@ -22,32 +22,31 @@ PASS means you observed the expected result. FAIL means it differed.
 BLOCKED means you could not proceed. NOT RUN means you did not try it.
 Record help separately. A result with help is not an unaided pass.
 
+Time for the installation, stages 0 to 10 (minutes) ________________
 If the installer stopped: stage _____  time since start (minutes) ____
 Name of the failed check ____________________________________________
 Did the installer still offer a next step? Which one? _______________
 
 Step   Observation                                  Result
-1      Requirements and dry run                     ________________
-2      Install through stage 10 with all tests      ________________
-3      Values reviewed and applied                  ________________
-4      First restart and active values              ________________
-5a     Changes visible before second restart        ________________
-5b     Changes still in effect after restart        ________________
+1      Requirements met                             ________________
+2      Installer fetched, both commits correct      ________________
+3      Installed, stages 0 to 10 with all tests     ________________
+4      Values entered, reviewed and applied         ________________
+5      First restart and active values              ________________
+6a     Changes in use before second restart         ________________
+6b     Changes in use after second restart          ________________
 
 Write observed values. Use only the fictitious test card names.
 Check                      Restart 1       After edit      Restart 2
-Files and units match      ____________    ____________    ____________
-Core active                ____________    ____________    ____________
-Controller active          ____________    ____________    ____________
+Setup check: values agree  ____________    ____________    ____________
 Station call               ____________    ____________    ____________
 ARS address                ____________    ____________    ____________
 FAR present                ____________    ____________    ____________
 NEXT present               ____________    ____________    ____________
-TESTB peer present         ____________    ____________    ____________
-EMCON on outside practice  ____________    ____________    ____________
+Radio silence (EMCON) on   ____________    ____________    ____________
 
-Did the editor list both removals before applying them? ______________
-Did it ask for confirmation? ________________________________________
+Did the review list both removals before your Y? _____________________
+Last text of the installation in step 4 ______________________________
 Any send prompt, lock alarm or unexpected radio action? ______________
 If yes, stop. Record the time and warning below. Do not repeat it.
 

@@ -1,52 +1,42 @@
-# Skywave Proofs | What the station test showed
+# What the station test showed
 
-**PR1 · Draft page copy · Evidence reviewed 30 December 2026**
+**PR1 · Draft page text · Candidate 10 · 30 December 2026**
 
-## Candidate 8 | Two development stations
+## Candidate 10 | Two development stations
 
-Two stations exchanged a message after a restart. The receiving station
-had the exact text. Both transmitters fed dummy loads, which absorb radio
-power. This result says nothing about range on an on-air path or how easily
-a new operator can install the station.
+Two stations exchanged a message after a restart. The receiving station had the exact text. Both transmitters fed dummy
+loads, which absorb the radio power. This result says nothing about range on the air, or about how easily a new operator
+can install the station.
 
-**Build.** The fifth C8 freeze used [index 026e613c](https://github.com/Alex-Pennington/mARScom/tree/026e613cd3fe676150ff31faa887dfe2eb8bc68d),
-assembled Station `f5ffd461` and core `7d616659`. The results below are
-**reported by the project**. The documentation review checked the version
-records and sources. It did not repeat the runs or inspect the raw bench data.
+**Version.** Index [0b5a634](https://github.com/Alex-Pennington/mARScom/tree/0b5a6348b8a222d79f0293900a6a9faf6b9d523f), station assembly `3237e02a`, core `03354875`. The project
+reports the results below. The writer of this page read the version records and the sources. He did not repeat the runs.
 
 | What was checked | Reported result | Limit |
 | --- | --- | --- |
-| Software checks (T0) | 32 passed. One skipped because lint was not configured. | The skipped check has no result. |
-| Integration checks (T1) | 39 passed. | These checks alone do not prove that a radio works. |
-| First station run (T6) | Setup stopped at the station screen. The next setup raised a transmit lock alarm. | Both failures count. A working screen cannot overrule a failed check. |
-| Second station run (T6) | All 27 steps passed in one run on the same build. | The payload modes in this run were 600S, 75S, 75L and 1200S. MELPe voice was absent. |
-| First message after restart | The operator used 11 key presses, including the release of radio silence. The other station received the exact text. | This does not prove the key count when radio silence is already off. |
+| Software checks (T0) | 32 passed, 1 skipped | The skipped check has no result: there is no lint configuration |
+| Integration checks (T1) | 39 passed | They do not prove that a radio works |
+| New setup of both stations | Passed | These setups use approved station files, not the Station Setup that a tester uses |
+| Station run (T6) | All 27 steps passed in one run, at the first try | Payload modes 600S, 75S, 75L and 1200S only. No MELPe voice |
+| First message after a restart | 11 key presses, with the release of radio silence. The other station had the exact text | The count with radio silence already off is not proved |
+| Transmit test of Station Setup | One tone of 5 seconds into the dummy load after Y. None after Enter alone | Nobody looked at the TX light |
+| Clean installation with Station Setup | Passed on a virtual computer with Linux Mint 22.3 and a simulated radio, also after a restart | Not a real computer, not a real radio, and not a new operator |
 
-[Software and build report](https://github.com/Alex-Pennington/mARScom/pull/112) ·
-[Station results and exclusions](https://github.com/Alex-Pennington/mARScom/blob/16fe76bcfae47f6c5429a308bca0c5af77e59ce1/ROADMAP.md#step-2-complete-the-open-conditions)
+[Results and exclusions](https://github.com/Alex-Pennington/mARScom/blob/main/ROADMAP.md#step-2-complete-the-open-conditions) ·
+[Software and build report](https://github.com/Alex-Pennington/mARScom/pull/124)
 
-## Received text and checked text are different observations
+## Received text and checked text are different
 
-The inbox can show text before the content check finishes. For the first
-message, the check reported 391 of 391 bytes about six seconds after the
-text appeared.
-For another message it reported **810 of 1,943 bytes** and showed a partial
-check. The other bytes remain unverified. Do not count them as known errors
-or as correct bytes. Record the displayed text and the check result separately.
+The inbox can show a text before its content check ends. The check then says how many bytes it verified. Bytes that are
+not verified are not known errors, and they are not proved correct. Write down the text and the check result separately.
+One known fault can count a wrong byte as verified: see [known limits](04-limits.md).
 
-## Limits that affect an alpha test
+## Not in this test
 
-C8 can accept an old send confirmation after radio silence ends. A long
-database lock can also lose a message. See [known limits](04-limits.md).
-A bench pass does not remove these risks.
+MELPe voice, the payload modes other than the four above, a first message with radio silence already off, a complete
+Station Setup on a computer with a real radio, a radio with separate adapters for control and PTT, the 29 radio models
+with the mark "not tested on a real radio", Ubuntu 24.04, and an installation with a station monitor.
 
-**Candidate 9 is pending.** A result on a development build applies only
-to that build. The next entry needs an exact version, its checks, its failures
-and its exclusions. The project has made no Stage 8 decision here.
+## Earlier versions
 
-## Earlier mode results
-
-The earlier tables below belong to the versions and dates shown in each
-row. A historical pass for a mode does not add that mode to the C8 run.
-Link quality, work in progress, skipped and failed rows are separate from
-passes. The 27 station steps are not individual mode tests.
+A result belongs to one version. The results of candidates 4 to 9, with their failures, are in the roadmap. A pass of a
+mode in an earlier version does not add that mode to candidate 10.

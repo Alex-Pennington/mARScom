@@ -1,43 +1,38 @@
 # Known limits and what to do
 
-**PR1 · Draft for testers · C8 historical baseline**
+**PR1 · Draft for testers · Candidate 10**
 
-**Stop immediately** if radio silence is off, a send question opens, a radio
-is detected, or setup warns that transmit is unlocked. Leave all radio
-equipment disconnected. Do not confirm, retry a send, or change a safety
-setting. Record the step and the exact warning without private data.
+**Stop at once** if radio silence is off, a send question opens, a radio is found, or the setup warns that transmit is
+not locked. Do not confirm, do not try again, and do not change a safety setting. Write down the step and the exact
+warning, without private data.
 
-## Installation and editing
+## Installation and changes
 
 | What you see | What to do |
 | --- | --- |
-| A system, disk or account check fails | Compare the result with the [requirements](03-support.md). Use a suitable spare computer. Do not edit the check. |
-| A download stalls or setup stops | Let the installer report its result. Record the stage and elapsed time. For this test, stop at the first failure. A normal update can leave mixed source versions. Do not switch to a fresh install to get past it. [Station 155](https://github.com/Alex-Pennington/mARScom-station/issues/155) |
-| A core test fails, even if the rest passes | Stop. Keep the test name and time. Do not turn tests off. A slow C7 install failed and required an override to continue. [Index 111](https://github.com/Alex-Pennington/mARScom/issues/111) |
-| The screen works but stage 7 fails | Record the failure. Later stages may not have run. A retry after an incomplete setup can also give a lock alarm. Treat every alarm as real. [Station 158](https://github.com/Alex-Pennington/mARScom-station/issues/158) and [159](https://github.com/Alex-Pennington/mARScom-station/issues/159) |
-| Setup requests a receiver driver or radio safety confirmation | Stop. This exercise has no radio. The C8 driver refusal can omit the required file name. [Station 156](https://github.com/Alex-Pennington/mARScom-station/issues/156) |
-| A call passes setup but fails a later check | The C8 checks disagree about length and form. Use the fictitious call supplied in the guide. Setup keeps a call already in use. Stop if it differs. [Apps 57](https://github.com/Alex-Pennington/mARScom-apps/issues/57) |
-| A contact or peer disappears from the editor but stays on the station | Record both observations. Do not delete files by hand. This was reproduced in an isolated earlier test. A separate installer change awaits review. [Station 161](https://github.com/Alex-Pennington/mARScom-station/issues/161) |
+| A check of the system, the disk or the account fails | Compare with the [requirements](03-support.md). Use another spare computer. Do not change the check |
+| A download stops, or a stage fails | Wait for the report of the installer. It checks first that transmit is locked. Write down the stage and the time. For this test, stop there: do not choose the retry |
+| A core test fails, also when the others pass | Stop. Write down the name of the test and the time. This can happen on a slow computer. It is a result: mark the installation FAIL |
+| "the station values are not a directory" in stage 2 of a repeated installation | Known, without effect. [Station 165](https://github.com/Alex-Pennington/mARScom-station/issues/165) |
+| The setup says "amateur" in one line | It means ARS. [Station 165](https://github.com/Alex-Pennington/mARScom-station/issues/165) |
+| The setup says that a value was changed on the station, and asks 1 or 2 | You changed it on the station screen. **1** keeps the value of the station, **2** uses the value of the setup. Nothing changes before the Y at the end |
+| A contact with 2 characters, or only digits, is accepted, but a message to it is refused later | Known. Use the contacts of the guide. [Apps 59](https://github.com/Alex-Pennington/mARScom-apps/issues/59) |
+| You replace the address of a contact, and the old address keeps its line in the list of node addresses | Known. Write it down. Do not repair it by hand. [Station 165](https://github.com/Alex-Pennington/mARScom-station/issues/165) |
+| SETTINGS accepts a call, and then the station refuses it | The screen has an older rule than the station. [Web 54](https://github.com/Alex-Pennington/mARScom-web/issues/54) |
+| A practice message is checked and not sent | This is by design. The practice mode only checks a message |
 
-## Why this draft excludes transmission
+## Why this test excludes transmission
 
-- **Old confirmation.** On C8, a simulated test accepted a pending send
-  question after radio silence was turned on and then released. A person
-  still answered yes. This was not an automatic transmission. Never answer
-  an old send question. [Network 26](https://github.com/Alex-Pennington/mARScom-network/issues/26)
-- **Other send paths.** A round-trip or retransmit dialog can also survive a
-  change of radio silence. An existing link can keep requesting retries
-  even when the keying service refuses them. These are separate cases.
-  [Apps 58](https://github.com/Alex-Pennington/mARScom-apps/issues/58) ·
+- **Old questions.** A round trip and a repeat of a message can accept a yes to a question from before radio silence.
+  Nothing transmits by itself, and both are refused during radio silence. This was read in the code and not
+  tried. [Apps 58](https://github.com/Alex-Pennington/mARScom-apps/issues/58)
+- **Open links.** Radio silence does not end a data link that was open before. Each key order of it is refused.
   [Station 160](https://github.com/Alex-Pennington/mARScom-station/issues/160)
-- **Missing or repeated messages.** In a C8 test, a long database lock
-  could lose a received message or an acknowledgment. Do not use this
-  build for operational traffic. Report any missing or duplicate test text.
-  [Network 27](https://github.com/Alex-Pennington/mARScom-network/issues/27)
-- **Partial checks.** A synthetic modem case counted an incorrect byte as
-  verified while the whole payload remained unverified. This was a separate
-  offline experiment. Compare supplied test text directly, even if the
-  display gives a byte count. [Modem 94](https://github.com/Alex-Pennington/mARScom-modem/issues/94)
+- **Partial checks.** In one synthetic case the content check counted a wrong byte as verified. The message as a whole
+  stayed "not verified". [Modem 94](https://github.com/Alex-Pennington/mARScom-modem/issues/94)
+- **PTT line.** After a change of the PTT line on the station screen, each later setup ends as not complete, although
+  the line works. [Station 164](https://github.com/Alex-Pennington/mARScom-station/issues/164)
+- **Received messages.** A message that waits for the database when the message core stops is lost. Do not use this
+  version for operational traffic.
 
-Do not reproduce these faults with a radio. A separate team checks them.
-Use the [report form](06-report.txt) for observations from the approved exercise.
+Do not try to repeat these faults with a radio. Use the [report form](06-report.txt) for what you see in the test.

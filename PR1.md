@@ -8,7 +8,7 @@ PR1 is a pre-release for alpha testers. It is not the final release. PR1 is this
 |---|---|
 | Phase | 2, check. **PR1 is not ready for testers.** |
 | Contents now | Candidate 10, tested index `0b5a634`, station assembly `3237e02`. It passed T0, T1, the new setups of both stations, T6 and the first message after a restart. Its limits are in [ROADMAP.md](ROADMAP.md), step 2 |
-| Before testers get it | The tester documents must agree with candidate 10, and Alex must say that PR1 is ready |
+| Before testers get it | A person walks the guide on a real computer, and Alex says that PR1 is ready |
 
 This branch does not change by itself when `main` changes. Until Alex freezes it, it can take a later candidate after its tests. `main` can hold a candidate that has not passed its tests.
 
@@ -57,11 +57,13 @@ Not tested in candidate 10: Ubuntu 24.04, an installation with a station monitor
 - [x] Candidate 9 passed its tests and is merged into `main` (2026-12-30).
 - [x] The installer work is reviewed and is in candidate 10 (#111, parts 2 to 6, and mARScom-station #161).
 - [x] The guide cards are in candidate 10 (mARScom-apps #61).
-- [ ] The tutorials agree with candidate 10 and are merged (mARScom-tutorials #6).
+- [x] The tutorials are merged (mARScom-tutorials #6). Their pins and the cards START, GW-STEPS and TRAINING are those of candidate 10.
+- [ ] The lessons are compared with the web changes of candidate 10. Their last full review was against candidate 8.
 - [x] Candidate 10 passed T0, T1, the new setups and T6 on the two stations (2026-12-30).
 - [x] The instruction with the two exact commits is written. See [Install PR1](#install-pr1).
 - [ ] A person who did not write the software installs PR1 with these instructions on a real computer.
-- [ ] The tester documents agree with candidate 10: brief, proofs, supported hardware and systems, known limits, test guide, report form. The drafts are in [docs/pr1](docs/pr1/README.md). They describe candidate 8.
+- [x] The tester documents are written for candidate 10, as drafts: [docs/pr1](docs/pr1/README.md).
+- [ ] Alex has read the tester documents.
 
 ## Which computers conform
 
