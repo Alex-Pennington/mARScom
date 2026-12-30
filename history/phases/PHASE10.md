@@ -1,6 +1,6 @@
 # Phase 10 · Automated performance audits
 
-[Release verifier](verify-phase10.sh) · [Workflow](.github/workflows/performance.yml) · [Audit method](https://github.com/Alex-Pennington/mARScom-audit/blob/de4c280456a07ab40b55279e77beb894406227f1/phase10/README.md) · [Raw trials](https://github.com/Alex-Pennington/mARScom-audit/tree/de4c280456a07ab40b55279e77beb894406227f1/phase10/evidence) · [Summary](https://github.com/Alex-Pennington/mARScom-audit/blob/de4c280456a07ab40b55279e77beb894406227f1/phase10/report/summary.json)
+[Release verifier](verify-phase10.sh) · [Workflow](../../.github/workflows/performance.yml) · [Audit method](https://github.com/Alex-Pennington/mARScom-audit/blob/de4c280456a07ab40b55279e77beb894406227f1/phase10/README.md) · [Raw trials](https://github.com/Alex-Pennington/mARScom-audit/tree/de4c280456a07ab40b55279e77beb894406227f1/phase10/evidence) · [Summary](https://github.com/Alex-Pennington/mARScom-audit/blob/de4c280456a07ab40b55279e77beb894406227f1/phase10/report/summary.json)
 
 ## Release decision
 

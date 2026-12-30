@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/admission.yml', 'prepare-admission.sh']
+    paths: ['.github/workflows/admission.yml', 'history/phases/prepare-admission.sh']
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,7 @@ jobs:
       - run: python -m pip install jsonschema==4.26.0
       - name: Build release and diagnostic pair
         run: |
-          bash prepare-admission.sh "$RUNNER_TEMP/m26"
+          bash history/phases/prepare-admission.sh "$RUNNER_TEMP/m26"
           cd "$RUNNER_TEMP/m26"
           cmake -S P/src/appliance-core -B bP -DCMAKE_BUILD_TYPE=Release
           cmake --build bP --target appliance-core test_core -j4

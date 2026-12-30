@@ -28,7 +28,7 @@ jobs:
           node-version: '24'
       - run: python -m pip install jsonschema==4.26.0 numpy==2.3.5 scipy==1.17.0 pyserial==3.5
       - name: Verify pinned sources and original references
-        run: bash verify-phase11.sh "$RUNNER_TEMP/m12"
+        run: bash history/phases/verify-phase11.sh "$RUNNER_TEMP/m12"
       - name: Build then run serial trials on one CPU
         run: |
           cd "$RUNNER_TEMP/m12"

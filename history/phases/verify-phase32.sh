@@ -10,8 +10,8 @@ mv P phase31-host
 python3 -B mARScom-apps/assemble.py mARScom-network contracts P/src/appliance-core
 diff -qr phase31-host/src/appliance-core/src P/src/appliance-core/src
 # Historical replay ends here. Check the pair that this index pins now.
-bash "$index/prepare-suite.sh" suite-now greybeard-ale-public phoenix_nest_mars
-bash "$index/suite-harness.sh" suite-now plan t0 t1
+bash "$index/../../prepare-suite.sh" suite-now greybeard-ale-public phoenix_nest_mars
+bash "$index/../../suite-harness.sh" suite-now plan t0 t1
 (cd suite-now/station && mkdir -p .t/tmp && TMPDIR=$PWD/.t/tmp python3 -IB tests/test_fresh_station.py SuiteSync OneStationT2)
 # Compare Phase 32 with the last index whose pins hold the Phase 32 core.
 git init -q index32

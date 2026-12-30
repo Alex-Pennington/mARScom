@@ -40,4 +40,4 @@ The [crosswalk](inventory/parent-issues.csv) maps 76 Greybeard and 17 Phoenix op
 
 ## Recheck
 
-Use `bash verify-phase12.sh /tmp/m12-check` with a new directory. For live issue reconciliation use `python3 check-issues.py --live` with authenticated GitHub CLI access. The [isolated timing workflow](.github/workflows/isolate.yml) can be rerun independently. The [weekly audit](.github/workflows/performance.yml) retains the full catalog. For the same full run locally set PHASE12_FULL=1 and GALE_CHROME to the browser executable. Real hardware is never opened by CI.
+Use `bash verify-phase12.sh /tmp/m12-check` with a new directory. For live issue reconciliation use `python3 check-issues.py --live` with authenticated GitHub CLI access. The [isolated timing workflow](../../.github/workflows/isolate.yml) can be rerun independently. The [weekly audit](../../.github/workflows/performance.yml) retains the full catalog. For the same full run locally set PHASE12_FULL=1 and GALE_CHROME to the browser executable. Real hardware is never opened by CI.

@@ -27,7 +27,7 @@ All 73 native tests, four queue tests, a dispatch rollback test and five simulat
 
 ## Release and operation
 
-Use [Network ab89b60](https://github.com/Alex-Pennington/mARScom-network/commit/ab89b6009d601595c84c067c1239290d4e6e7b9e) with [Apps a46aec7](https://github.com/Alex-Pennington/mARScom-apps/commit/a46aec73944b758eef532647640dda22bcf453a0). Other implementation pins carry forward from Phase 18. Run `bash verify-phase19.sh release19` with the [workflow dependencies](.github/workflows/performance.yml). For the smaller timing workspace use `bash prepare-dispatch.sh storage19`.
+Use [Network ab89b60](https://github.com/Alex-Pennington/mARScom-network/commit/ab89b6009d601595c84c067c1239290d4e6e7b9e) with [Apps a46aec7](https://github.com/Alex-Pennington/mARScom-apps/commit/a46aec73944b758eef532647640dda22bcf453a0). Other implementation pins carry forward from Phase 18. Run `bash verify-phase19.sh release19` with the [workflow dependencies](../../.github/workflows/performance.yml). For the smaller timing workspace use `bash prepare-dispatch.sh storage19`.
 
 Use the [shared-host procedure](https://github.com/Alex-Pennington/mARScom-audit/tree/f16943fd9ac9f2bd5c0fde997810fb22ffde113b/phase19#verification-and-reproduction) to coordinate builds, simulator jobs and timing runs through one lock directory. The storage check now requires capacity for a third CPU before starting. Defer competing builds and simulations for latency-sensitive operation. The lock coordinates participating processes only. Follow up by correlating slow requests with scheduling outside SQLite and checking the pre-send status path separately. Hardware validation stays with the bench agent.
 ## Final comparison after the simulator stopped

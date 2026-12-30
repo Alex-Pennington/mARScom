@@ -54,4 +54,4 @@ Strict timing qualification failed. The default release check verifies the archi
 
 ## Verify
 
-Run `bash verify-phase21.sh release21` with the [workflow dependencies](.github/workflows/performance.yml). The default check validates archived results and functional outcomes. Use `PHASE21_STRICT=1` to reject recorded timing reviews. For a smaller disposable build use `bash prepare-workers.sh storage21`. See the [Audit procedure](https://github.com/Alex-Pennington/mARScom-audit/tree/4357300cc073186880d064c7c202091aa62af3ae/phase21#reproduction) for fresh comparisons.
+Run `bash verify-phase21.sh release21` with the [workflow dependencies](../../.github/workflows/performance.yml). The default check validates archived results and functional outcomes. Use `PHASE21_STRICT=1` to reject recorded timing reviews. For a smaller disposable build use `bash prepare-workers.sh storage21`. See the [Audit procedure](https://github.com/Alex-Pennington/mARScom-audit/tree/4357300cc073186880d064c7c202091aa62af3ae/phase21#reproduction) for fresh comparisons.
