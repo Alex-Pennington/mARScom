@@ -983,3 +983,7 @@ web src/screens/msg/Inbox.tsx apps/gale-web/src/screens/msg/Inbox.tsx
 web src/screens/rxlog/RxLog.tsx apps/gale-web/src/screens/rxlog/RxLog.tsx
 web src/screens/rxlog/rxlog.test.tsx apps/gale-web/src/screens/rxlog/rxlog.test.tsx
 web e2e/msg-pending-outbox.spec.ts apps/gale-web/e2e/msg-pending-outbox.spec.ts
+station docs/install-from-scratch.md docs/install-from-scratch.md
+station tests/test_install_tx.py tests/test_install_tx.py
+web src/screens/Setup.tsx apps/gale-web/src/screens/Setup.tsx
+web src/screens/setup.test.tsx apps/gale-web/src/screens/setup.test.tsx
