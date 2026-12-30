@@ -7,10 +7,10 @@ PR1 is a pre-release for alpha testers. It is not the final release. PR1 is this
 | Item | State on 2026-12-30 |
 |---|---|
 | Phase | 0, scaffold. **PR1 is not ready for testers.** |
-| Contents now | Candidate 8, index `026e613`: the last version that passed all its tests |
+| Contents now | Candidate 9, tested index `d3aa32f`: the last version that passed T0, T1, the new setups and T6. Its limits are in [ROADMAP.md](ROADMAP.md) |
 | Planned contents | Candidate 10. It does not exist yet |
 
-This branch does not change when `main` changes. `main` can hold a candidate that has not passed its tests.
+This branch does not change by itself when `main` changes. In phase 0 it takes each candidate after its tests. `main` can hold a candidate that has not passed its tests.
 
 ## Which versions PR1 uses
 
@@ -28,7 +28,7 @@ This branch does not change when `main` changes. `main` can hold a candidate tha
 
 ## Before the cut
 
-- [ ] Candidate 9 passed its tests and is merged into `main`.
+- [x] Candidate 9 passed its tests and is merged into `main` (2026-12-30).
 - [ ] The installer work is reviewed and is in candidate 10 (#111, parts 2 to 6, and mARScom-station #161).
 - [ ] The guide cards are reviewed with candidate 9 (mARScom-apps #61). Then the tutorials are (mARScom-tutorials #6).
 - [ ] Candidate 10 passed T0, T1, the new setups and T6 on the two stations.
