@@ -12,6 +12,7 @@ Index revision _____________________________________________________
 Station revision ___________________________________________________
 Computer model _______________     CPU type _________________________
 Operating system and version _______________________________________
+Memory (GiB) _________________     Disk type (SSD or hard disk) _____
 Free space in home (GiB) _____     Browser and version ______________
 Clean computer? ______________     All radio devices disconnected? ___
 Backup ready? ________________     Help received? ____________________
@@ -20,6 +21,9 @@ Mark PASS, FAIL, BLOCKED or NOT RUN for every row.
 PASS means you observed the expected result. FAIL means it differed.
 BLOCKED means you could not proceed. NOT RUN means you did not try it.
 Record help separately. A result with help is not an unaided pass.
+
+If the installer stopped: stage _____  time since start (minutes) ____
+Name of the failed check ____________________________________________
 
 Step   Observation                                  Result
 1      Requirements and dry run                     ________________
