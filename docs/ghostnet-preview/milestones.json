@@ -1,0 +1,38 @@
+[
+  {
+    "title": "GN1 · Qualify the C10-PR1 baseline",
+    "description": "Tracker #126 under #125. Match the approved C10 suite to an immutable PR1 revision, trace the exact validation history and resolve any installation blockers. Held while PR1 still selects C9.",
+    "issues": {
+      "130": "[GN1.1] Identify the C10 build intended for PR1 and compare all release files",
+      "131": "[GN1.2] Verify station qualification and decide which results support preview claims",
+      "132": "[GN1.3] Define the evaluator contract and coordinate with the existing PR1 guide"
+    }
+  },
+  {
+    "title": "GN2 · Prepare the no-radio evaluation kit",
+    "description": "Tracker #127 under #125. Produce a versioned, locally readable kit with a reproducible setup path, bounded GhostNet data checks, rollback instructions and a redacted report. No changes to the station distribution.",
+    "issues": {
+      "133": "[GN2.1] Pin the guided installation and document recovery on a spare computer",
+      "134": "[GN2.2] Check GhostNet address data and document the compatibility boundary",
+      "135": "[GN2.3] Produce a short practice exercise and a private test report",
+      "136": "[GN2.4] Assemble a versioned, locally readable preview kit"
+    }
+  },
+  {
+    "title": "GN3 · Rehearse and verify the operator experience",
+    "description": "Tracker #128 under #125. Demonstrate the approved kit on a disposable clean target and an independently operated spare computer. Separate installation connectivity, disconnected use and practice results. Record failures as evidence.",
+    "issues": {
+      "137": "[GN3.1] Rehearse a clean guided install, interruption and restoration",
+      "138": "[GN3.2] Measure disconnected use and confirm practice remains local",
+      "139": "[GN3.3] Run an unaided internal trial on a spare physical computer"
+    }
+  },
+  {
+    "title": "GN4 · Review, pilot and decide",
+    "description": "Tracker #129 under #125. Obtain Alex’s decision on a limited external evaluation, then account for each report, regression and claim. Make a separate decision on any wider distribution.",
+    "issues": {
+      "140": "[GN4.1] Review evidence and request a limited preview decision",
+      "141": "[GN4.2] Track the authorized pilot, triage reports and record the exit decision"
+    }
+  }
+]
