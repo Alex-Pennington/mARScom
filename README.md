@@ -1,5 +1,7 @@
 # mARScom
 
+**This is the branch `pr1`, for pre-release 1. It is not ready for testers. Read [PR1.md](PR1.md) first.**
+
 **[Current roadmap, 2026-12-26](ROADMAP.md)** · [Station integration and bench handoff](STATIONS.md) · [Coordination #20](https://github.com/Alex-Pennington/mARScom/issues/20) (succeeds [#1](https://github.com/Alex-Pennington/mARScom/issues/1))
 
 **[Issue 3 · Modem-only engineering test](https://github.com/Alex-Pennington/mARScom/issues/3)**
