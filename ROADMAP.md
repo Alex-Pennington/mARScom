@@ -1,6 +1,6 @@
 # Roadmap of the mARScom appliance
 
-**Date: 2026-12-29.** This is the current roadmap. It replaces all earlier roadmaps, which are only history now:
+**Date: 2026-12-30.** This is the current roadmap. It replaces all earlier roadmaps, which are only history now:
 
 - `ROADMAP.md`, `push_to_phase_8.md` and the audit of 2026-12-14 in the archived parent project
 - the roadmaps of 2026-12-22 on the `pool/` branches of this repo
@@ -29,7 +29,33 @@ message after a restart (a person must type the disk password), and the payload 
 
 ## Step 2. Complete the open conditions
 
-**Tested version: candidate 8, 2026-12-30.** Index `026e613`, station tree commit `f5ffd46`. T0 passed (32 checks passed, 1
+**Tested version: candidate 9, 2026-12-30.** Index `d3aa32f`, station tree commit `3ddb525`. T0 passed (32 checks passed, 1
+skipped: there is no lint configuration). T1 passed (39 checks). The new setups of Gangleri and Har passed. T6 passed at
+its first run: all 27 station steps in one run on Gangleri and Har, into dummy loads. After T6, Gangleri was restarted
+and sent the first message: 11 keys, and Har had the exact text. `run_record.py verify` passes for the T0, T6 and first
+message runs. It was the only freeze.
+
+New in candidate 9:
+- EMCON ends each open confirmation. A confirmation from before EMCON is refused after the release (mARScom-network #26).
+- No received message is lost while another program holds the message database. The orders of EMCON go out first, and
+  the operator sees a line when a write waits (mARScom-network #27). A live message that still waits when the core stops
+  is lost.
+- The setup faults mARScom-station #155, #156, #158 and #159 are corrected. #159 is proved in tests only: no setup of this
+  candidate was left unfinished on a station.
+- The guided setup refuses a station call that the message rules cannot send (mARScom-apps #57).
+- More tests that an installation, a setup and a recovery key no radio: see item 12.
+
+Known limit: on a slow computer the installation can stop at the core tests, and the computer then has no station. A run
+with a limited processor passed one time and failed one time (#111). Three tests are corrected for the next candidate.
+Alex ruled on 2026-12-30 not to simulate slow computers. Testers find on real computers what conforms.
+
+Not in this test: MELPe voice (it is not installed), the payload modes other than 600S, 75S, 75L and 1200S, a first
+message on a real station with EMCON released before, and a power loss during a setup. Open: mARScom-station #160,
+mARScom-apps #58, #59 and #60, mARScom-web #50 and #54.
+
+The version before it is candidate 8, 2026-12-30.
+
+**Candidate 8, 2026-12-30.** Index `026e613`, station tree commit `f5ffd46`. T0 passed (32 checks passed, 1
 skipped: there is no lint configuration). T1 passed (39 checks). The new setups of Gangleri and Har passed. T6 passed at
 its second run: all 27 station steps in one run on Gangleri and Har, into dummy loads. After T6, Gangleri was restarted
 and sent the first message: 11 keys, and Har had the exact text. `run_record.py verify` passes for all four runs.
@@ -53,7 +79,7 @@ browser test). `7b188d7` had an incorrect comment.
 
 Not in this test: MELPe voice (it is not installed), the payload modes other than 600S, 75S, 75L and 1200S, a first
 message on a real station with EMCON released before, and a power loss during a download. Known failures: mARScom-web #50.
-Open for the next candidate: mARScom-station #155, #156, #158 and #159.
+The faults mARScom-station #155, #156, #158 and #159 are corrected in candidate 9.
 
 The version before it is candidate 7, 2026-12-29.
 
@@ -132,7 +158,7 @@ that date.
      EMCON counted.
    - With EMCON released before, the message takes fewer than 10 keys.
    Both confirmations stay: the release of EMCON, and the send. The other station must receive the exact message. With
-   a simulated station the counts are 11 and 9. On a real station the first limit is proved: candidates 7 and 8, 11 keys,
+   a simulated station the counts are 11 and 9. On a real station the first limit is proved: candidates 7 to 9, 11 keys,
    exact text at the other station. The second is open there.
 4. Correct the ACP 126 documents. Complete: mARScom-apps PR 27.
 5. Do the two STANAG 4415 interference tests at 75 bps. Complete: mARScom-modem PR 86, 2026-12-26. The voice test meets
@@ -170,7 +196,9 @@ that date.
      to do. It cannot permit transmission (#65).
    - No identity of another station is in the tool or in its files (#65).
 10. Make a list of what the installation needs (#60). The list is complete: `docs/installation-needs.md`. The test
-    installation is open:
+    installation is done in part. Candidate 7 was installed on a clean virtual computer with Linux Mint 22.3, without a
+    screen and without a radio (mARScom-station #144; `docs/installation-needs.md`, section 8). Open: an installation
+    with a monitor, a receiver, a transmitter on a Pi, no network, and one by an operator who gets no help. The list has:
     - each file that the install script gets from the network, and what the network must supply
     - each value that applies only to Gangleri or Har
     - each part of the old member USB stick and of the image builder: use it again, or remove it
@@ -181,13 +209,17 @@ that date.
     operator steps" below is the first version.
 12. Prove that the installation, the setup and the recovery cannot key a radio (#67). A simulated radio counts each key
     order. The count must be zero, also after a restart, a cancelled step, an incorrect value or an unplugged cable.
-    Complete for these cases: mARScom-station PR 125 and mARScom-harness PR 27, 2026-12-27. The test cannot see the
-    short pulse that a real serial port can give when a program opens it. Thus the setup asks first for a dummy load or
-    for a radio that is off. The setup tool must keep this step. The tests of radio silence (EMCON), of the rollback and
-    of a lost answer in #67 are open.
+    Complete with a simulated radio: mARScom-station PR 125, and candidate 9 for radio silence (EMCON), the undo of a
+    setup, a lost answer, a repeated setup, and a transmit port that goes and returns. The check `unit:keying-chain` does
+    this with the real station programs. The test cannot see the short pulse that a real serial port can give when a
+    program opens it. Thus the setup asks first for a dummy load or for a radio that is off. The setup tool must keep
+    this step.
 13. Make the install script complete when an operator runs it alone (mARScom-station #114 and #5). Also:
     - A broken download must not leave the computer without a station (mARScom-station #131). In candidate 8 a new setup
-      keeps the old station. A normal update can still leave the sources partly new (mARScom-station #155).
+      keeps the old station. In candidate 9 a normal update downloads all sources before it changes one (#155 there).
+    - One installer that an operator can run locally, with a check of the computer first, a setup that starts by itself
+      and one editor for later changes (#111, parts 2 to 6). It is made on its own branch, `codex/installer-111` in
+      mARScom-station, for candidate 10.
     - The programs that key the radio start with the computer. The setup tool does this once, with the dummy load question
       first. Complete: candidate 7. For T6, see mARScom-harness #30.
 14. Install the appliance on the computer of a real tester, with the setup tool.
