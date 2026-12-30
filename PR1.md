@@ -57,7 +57,8 @@ Not tested in candidate 10: Ubuntu 24.04, an installation with a station monitor
 - [x] Candidate 9 passed its tests and is merged into `main` (2026-12-30).
 - [x] The installer work is reviewed and is in candidate 10 (#111, parts 2 to 6, and mARScom-station #161).
 - [x] The guide cards are in candidate 10 (mARScom-apps #61).
-- [x] The tutorials are pinned to candidate 10 and merged (mARScom-tutorials #6). Open: the lessons are not compared again with its web changes.
+- [x] The tutorials are merged (mARScom-tutorials #6). Their pins and the cards START, GW-STEPS and TRAINING are those of candidate 10.
+- [ ] The lessons are compared with the web changes of candidate 10. Their last full review was against candidate 8.
 - [x] Candidate 10 passed T0, T1, the new setups and T6 on the two stations (2026-12-30).
 - [x] The instruction with the two exact commits is written. See [Install PR1](#install-pr1).
 - [ ] A person who did not write the software installs PR1 with these instructions on a real computer.

@@ -10,6 +10,9 @@ USB stick is not part of this test.
 Use only these fictitious values. Keep the radio, the receiver, the control cables and the keying devices disconnected.
 Leave radio silence (EMCON) **on**. Never approve a send.
 
+**The installer prints how to turn radio silence off with F11 and `y`. Do not do that in this test.** It also prints
+`guided_setup.py` commands and lines with "manual". You do not need them here.
+
 | Entry | Test value |
 | --- | --- |
 | Station call | `TEST-A` |
@@ -71,16 +74,19 @@ Do not use sudo with this command.
 
 The setup starts by itself after the installation. The bold words are on the screen.
 
-1. Enter the station call of the test card. If the station has another call already, stop.
-2. Select ARS. For the encryption select **Off**. Read the question and type `Y`.
-3. Enter your ARS address and your node address. Keep the supplied channels.
+1. Enter the station call of the test card. If the setup says that the station has another call already, stop: the
+   computer is not clean.
+2. Select ARS. For the encryption select **Off**. The setup says that the ARS key is published. Read the
+   question and type `Y`.
+3. Enter your ARS address and your node address. The first run does not ask for channels: it takes the supplied list.
 4. For the radio, select **No transmitter**.
 5. Add both contacts. For the second one, press Enter when the setup asks for the node address. Leave the next name
    empty to finish.
 6. The list **YOUR VALUES** opens. To correct a value, select its number. Press Enter to finish.
 7. At **INSTALL NOW?** select **Install**. If a question about a radio opens, stop.
 8. Read the review. It lists each change. Compare it with the test card, then type `Y`.
-9. Wait for **The installation is complete**. Write down any other text at the end.
+9. Wait for **The installation is complete**. A check of the station follows at once. Write down its result, and any
+   text that names a problem.
 
 `stop` at a question leaves the setup. It keeps a draft. A draft does not change the station.
 
@@ -97,8 +103,9 @@ Then run these lines in a terminal, one at a time. They change nothing and send 
 ~/.local/bin/appliance-cli api book_list
 ```
 
-The first line must say **Station services are running. Checked values agree.** and that radio silence is on. It compares
-the station with your saved setup, also the node addresses. The next two show your address and the contacts of the
+The first command can show the result of the check at the last start, and then **Check now:**. The line after that must
+say **Station services are running. Checked values agree. Radio silence (EMCON) is on.** Read it to its end. The check
+compares the station with your saved setup, also the node addresses. The next two commands show your address and the contacts of the
 station. `amateur` is the internal name of ARS.
 
 | Check | After the first restart | After the change, and again after the second restart |
@@ -117,8 +124,9 @@ If a line fails, write **BLOCKED** for that check.
 2. Select **ARS: your address**. Change it to `TESTZ`.
 3. Select **ARS: node addresses of the other stations**, then **Remove a station**. Remove `TESTB`.
 4. Select **Address book**, then **Remove a station**. Remove `FAR`. Keep `NEXT`.
-5. Press Enter to finish. Select **Install**. The review must list the new address and the removals. The setup can ask
-   separately before it removes the last node address. Write down what the review lists. Then type `Y`.
+5. Press Enter to finish. Select **Install**. The review must list the new address, the removal of `FAR` and the
+   removal of the installed ARS list of node addresses. Write down what it lists. Then type `Y`. The computer can ask
+   for your password.
 6. Do the checks of step 5 now, before the restart. Write down the results.
 7. Restart the computer. Do the checks again.
 

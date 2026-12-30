@@ -46,7 +46,7 @@ NEXT present               ____________    ____________    ____________
 Radio silence (EMCON) on   ____________    ____________    ____________
 
 Did the review list both removals before your Y? _____________________
-Did it ask before it removed the last node address? _________________
+Last text of the installation in step 4 ______________________________
 Any send prompt, lock alarm or unexpected radio action? ______________
 If yes, stop. Record the time and warning below. Do not repeat it.
 

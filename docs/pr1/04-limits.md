@@ -17,13 +17,15 @@ warning, without private data.
 | The setup says "amateur" in one line | It means ARS. [Station 165](https://github.com/Alex-Pennington/mARScom-station/issues/165) |
 | The setup says that a value was changed on the station, and asks 1 or 2 | You changed it on the station screen. **1** keeps the value of the station, **2** uses the value of the setup. Nothing changes before the Y at the end |
 | A contact with 2 characters, or only digits, is accepted, but a message to it is refused later | Known. Use the contacts of the guide. [Apps 59](https://github.com/Alex-Pennington/mARScom-apps/issues/59) |
+| You replace the address of a contact, and the old address keeps its line in the list of node addresses | Known. Write it down. Do not repair it by hand. [Station 165](https://github.com/Alex-Pennington/mARScom-station/issues/165) |
 | SETTINGS accepts a call, and then the station refuses it | The screen has an older rule than the station. [Web 54](https://github.com/Alex-Pennington/mARScom-web/issues/54) |
 | A practice message is checked and not sent | This is by design. The practice mode only checks a message |
 
 ## Why this test excludes transmission
 
 - **Old questions.** A round trip and a repeat of a message can accept a yes to a question from before radio silence.
-  Nothing transmits by itself, and both are refused during radio silence. [Apps 58](https://github.com/Alex-Pennington/mARScom-apps/issues/58)
+  Nothing transmits by itself, and both are refused during radio silence. This was read in the code and not
+  tried. [Apps 58](https://github.com/Alex-Pennington/mARScom-apps/issues/58)
 - **Open links.** Radio silence does not end a data link that was open before. Each key order of it is refused.
   [Station 160](https://github.com/Alex-Pennington/mARScom-station/issues/160)
 - **Partial checks.** In one synthetic case the content check counted a wrong byte as verified. The message as a whole
