@@ -1,6 +1,6 @@
 # How to read and verify the inventory
 
-The inventory covers every tracked path at the revisions in the [index](README.md). Production modules, configurations, tests, legacy software, archived experiments and imported libraries remain distinguishable. No field trials, benchmarks, transmission, dependency synchronization or source migrations were performed.
+The inventory covers every tracked path at the revisions in the [index](EARLIER-README.md). Production modules, configurations, tests, legacy software, archived experiments and imported libraries remain distinguishable. No field trials, benchmarks, transmission, dependency synchronization or source migrations were performed.
 
 ## What the counts mean
 

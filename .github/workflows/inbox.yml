@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/inbox.yml', 'inbox-assembly.sh']
+    paths: ['.github/workflows/inbox.yml', 'history/phases/inbox-assembly.sh']
 permissions:
   contents: read
 jobs:
@@ -23,9 +23,9 @@ jobs:
       - run: python -m pip install jsonschema==4.26.0 numpy==2.3.5 scipy==1.17.0 pyserial==3.5
       - name: Check historical contracts and assemble both revisions
         run: |
-          bash verify-phase12.sh "$RUNNER_TEMP/m13"
+          bash history/phases/verify-phase12.sh "$RUNNER_TEMP/m13"
           cd "$RUNNER_TEMP/m13"
-          bash "$GITHUB_WORKSPACE/inbox-assembly.sh"
+          bash "$GITHUB_WORKSPACE/history/phases/inbox-assembly.sh"
       - name: Build before measuring
         run: |
           cd "$RUNNER_TEMP/m13"

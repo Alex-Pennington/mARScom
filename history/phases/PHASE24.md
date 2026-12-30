@@ -44,7 +44,7 @@ The probe changes timing and has separate binaries. Scheduler counters overlap t
 
 ## Verification
 
-Run `bash verify-phase24.sh release24` with a new destination. Set `PHASE24_STRICT=1` to reject timing reviews. Set `PHASE24_FULL=1` to rebuild and run the live software suites. The [observation workflow](.github/workflows/observation.yml) reproduces the hosted comparison. The bench lead retains responsibility for station verification through issue #1.
+Run `bash verify-phase24.sh release24` with a new destination. Set `PHASE24_STRICT=1` to reject timing reviews. Set `PHASE24_FULL=1` to rebuild and run the live software suites. The [observation workflow](../../.github/workflows/observation.yml) reproduces the hosted comparison. The bench lead retains responsibility for station verification through issue #1.
 
 All 418 baseline outcomes matched across 17 profiles. No baseline timing review was triggered. Fresh status p95 was 0.795 ms. The layer, API, 47-page guide, controller, scanner and SIS contracts passed. Both standalone network tests, all 73 native tests, queue, dispatch rollback, concurrent reader, worker, placement and status CLI checks passed. The five simulated browser scenarios covered refusal, bidirectional exchange, kiosk authorization, relay and protected traffic.
 

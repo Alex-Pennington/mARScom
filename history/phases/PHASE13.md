@@ -29,4 +29,4 @@ All 93 inherited issues have a [rank and rationale](inventory/priorities.csv). S
 
 ## Repeat
 
-Run `bash verify-phase13.sh /tmp/m13-check` in this repository with a new destination. Use `python3 check-issues.py --live` to reconcile the ranked labels with GitHub. Dispatch [Isolated inbox comparison](.github/workflows/inbox.yml) to rebuild the earlier and revised versions on the same runner. The [scheduled performance audit](.github/workflows/performance.yml) uses the new assembly and runs the direct inbox check after the complete catalog. For a local full run set PHASE13_FULL=1 and GALE_CHROME to a Chromium executable.
+Run `bash verify-phase13.sh /tmp/m13-check` in this repository with a new destination. Use `python3 check-issues.py --live` to reconcile the ranked labels with GitHub. Dispatch [Isolated inbox comparison](../../.github/workflows/inbox.yml) to rebuild the earlier and revised versions on the same runner. The [scheduled performance audit](../../.github/workflows/performance.yml) uses the new assembly and runs the direct inbox check after the complete catalog. For a local full run set PHASE13_FULL=1 and GALE_CHROME to a Chromium executable.

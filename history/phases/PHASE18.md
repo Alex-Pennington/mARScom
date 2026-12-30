@@ -32,7 +32,7 @@ Both disk placements passed in both phases. A second disk remains optional. For 
 
 Deploy [Network bbf4f77](https://github.com/Alex-Pennington/mARScom-network/commit/bbf4f77426e4cad7881f52ea08663429059b05b3) and [Apps a46aec7](https://github.com/Alex-Pennington/mARScom-apps/commit/a46aec73944b758eef532647640dda22bcf453a0) together. [Audit](https://github.com/Alex-Pennington/mARScom-audit/tree/eafb3301dbbd1392b645499cf28186c3e61a6bcf/phase18) includes the timing observations, trace analysis and evidence checks. Other layers carry forward from Phase 17.
 
-Use `bash verify-phase18.sh release18` in the index checkout with the [workflow dependencies](.github/workflows/performance.yml). The [comparison workflow](.github/workflows/scan.yml) builds and compares both releases. The [assembly](scan-assembly.sh) pins its measurement code independently of the later release evidence.
+Use `bash verify-phase18.sh release18` in the index checkout with the [workflow dependencies](../../.github/workflows/performance.yml). The [comparison workflow](../../.github/workflows/scan.yml) builds and compares both releases. The [assembly](scan-assembly.sh) pins its measurement code independently of the later release evidence.
 
 ## Hosted and integration results
 

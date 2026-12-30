@@ -47,7 +47,7 @@ The scheduler counters cover the intervals around the timestamps. Lock acquisiti
 
 ## Verification
 
-Run `bash verify-phase23.sh release23` with a new destination. Use `PHASE23_STRICT=1` to reject replay or split-placement timing reviews. Shared controls are reported alongside the deployment results. Use `PHASE23_FULL=1` for live software suites. The [placement workflow](.github/workflows/placement.yml) reproduces the competing-writer experiment.
+Run `bash verify-phase23.sh release23` with a new destination. Use `PHASE23_STRICT=1` to reject replay or split-placement timing reviews. Shared controls are reported alongside the deployment results. Use `PHASE23_FULL=1` for live software suites. The [placement workflow](../../.github/workflows/placement.yml) reproduces the competing-writer experiment.
 
 **Strict timing qualification failed. Keep Network #6 open.** Three p95 reviews came from the baseline replay (status 6.860 ms, O inbox 24.071 ms and O ACK 30.677 ms). Five more came from the local split comparison (three status, one inbox and one ACK). The shared controls and secondary diagnostics are reported separately.
 
