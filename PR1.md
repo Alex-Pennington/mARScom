@@ -32,6 +32,7 @@ This branch does not change when `main` changes. `main` can hold a candidate tha
 - [ ] The installer work is reviewed and is in candidate 10 (#111, parts 2 to 6, and mARScom-station #161).
 - [ ] The guide cards are reviewed with candidate 9 (mARScom-apps #61). Then the tutorials are (mARScom-tutorials #6).
 - [ ] Candidate 10 passed T0, T1, the new setups and T6 on the two stations.
+- [ ] The installer can install PR1. Today `scripts/install.sh` of mARScom-station takes the version list from `main` of this repository, unless `MARSCOM_INDEX_REF` names another branch. PR1 needs its own default, or an instruction with the exact station commit and `MARSCOM_INDEX_REF`. The new setups of candidate 10 test that same way.
 - [ ] The tester documents are on this branch: brief, proofs, supported hardware and systems, known limits, test guide, report form.
 
 ## Corrections after the cut
@@ -39,8 +40,8 @@ This branch does not change when `main` changes. `main` can hold a candidate tha
 1. A tester reports a fault as an issue. The issue gives the PR1 commit.
 2. The correction goes into `main` of the repository that has the fault.
 3. If PR1 needs the correction, that repository gets its own `pr1` branch. It starts from the commit that is pinned here. Only the correction goes into it.
-4. The pin on this branch then moves to the corrected commit.
-5. The new set of pins is tested before testers get it. A change to the modem core needs the 99-hour test first.
+4. The pin on this branch then moves to the corrected commit. It needs a new receipt (`station-candidate.json`), and sometimes a new line in `station-files.txt`. The assembly refuses a changed pin without them.
+5. The new set of pins is tested before testers get it: two equal assemblies, T0, T1, the new setups of both stations, and T6. A change to the modem core needs the 99-hour test first.
 
 New functions go into `main` only.
 
