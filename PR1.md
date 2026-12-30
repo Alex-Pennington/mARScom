@@ -33,7 +33,7 @@ This branch does not change when `main` changes. `main` can hold a candidate tha
 - [ ] The guide cards are reviewed with candidate 9 (mARScom-apps #61). Then the tutorials are (mARScom-tutorials #6).
 - [ ] Candidate 10 passed T0, T1, the new setups and T6 on the two stations.
 - [ ] The installer can install PR1. Today `scripts/install.sh` of mARScom-station takes the version list from `main` of this repository, unless `MARSCOM_INDEX_REF` names another branch. PR1 needs its own default, or an instruction with the exact station commit and `MARSCOM_INDEX_REF`. The new setups of candidate 10 test that same way.
-- [ ] The tester documents are on this branch: brief, proofs, supported hardware and systems, known limits, test guide, report form.
+- [ ] The tester documents agree with candidate 10: brief, proofs, supported hardware and systems, known limits, test guide, report form. The drafts are in [docs/pr1](docs/pr1/README.md). They describe candidate 8.
 
 ## Corrections after the cut
 
@@ -47,7 +47,7 @@ New functions go into `main` only.
 
 ## Changes to this branch
 
-A change comes through a pull request into `pr1`. Alex decides when it is merged.
+A change comes through a pull request into `pr1`. During phase 0 the branch is prepared and can change at any time. Alex freezes it. After that, he decides when a change is merged.
 
 ## Public code
 
