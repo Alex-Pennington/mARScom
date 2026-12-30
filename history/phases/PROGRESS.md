@@ -278,3 +278,31 @@ None. In-process subagents only, all finished.
 - Link #16: stopping ALE link control during a frame may leave the key window open. Not tested.
 - #15, Station #37 and the bench items in #20.
 - The stations need no new install: only tests changed.
+
+## 2026-12-30 — tyr-mARScom-index-1230-2214 (root and README cleaned)
+
+### What changed
+
+- 189 old reports, scripts and data files move from the root to `history/phases`. The root keeps 15 files: current documents and the files that build and check a release.
+- The README is one page. The earlier README is whole in `history/phases/EARLIER-README.md`. `history/README.md` lists the moved files.
+- The old workflows and two old scripts use the new paths. Merged as pull request 142, after candidate 10 passed.
+
+### Verified
+
+- `git ls-tree -r` before and after the moves: 257 files, the same contents and modes, none missing (independent review).
+- Relative links in all documents: 475 checked, 0 broken.
+- `bash prepare-suite.sh` on Munin from the updated branch: exit 0, station assembly `3237e02acf44f509df46413271a7a06bba63c88b`, `check-candidate.py` passed.
+- `bash verify-writes46.sh` on Munin, old layout against new: exit 0 in both, the same results. Not run: its long live part (`PHASE46_FULL=1`).
+
+### Next
+
+- 36 links in the documents of eight other repositories point to the old places. No issue is filed.
+- The branch `pr1` needs a manual correction of `README.md` when it takes main. Its owner knows this.
+
+### Sessions started
+
+None. One in-process review agent, finished.
+
+### Tokens
+
+`weekly-tokens.py 2026-12-30T22:10:00Z`, exit 0. This session: 30 requests, 5,722,586 tokens, peak context 238,385, 0 compactions. Review agent: 9 requests, 1,159,722 tokens, peak 180,781, 0 compactions.
