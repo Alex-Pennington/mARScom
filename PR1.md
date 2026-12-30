@@ -40,7 +40,7 @@ This branch does not change when `main` changes. `main` can hold a candidate tha
 Testers find this on their own computers. A virtual machine with a limited processor does not decide it (Alex, 2026-12-30).
 
 - No minimum speed is set before the alpha test.
-- A tester who gets a stop in the installer has a useful result, not a failed test. The report gives the computer model, the processor, the memory, the disk type, the stage, the name of the failed check and the time that it took.
+- A stop in the installer is a useful result. The tester marks the installation FAIL and the later steps NOT RUN, stops there, and sends the report. An offer to open the setup or the browser after a stop is not permission to go on. The report gives the computer model, the processor, the memory, the disk type, the stage, the name of the failed check and the time that it took.
 - The list of computers that conform comes from these reports. Each line names the PR1 commit.
 
 ## Corrections after the cut

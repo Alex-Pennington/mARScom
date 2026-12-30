@@ -24,6 +24,7 @@ Record help separately. A result with help is not an unaided pass.
 
 If the installer stopped: stage _____  time since start (minutes) ____
 Name of the failed check ____________________________________________
+Did the installer still offer a next step? Which one? _______________
 
 Step   Observation                                  Result
 1      Requirements and dry run                     ________________
