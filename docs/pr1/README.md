@@ -7,7 +7,11 @@ values are in use after a restart? The two development stations do not
 answer that question. This package proposes a first test on a spare computer
 with **no radio connected**. The test ends with a report.
 
-Candidate 8 (C8) is the historical baseline. Candidate 9 (C9) is pending.
+**These drafts still describe candidate 8.** The branch now holds candidate 10. Its setup program,
+Station Setup, has different questions and commands. Do not follow the guide with candidate 10.
+[PR1.md](../../PR1.md#install-pr1) has the installation text for candidate 10.
+
+Candidate 8 (C8) is the historical baseline. Candidate 9 (C9) was pending when the drafts were made.
 This draft makes no release decision. Alex decides when Stage 8 starts.
 
 ## Read in this order

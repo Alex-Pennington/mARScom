@@ -6,15 +6,41 @@ PR1 is a pre-release for alpha testers. It is not the final release. PR1 is this
 
 | Item | State on 2026-12-30 |
 |---|---|
-| Phase | 0, scaffold. **PR1 is not ready for testers.** |
-| Contents now | Candidate 9, tested index `d3aa32f`: the last version that passed T0, T1, the new setups and T6. Its limits are in [ROADMAP.md](ROADMAP.md) |
-| Planned contents | Candidate 10. It does not exist yet |
+| Phase | 2, check. **PR1 is not ready for testers.** |
+| Contents now | Candidate 10, tested index `0b5a634`, station assembly `3237e02`. It passed T0, T1, the new setups of both stations, T6 and the first message after a restart. Its limits are in [ROADMAP.md](ROADMAP.md), step 2 |
+| Before testers get it | The tester documents must agree with candidate 10, and Alex must say that PR1 is ready |
 
-This branch does not change by itself when `main` changes. In phase 0 it takes each candidate after its tests. `main` can hold a candidate that has not passed its tests.
+This branch does not change by itself when `main` changes. Until Alex freezes it, it can take a later candidate after its tests. `main` can hold a candidate that has not passed its tests.
 
 ## Which versions PR1 uses
 
 `station-pins.txt` on this branch gives the exact commit of each repository. These commits together are PR1. Do not mix them with the newest commit of a repository.
+
+## Install PR1
+
+This text is for the review. Do not give it to testers before Alex says that PR1 is ready.
+
+PR1 has two exact commits. They belong together:
+
+- Installer, mARScom-station: `2886adfae386644e652febaeff495ee874e6d628`
+- Index, this repository: `0b5a6348b8a222d79f0293900a6a9faf6b9d523f`
+
+Use a spare x86-64 computer with Linux Mint 22.3 or Ubuntu 24.04. Install Git first. Run these lines as the normal user, without sudo:
+
+```sh
+git clone https://github.com/Alex-Pennington/mARScom-station.git
+cd mARScom-station
+git checkout 2886adfae386644e652febaeff495ee874e6d628
+export MARSCOM_INDEX_REF=0b5a6348b8a222d79f0293900a6a9faf6b9d523f
+scripts/install.sh --guided
+```
+
+- The line with `MARSCOM_INDEX_REF` is necessary at the first installation. Without it, the installer takes the newest state of `main`, which is not PR1.
+- If the installation stops and you open a new terminal, go to the same folder and give the `export` line again.
+- Keep the folder `mARScom-station` in place. The station uses it.
+- The questions of the setup are in [Install or edit a station](https://github.com/Alex-Pennington/mARScom-station/blob/2886adfae386644e652febaeff495ee874e6d628/docs/operator-setup.md).
+
+Not tested in candidate 10: Ubuntu 24.04, an installation with a station monitor, a complete Station Setup on a computer with a real radio, and the 29 radio models that have the mark "not tested on a real radio".
 
 ## Life cycle
 
@@ -29,10 +55,12 @@ This branch does not change by itself when `main` changes. In phase 0 it takes e
 ## Before the cut
 
 - [x] Candidate 9 passed its tests and is merged into `main` (2026-12-30).
-- [ ] The installer work is reviewed and is in candidate 10 (#111, parts 2 to 6, and mARScom-station #161).
-- [ ] The guide cards are reviewed with candidate 9 (mARScom-apps #61). Then the tutorials are (mARScom-tutorials #6).
-- [ ] Candidate 10 passed T0, T1, the new setups and T6 on the two stations.
-- [ ] The installer can install PR1. Today `scripts/install.sh` of mARScom-station takes the version list from `main` of this repository, unless `MARSCOM_INDEX_REF` names another branch. PR1 needs its own default, or an instruction with the exact station commit and `MARSCOM_INDEX_REF`. The new setups of candidate 10 test that same way.
+- [x] The installer work is reviewed and is in candidate 10 (#111, parts 2 to 6, and mARScom-station #161).
+- [x] The guide cards are in candidate 10 (mARScom-apps #61).
+- [ ] The tutorials agree with candidate 10 and are merged (mARScom-tutorials #6).
+- [x] Candidate 10 passed T0, T1, the new setups and T6 on the two stations (2026-12-30).
+- [x] The instruction with the two exact commits is written. See [Install PR1](#install-pr1).
+- [ ] A person who did not write the software installs PR1 with these instructions on a real computer.
 - [ ] The tester documents agree with candidate 10: brief, proofs, supported hardware and systems, known limits, test guide, report form. The drafts are in [docs/pr1](docs/pr1/README.md). They describe candidate 8.
 
 ## Which computers conform
@@ -55,7 +83,7 @@ New functions go into `main` only.
 
 ## Changes to this branch
 
-A change comes through a pull request into `pr1`. During phase 0 the branch is prepared and can change at any time. Alex freezes it. After that, he decides when a change is merged.
+A change comes through a pull request into `pr1`. Until Alex freezes the branch, it is prepared and can change at any time. After that, he decides when a change is merged.
 
 ## Public code
 
