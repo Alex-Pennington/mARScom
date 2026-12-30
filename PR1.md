@@ -1,0 +1,53 @@
+# PR1: pre-release 1
+
+PR1 is a pre-release for alpha testers. It is not the final release. PR1 is this branch, `pr1`, and the branch has its own life cycle.
+
+## State
+
+| Item | State on 2026-12-30 |
+|---|---|
+| Phase | 0, scaffold. **PR1 is not ready for testers.** |
+| Contents now | Candidate 8, index `026e613`: the last version that passed all its tests |
+| Planned contents | Candidate 10. It does not exist yet |
+
+This branch does not change when `main` changes. `main` can hold a candidate that has not passed its tests.
+
+## Which versions PR1 uses
+
+`station-pins.txt` on this branch gives the exact commit of each repository. These commits together are PR1. Do not mix them with the newest commit of a repository.
+
+## Life cycle
+
+| Phase | Start | End |
+|---|---|---|
+| 0. Scaffold | This file | Candidate 10 passed its tests |
+| 1. Cut | Candidate 10 is merged into this branch | The pins here are the pins that were tested |
+| 2. Check | The tester documents agree with candidate 10 | Alex says that PR1 is ready |
+| 3. Alpha test | Testers get PR1 | Alex ends the test |
+| 4. Closed | A later version replaces PR1 | The branch stays, and does not change |
+
+## Before the cut
+
+- [ ] Candidate 9 passed its tests and is merged into `main`.
+- [ ] The installer work is reviewed and is in candidate 10 (#111, parts 2 to 6, and mARScom-station #161).
+- [ ] The guide cards are reviewed with candidate 9 (mARScom-apps #61). Then the tutorials are (mARScom-tutorials #6).
+- [ ] Candidate 10 passed T0, T1, the new setups and T6 on the two stations.
+- [ ] The tester documents are on this branch: brief, proofs, supported hardware and systems, known limits, test guide, report form.
+
+## Corrections after the cut
+
+1. A tester reports a fault as an issue. The issue gives the PR1 commit.
+2. The correction goes into `main` of the repository that has the fault.
+3. If PR1 needs the correction, that repository gets its own `pr1` branch. It starts from the commit that is pinned here. Only the correction goes into it.
+4. The pin on this branch then moves to the corrected commit.
+5. The new set of pins is tested before testers get it. A change to the modem core needs the 99-hour test first.
+
+New functions go into `main` only.
+
+## Changes to this branch
+
+A change comes through a pull request into `pr1`. Alex decides when it is merged.
+
+## Public code
+
+The repositories are public. Anyone can install any commit on their own computer. PR1 marks the commits that were tested together for the alpha test. It does not control who installs the code.
