@@ -35,6 +35,14 @@ This branch does not change when `main` changes. `main` can hold a candidate tha
 - [ ] The installer can install PR1. Today `scripts/install.sh` of mARScom-station takes the version list from `main` of this repository, unless `MARSCOM_INDEX_REF` names another branch. PR1 needs its own default, or an instruction with the exact station commit and `MARSCOM_INDEX_REF`. The new setups of candidate 10 test that same way.
 - [ ] The tester documents agree with candidate 10: brief, proofs, supported hardware and systems, known limits, test guide, report form. The drafts are in [docs/pr1](docs/pr1/README.md). They describe candidate 8.
 
+## Which computers conform
+
+Testers find this on their own computers. A virtual machine with a limited processor does not decide it (Alex, 2026-12-30).
+
+- No minimum speed is set before the alpha test.
+- A tester who gets a stop in the installer has a useful result, not a failed test. The report gives the computer model, the processor, the memory, the disk type, the stage, the name of the failed check and the time that it took.
+- The list of computers that conform comes from these reports. Each line names the PR1 commit.
+
 ## Corrections after the cut
 
 1. A tester reports a fault as an issue. The issue gives the PR1 commit.
