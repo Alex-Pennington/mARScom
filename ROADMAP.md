@@ -29,7 +29,34 @@ message after a restart (a person must type the disk password), and the payload 
 
 ## Step 2. Complete the open conditions
 
-**Tested version: candidate 9, 2026-12-30.** Index `d3aa32f`, station tree commit `3ddb525`. T0 passed (32 checks passed, 1
+**Tested version: candidate 10, 2026-12-30.** Index `0b5a634`, station tree commit `3237e02`. T0 passed (32 checks passed, 1
+skipped: there is no lint configuration). T1 passed (39 checks). The new setups of Gangleri and Har passed. T6 passed at
+its first run: all 27 station steps in one run on Gangleri and Har, into dummy loads. After T6, Gangleri was restarted
+and sent the first message: 11 keys, and Har had the exact text. `run_record.py verify` passes for the T0, T1, T6 and
+first message runs. It was the only freeze.
+
+New in candidate 10:
+- One setup program, Station Setup, that an operator runs on the computer: a check of the computer first, the questions,
+  the installation, and one list for later changes (#111). A stopped installation does not report success.
+- Station Setup can test the transmitter: a tone of 5 seconds into the dummy load, and a question about the TX light
+  (Alex, 2026-12-30). On the radio of Gangleri the tone was sent one time after Y, and not after Enter alone. The TX
+  light was not looked at in that test.
+- The practice mode starts on a station with each mix of services. It only checks a message and does not send it.
+- 29 more radio models, each with the mark "not tested on a real radio" (mARScom-station #163). Alex permits them for the
+  alpha test (2026-12-30).
+- Seven corrected cards of the guide (mARScom-apps #61).
+
+Station Setup was used on a clean virtual computer with Linux Mint 22.3 and a simulated radio, also after a restart. The
+setups of Gangleri and Har use their approved station files, not Station Setup.
+
+Not in this test: MELPe voice (it is not installed), the payload modes other than 600S, 75S, 75L and 1200S, a first
+message on a real station with EMCON released before, a complete Station Setup on a computer with a real radio, a radio
+with separate adapters for control and PTT, the 29 radio models, Ubuntu 24.04, and an installation with a monitor. Open:
+mARScom-station #160, #164 and #165, mARScom-apps #58, #59, #60 and #63, mARScom-web #50 and #54.
+
+The version before it is candidate 9, 2026-12-30.
+
+**Candidate 9, 2026-12-30.** Index `d3aa32f`, station tree commit `3ddb525`. T0 passed (32 checks passed, 1
 skipped: there is no lint configuration). T1 passed (39 checks). The new setups of Gangleri and Har passed. T6 passed at
 its first run: all 27 station steps in one run on Gangleri and Har, into dummy loads. After T6, Gangleri was restarted
 and sent the first message: 11 keys, and Har had the exact text. `run_record.py verify` passes for the T0, T6 and first
@@ -158,7 +185,7 @@ that date.
      EMCON counted.
    - With EMCON released before, the message takes fewer than 10 keys.
    Both confirmations stay: the release of EMCON, and the send. The other station must receive the exact message. With
-   a simulated station the counts are 11 and 9. On a real station the first limit is proved: candidates 7 to 9, 11 keys,
+   a simulated station the counts are 11 and 9. On a real station the first limit is proved: candidates 7 to 10, 11 keys,
    exact text at the other station. The second is open there.
 4. Correct the ACP 126 documents. Complete: mARScom-apps PR 27.
 5. Do the two STANAG 4415 interference tests at 75 bps. Complete: mARScom-modem PR 86, 2026-12-26. The voice test meets
@@ -197,7 +224,8 @@ that date.
    - No identity of another station is in the tool or in its files (#65).
 10. Make a list of what the installation needs (#60). The list is complete: `docs/installation-needs.md`. The test
     installation is done in part. Candidate 7 was installed on a clean virtual computer with Linux Mint 22.3, without a
-    screen and without a radio (mARScom-station #144; `docs/installation-needs.md`, section 8). Open: an installation
+    screen and without a radio (mARScom-station #144; `docs/installation-needs.md`, section 8). Candidate 10 was installed
+    there with Station Setup and a simulated radio. Open: an installation
     with a monitor, a receiver, a transmitter on a Pi, no network, and one by an operator who gets no help. The list has:
     - each file that the install script gets from the network, and what the network must supply
     - each value that applies only to Gangleri or Har
@@ -218,8 +246,7 @@ that date.
     - A broken download must not leave the computer without a station (mARScom-station #131). In candidate 8 a new setup
       keeps the old station. In candidate 9 a normal update downloads all sources before it changes one (#155 there).
     - One installer that an operator can run locally, with a check of the computer first, a setup that starts by itself
-      and one editor for later changes (#111, parts 2 to 6). It is made on its own branch, `codex/installer-111` in
-      mARScom-station, for candidate 10.
+      and one editor for later changes (#111, parts 2 to 6). It is in candidate 10.
     - The programs that key the radio start with the computer. The setup tool does this once, with the dummy load question
       first. Complete: candidate 7. For T6, see mARScom-harness #30.
 14. Install the appliance on the computer of a real tester, with the setup tool.
@@ -264,7 +291,8 @@ that date.
 8. Make the short guide for these steps, and the list of the supported equipment (#70).
 9. Examine the licences.
 10. Specify the minimum memory.
-11. Offer only the radios that were tested on real hardware.
+11. Offer only the radios that were tested on real hardware. For the alpha test, Station Setup also offers radios that
+    were not tested, with a mark (Alex, 2026-12-30).
 
 **Complete when:** a new computer becomes a station from the image and the USB stick only.
 
