@@ -26,6 +26,10 @@ warning, without private data.
 - **Old questions.** A round trip and a repeat of a message can accept a yes to a question from before radio silence.
   Nothing transmits by itself, and both are refused during radio silence. This was read in the code and not
   tried. [Apps 58](https://github.com/Alex-Pennington/mARScom-apps/issues/58)
+- **A wrong sentence in the guide on the screen.** The cards EMCON and MSG-SENDING say that each message still needs your
+  `y` after you turn radio silence off. That is not true for a message that has its `y` already and waits in the OUTBOX:
+  **it goes out when you turn radio silence off.** Look at the OUTBOX first, and cancel each message that you do not want
+  to send. The question of F11 shows how many messages wait. The correction comes in a later version.
 - **Open links.** Radio silence does not end a data link that was open before. Each key order of it is refused.
   [Station 160](https://github.com/Alex-Pennington/mARScom-station/issues/160)
 - **Partial checks.** In one synthetic case the content check counted a wrong byte as verified. The message as a whole
