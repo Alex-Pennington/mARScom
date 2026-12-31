@@ -60,7 +60,7 @@ scripts/install.sh --guided
 
 Not tested in candidate 11: Ubuntu 24.04, an installation with a station monitor, a complete Station Setup on a computer with a real radio, and 34 of the radio models.
 
-This text is for a first installation. An update of a computer that has candidate 10 needs its own steps. They are not in these papers yet.
+This text is for a first installation. **For a computer that has candidate 10, use the [update page](docs/pr1/08-update.md).** Do not use the lines above for an update.
 
 ## Life cycle
 

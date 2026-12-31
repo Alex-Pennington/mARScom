@@ -19,8 +19,8 @@ reports the results below. The writer of this page read the version records and 
 | Station run (T6) | All 27 steps passed in one run, at the first try | Payload modes 600S, 75S, 75L and 1200S only. No MELPe voice |
 | First message after a restart | 11 key presses, with the release of radio silence. The other station had the exact text | The count with radio silence already off is not proved |
 | Transmit test of Station Setup | Candidate 11: one tone on a real radio, into the dummy load. The answer "no" to the question about the TX light took the PTT line step back | The record does not say if a person looked at the TX light |
-| Clean installation with Station Setup | Passed on a virtual computer with Linux Mint 22.3 and a simulated radio | Made on the join before the last one. After it, only tests, a checksum and links changed. Not a real computer, not a real radio, and not a new operator |
-| Update from candidate 10 | Passed on a virtual computer, on the same join. The values, the contacts, the settings and a waiting message stayed | Not part of the test of a new operator |
+| Clean installation with Station Setup | Passed on a virtual computer with Linux Mint 22.3: with a simulated radio on the join before the last one, and without a radio with the final commits | After the earlier join, only tests, a checksum and links changed. Not a real computer, not a real radio, and not a new operator |
+| Update from candidate 10 | Passed on a virtual computer without a radio, with the final commits. The values, the contacts, the node addresses and a waiting message stayed. A missing `git checkout` line mixes the versions without a warning: see the [update page](08-update.md) | Not part of the test of a new operator |
 
 [Results and exclusions](https://github.com/Alex-Pennington/mARScom/blob/main/ROADMAP.md#step-2-complete-the-open-conditions) ·
 [Software and build report](https://github.com/Alex-Pennington/mARScom/pull/154)
