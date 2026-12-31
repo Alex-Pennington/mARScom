@@ -1,6 +1,11 @@
 # Changes
 
-**Internal review draft**
+## ghostnet-preview-c11-draft-1
+
+- Replaces ghostnet-preview-c10-draft-3 for internal review. Keep prior evidence tied to its original build.
+- Uses the C11 installer and index. The release file comparison is in [#130](https://github.com/Alex-Pennington/mARScom/issues/130). Only clean installs are covered.
+- Incorporates the observations from [#137](https://github.com/Alex-Pennington/mARScom/issues/137) and [#138](https://github.com/Alex-Pennington/mARScom/issues/138), including the version guard, four checks, editor behavior, duplicate handling and practice badge.
+- Tracks PR1 papers, preview papers and the kit builder at separate commits. No C11 human walk has been recorded.
 
 ## ghostnet-preview-c10-draft-3
 

@@ -133,19 +133,43 @@ def linker(source, commit, targets):
     return link
 
 
-def build(out, revision):
-    commit = git("rev-parse", "--verify", f"{revision}^{{commit}}").decode().strip()
-    kit = json.loads(git("show", f"{commit}:{CONFIG}"))
-    commits = {"kit": commit, "pr1": kit["pr1_commit"]}
+def git_blob(revision, path):
+    return git("show", f"{revision}:{path}")
+
+
+def clean_install_text(source, text):
+    """Leave any upgrade procedure out of the clean-install preview."""
+    if source == "PR1.md":
+        text = re.sub(r"(?ims)^## (?:how to )?(?:updat(?:e|ing)|upgrad(?:e|ing))\b.*?(?=^## |\Z)", "", text)
+    return text
+
+
+def build(out, commit, read_blob=git_blob):
+    """Build from a resolved commit and a reader of immutable repository blobs."""
+    kit = json.loads(read_blob(commit, CONFIG))
+    commits = {"kit": commit, "pr1": kit["pr1_commit"], "papers": kit["papers_commit"]}
+    for ref in (*commits.values(), kit["index_commit"], kit["installer_commit"]):
+        if not re.fullmatch(r"[0-9a-f]{40}", ref):
+            sys.exit("A full commit ID is required")
+    for path in ("station-pins.txt", "station-files.txt", "station-candidate.json", "station-tree.py"):
+        if read_blob(commits["pr1"], path) != read_blob(kit["index_commit"], path):
+            sys.exit(f"PR1 differs from the tested index: {path}")
+    pins = dict(line.split() for line in read_blob(commits["pr1"], "station-pins.txt").decode().splitlines()
+                if line.strip() and not line.startswith("#"))
+    if pins.get("mARScom-station") != kit["installer_commit"]:
+        sys.exit("Installer differs from the PR1 pin")
+    for project, value in kit["source_commits"].items():
+        if project.startswith("mARScom-") and pins.get(project) != value:
+            sys.exit(f"Source revision differs from the PR1 pin: {project}")
     targets = {source: name for _, source, name in kit["pages"]}
     targets["pr1_commit"] = kit["pr1_commit"]
-    if out.exists():
+    if out.exists() or out.with_name(out.name + ".tar").exists():
         sys.exit(f"{out} exists. Give a new folder.")
     out.mkdir(parents=True)
     rows = []
     for group, source, name in kit["pages"]:
         at = commits[group]
-        text = git("show", f"{at}:{source}").decode()
+        text = clean_install_text(source, read_blob(at, source).decode())
         if name.endswith(".html"):
             body = Page(linker(source, at, targets)).render(text)
             title = html.escape(re.sub(r"[`*]", "", text.splitlines()[0].lstrip("# ")))
@@ -157,7 +181,7 @@ def build(out, revision):
         (out / name).write_bytes(text.encode())
         rows.append((name, f"{source} at {at}"))
     lines = [f"Kit: {kit['kit_id']}", "State: internal review draft, not for distribution",
-             f"PR1 papers: {kit['pr1_commit']}", f"Supplement: {commit}", f"INDEX: {kit['index_commit']}",
+             f"PR1 papers: {kit['pr1_commit']}", f"Preview papers: {kit['papers_commit']}", f"Supplement: {commit}", f"INDEX: {kit['index_commit']}",
              f"INSTALLER: {kit['installer_commit']}", f"Replaces: {kit['replaces']}", "",
              "SHA-256, size in bytes, file, source"]
     for name, source in sorted(rows):
@@ -199,7 +223,8 @@ class Reader(HTMLParser):
 
     def block(self, tag):
         """Text of two blocks or two cells is not one word."""
-        if tag not in ("a", "code", "strong", "span"):
+        # Keep the end of an inline command separate from the following prose.
+        if tag not in ("a", "strong", "span"):
             self.text.append("\n")
 
     def handle_data(self, data):
@@ -233,8 +258,8 @@ def check(folder, config):
     index, installer = kit["index_commit"], kit["installer_commit"]
     manifest = (folder / "MANIFEST.txt").read_text() if "MANIFEST.txt" in present else ""
     supplement = re.search(r"^Supplement: ([0-9a-f]{40})$", manifest, re.M)
-    known = {index, installer, kit["pr1_commit"], *kit["source_commits"].values()} | set(supplement.groups() if supplement else ())
-    for line in (f"Kit: {kit['kit_id']}", f"PR1 papers: {kit['pr1_commit']}", f"INDEX: {index}", f"INSTALLER: {installer}"):
+    known = {index, installer, kit["pr1_commit"], kit["papers_commit"], *kit["source_commits"].values()} | set(supplement.groups() if supplement else ())
+    for line in (f"Kit: {kit['kit_id']}", f"PR1 papers: {kit['pr1_commit']}", f"Preview papers: {kit['papers_commit']}", f"INDEX: {index}", f"INSTALLER: {installer}"):
         if line not in manifest.splitlines():
             bad.append(f"MANIFEST.txt: no line {line}")
     # A row for each file, with its true checksum and size.
@@ -243,6 +268,17 @@ def check(folder, config):
         data = (folder / name).read_bytes() if name in present else b""
         if listing.get(name) != (hashlib.sha256(data).hexdigest(), len(data)):
             bad.append(f"MANIFEST.txt: wrong row or no row for {name}")
+    # A changed revision must never pass with a stale page provenance line.
+    if not supplement:
+        bad.append("MANIFEST.txt: missing kit commit")
+    else:
+        commits = {"kit": supplement[1], "papers": kit["papers_commit"], "pr1": kit["pr1_commit"]}
+        for group, source, name in kit["pages"]:
+            origin = f"{source} at {commits[group]}"
+            if not any(row.endswith(f" {name}  <- {origin}") for row in manifest.splitlines()):
+                bad.append(f"{name}: manifest source differs from the selected revision")
+            if name in pages and origin not in (folder / name).read_text():
+                bad.append(f"{name}: source stamp is missing")
     # The two commits that a person copies.
     for name, lines in {"index.html": (f"<td>INSTALLER</td><td><code>{installer}</code></td>", f"<td>INDEX</td><td><code>{index}</code></td>"),
                         "pr1-version.html": (f"git checkout {installer}\n", f"export MARSCOM_INDEX_REF={index}\n",
@@ -256,7 +292,7 @@ def check(folder, config):
         for commit in sorted(set(re.findall(r"\b[0-9a-f]{40}\b", text)) - known):
             bad.append(f"{name}: a commit that kit.json does not name: {commit}")
         if name not in kit["older_versions_allowed"]:
-            for m in re.finditer(r"\b[Cc]andidates? [1-9]\b|\bC[1-9]\b|\bc[1-9]-draft", text):
+            for m in re.finditer(r"(?i)\b(?:candidates? |c)(?:[1-9]|10)\b", text):
                 bad.append(f"{name}: an older version: {m[0]}")
         for m in re.finditer(r"\bgit(?: +-C +\S+)? +(?:checkout|switch) +(\S+)|MARSCOM_INDEX_REF=([^\s,;)]*)", text):
             if (m[1] or m[2]) not in ((installer, "INSTALLER", "SUPPLEMENT") if m[1] else (index, "INDEX", "...")):
@@ -306,6 +342,7 @@ if __name__ == "__main__":
     c.add_argument("folder", type=Path)
     args = parser.parse_args()
     if args.command == "build":
-        build(args.out, args.revision)
+        commit = git("rev-parse", "--verify", f"{args.revision}^{{commit}}").decode().strip()
+        build(args.out, commit)
     else:
         raise SystemExit(check(args.folder, Path(__file__).resolve().parent.parent / CONFIG))

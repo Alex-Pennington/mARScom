@@ -1,41 +1,115 @@
 {
-  "kit_id": "ghostnet-preview-c10-draft-3",
-  "replaces": "ghostnet-preview-c10-draft-2",
-  "pr1_commit": "f88196a4cbf2d46ccc940b7e2fc1977c7a40dba4",
-  "index_commit": "0b5a6348b8a222d79f0293900a6a9faf6b9d523f",
-  "installer_commit": "2886adfae386644e652febaeff495ee874e6d628",
+  "kit_id": "ghostnet-preview-c11-draft-1",
+  "replaces": "ghostnet-preview-c10-draft-3",
+  "pr1_commit": "cb3ba35a2b667dff5ad531dd70c7715d3c366f42",
+  "papers_commit": "5b73a8dbc774f4482cda103e92ecf7fe79d4e730",
+  "index_commit": "e146bd37f28bb08ca4d5fd28c594c38c9fde130a",
+  "installer_commit": "f25da190e5c0b15fe6b62d602e18bcde226bed3a",
   "source_commits": {
-    "mARScom-web": "1d57279652bccc9238154a3d7931a184404af44c",
-    "mARScom-apps": "d778e605334058b355ddac5de43c040e496f440f",
-    "mARScom-tutorials": "bbea594e42cd0301621478c5e33ae781aa4199ee",
+    "mARScom-web": "9f5f4ab70bd72145d74307f30b395896a2922229",
+    "mARScom-apps": "35b6d11e3b077dcd24086b456fde0bea35d19c67",
     "GhostNet": "7364b4155b5f881dd66803d5a5f05e644e5959b6",
-    "assembled station": "3237e02acf44f509df46413271a7a06bba63c88b",
-    "assembled core": "03354875767c677408620d293faeb7ca07d835ce"
+    "assembled station": "f65d8a22c6704582f378cb6b830114a3e732d243",
+    "assembled core": "b8e51f3221ca1c82982f43cf196cd3d959a310fd"
   },
   "older_versions_allowed": {
-    "pr1-02-proofs.html": "One line says where the results of candidates 4 to 9 are",
-    "pr1-version.html": "The history of PR1",
-    "changes.html": "Names of earlier kits"
+    "pr1-02-proofs.html": "Previous evidence and exclusions",
+    "pr1-07-evidence.html": "Explicitly attributed prior trial",
+    "pr1-version.html": "PR1 history",
+    "changes.html": "Kit history",
+    "MANIFEST.txt": "Prior kit identifier"
   },
   "pages": [
-    ["kit", "docs/ghostnet-preview/kit/START.md", "index.html"],
-    ["pr1", "PR1.md", "pr1-version.html"],
-    ["pr1", "docs/pr1/README.md", "pr1-papers.html"],
-    ["pr1", "docs/pr1/01-brief.md", "pr1-01-brief.html"],
-    ["pr1", "docs/pr1/02-proofs.md", "pr1-02-proofs.html"],
-    ["pr1", "docs/pr1/03-support.md", "pr1-03-support.html"],
-    ["pr1", "docs/pr1/04-limits.md", "pr1-04-limits.html"],
-    ["pr1", "docs/pr1/05-guide.md", "pr1-05-guide.html"],
-    ["pr1", "docs/pr1/06-report.txt", "pr1-06-report.txt"],
-    ["pr1", "docs/pr1/07-evidence.md", "pr1-07-evidence.html"],
-    ["kit", "docs/ghostnet-preview/CONTRACT.md", "contract.html"],
-    ["kit", "docs/ghostnet-preview/INSTALL.md", "install-and-recovery.html"],
-    ["kit", "docs/ghostnet-preview/ADDRESSES.md", "addresses.html"],
-    ["kit", "docs/ghostnet-preview/PRACTICE.md", "practice.html"],
-    ["kit", "docs/ghostnet-preview/REPORT-ROWS.txt", "report-rows.txt"],
-    ["kit", "docs/ghostnet-preview/kit/SOURCES.md", "sources.html"],
-    ["kit", "docs/ghostnet-preview/kit/CHANGES.md", "changes.html"],
-    ["kit", "docs/ghostnet-preview/kit/REBUILD.md", "rebuild.html"]
+    [
+      "kit",
+      "docs/ghostnet-preview/kit/START.md",
+      "index.html"
+    ],
+    [
+      "pr1",
+      "PR1.md",
+      "pr1-version.html"
+    ],
+    [
+      "pr1",
+      "docs/pr1/README.md",
+      "pr1-papers.html"
+    ],
+    [
+      "pr1",
+      "docs/pr1/01-brief.md",
+      "pr1-01-brief.html"
+    ],
+    [
+      "pr1",
+      "docs/pr1/02-proofs.md",
+      "pr1-02-proofs.html"
+    ],
+    [
+      "pr1",
+      "docs/pr1/03-support.md",
+      "pr1-03-support.html"
+    ],
+    [
+      "pr1",
+      "docs/pr1/04-limits.md",
+      "pr1-04-limits.html"
+    ],
+    [
+      "pr1",
+      "docs/pr1/05-guide.md",
+      "pr1-05-guide.html"
+    ],
+    [
+      "pr1",
+      "docs/pr1/06-report.txt",
+      "pr1-06-report.txt"
+    ],
+    [
+      "pr1",
+      "docs/pr1/07-evidence.md",
+      "pr1-07-evidence.html"
+    ],
+    [
+      "papers",
+      "docs/ghostnet-preview/CONTRACT.md",
+      "contract.html"
+    ],
+    [
+      "papers",
+      "docs/ghostnet-preview/INSTALL.md",
+      "install-and-recovery.html"
+    ],
+    [
+      "papers",
+      "docs/ghostnet-preview/ADDRESSES.md",
+      "addresses.html"
+    ],
+    [
+      "papers",
+      "docs/ghostnet-preview/PRACTICE.md",
+      "practice.html"
+    ],
+    [
+      "papers",
+      "docs/ghostnet-preview/REPORT-ROWS.txt",
+      "report-rows.txt"
+    ],
+    [
+      "kit",
+      "docs/ghostnet-preview/kit/SOURCES.md",
+      "sources.html"
+    ],
+    [
+      "kit",
+      "docs/ghostnet-preview/kit/CHANGES.md",
+      "changes.html"
+    ],
+    [
+      "kit",
+      "docs/ghostnet-preview/kit/REBUILD.md",
+      "rebuild.html"
+    ]
   ],
   "moving_links_allowed": {
     "https://github.com/Alex-Pennington/mARScom/blob/main/ROADMAP.md#step-2-complete-the-open-conditions": "In the PR1 papers 02 and 07. PR1 is not changed by this kit"

@@ -1,78 +1,48 @@
-# GhostNet technical preview | Start here
+# GhostNet technical preview
 
-**Internal review draft · Not for evaluators · Distribution on hold · Candidate 10**
+**Candidate 11 · Internal review only · Clean installation · No radio**
 
-**Nobody has walked this kit, and nobody has walked the PR1 guide in it.** The practice card, the checks after the setup and the steps with the network cable out
-come from reading the sources. A walk on a virtual computer is planned
-([mARScom#137](https://github.com/Alex-Pennington/mARScom/issues/137),
-[mARScom#138](https://github.com/Alex-Pennington/mARScom/issues/138)). Until its result is in, this kit stays a draft.
+No person has walked this C11 kit on a real computer. Wait for Alex’s decision. This project has no endorsement from GhostNet or S2 Underground. The pages explain an evaluation. They contain no software distribution, station data or USB image.
 
-This is not an invitation and does not authorize operation. The project is independent. GhostNet has not reviewed or
-approved this kit. Alex decides if and to whom it goes.
+## Review order
 
-## What it is
+Read [known limits](../../pr1/04-limits.md) first. Stop for a real station out of radio silence, any send question, a connected radio, a lock warning, a failed stage or a version mismatch. Do not retry a failed stage. Save observations safely, mark unattempted steps NOT RUN and use the prepared recovery plan.
 
-One question: can a person set up an amateur (ARS) station on a **spare computer with no radio**, restart it, change it,
-check a practice message and give a useful report? The kit has papers only. It has no program, no station file, no
-credential and no USB image.
-
-**Stop at once** if radio silence is off for the station, a question to send opens, a radio is found, or the setup warns
-that transmit is not locked. Read [known limits](../../pr1/04-limits.md) before you start.
-
-## Do it in this order
-
-| Step | Paper | Walked? |
+| Order | Material | Expected result |
 | --- | --- | --- |
-| 1. Check that this folder is complete | [Below](#check-this-folder) | Yes, by the tool |
-| 2. Know what is claimed and what is not | [Contract and support matrix](../CONTRACT.md#claims) | Does not apply |
-| 3. Check your computer | [Computers, systems and devices](../../pr1/03-support.md) | No |
-| 4. Make the snapshot or the disk image, and try it | [Get the computer back](../INSTALL.md#how-to-get-the-computer-back) | No |
-| 5. Open the report on another device or print it | [PR1 form](../../pr1/06-report.txt) and [extra rows](../REPORT-ROWS.txt) | No |
-| 6. Fetch the installer, check only, install, enter the values | [PR1 guide](../../pr1/05-guide.md), steps 1 to 4, with the two commits below. Before step 3 of the guide: [check only](../INSTALL.md#check-before-the-installer-starts) | No |
-| 7. Check the installed version, **before the first restart** | [Check after the setup](../INSTALL.md#check-after-the-setup) | No |
-| 8. Restart, change, restart | [PR1 guide](../../pr1/05-guide.md), steps 5 and 6 | No |
-| 9. Practice, then with the network cable out | [Practice card](../PRACTICE.md) | No |
-| 10. Look that the report is on another device or on paper | The restoration erases the test computer | No |
-| 11. Restore the computer, then complete row R1 | [Get the computer back](../INSTALL.md#how-to-get-the-computer-back) | No |
-
-After a stop, go to step 10.
-
-About GhostNet address data: [an address is not a channel](../ADDRESSES.md). No step needs it.
+| 1 | [Verify this folder](#check-this-folder) | Every listed file passes |
+| 2 | [Contract](../CONTRACT.md#claims) and [computer requirements](../../pr1/03-support.md) | Spare Mint 22.3 computer, no radio, administrative changes understood |
+| 3 | [Recovery plan](../INSTALL.md#how-to-get-the-computer-back) | A tested recovery method is available |
+| 4 | [Report](../../pr1/06-report.txt) and [additional rows](../REPORT-ROWS.txt) | Copies outside the computer share a test ID |
+| 5 | [PR1 guide](../../pr1/05-guide.md), steps 1–4, with [preflight](../INSTALL.md#check-before-the-installer-starts) between steps 2 and 3 | Connected clean installation. Local browser, ARS and No transmitter |
+| 6 | [V1](../INSTALL.md#check-after-the-setup) | Exact versions and verification before restart |
+| 7 | Guide steps 5–6 and [edit notes](../INSTALL.md#restart-and-edit) | Four checks after each restart and immediately after the change |
+| 8 | [Practice and disconnected checks](../PRACTICE.md) | Record P1–P10 and D1–D4 separately |
+| 9 | [Reporting](../REPORT.md) and [recovery](../INSTALL.md#how-to-get-the-computer-back) | Preserve sanitized results off the machine and complete R1 |
 
 ## The version
 
-Both commits belong together. A result with another commit is not a result of this kit.
-
 | Name in the guide | Commit |
 | --- | --- |
-| INSTALLER | `2886adfae386644e652febaeff495ee874e6d628` |
-| INDEX | `0b5a6348b8a222d79f0293900a6a9faf6b9d523f` |
+| INSTALLER | `f25da190e5c0b15fe6b62d602e18bcde226bed3a` |
+| INDEX | `e146bd37f28bb08ca4d5fd28c594c38c9fde130a` |
 
-In the guide, put these two commits in place of INSTALLER and INDEX. There is one way to install: the
-[PR1 text](../../../PR1.md#install-pr1). **There are no update steps.** Candidate 10 can join two versions and report
-success ([mARScom-station#170](https://github.com/Alex-Pennington/mARScom-station/issues/170)). To use another version,
-restore the computer first.
+Use these together with the [PR1 installation instructions](../../../PR1.md#install-pr1). Keep the release folder in place. Only a first installation is in scope. A computer with an existing installation is ineligible.
 
-## What is known and not known
+## Evidence and limits
 
-- [Support matrix](../CONTRACT.md#claims): allowed, not verified and excluded claims, each with its evidence.
-- [Known limits](../../pr1/04-limits.md) and [results of the station test](../../pr1/02-proofs.md).
-- Not shown by any result: a new operator without help, a real computer, Ubuntu 24.04, use with the cable out, and a
-  duplicate name or address in the address book file on a station.
-- The download size, the disk space in the end and the time on a real computer are not measured. Our run on a virtual
-  computer took 21 minutes with an earlier build of candidate 10.
-- There is no confirmed private way to return a report yet. An evaluator cannot start before it exists.
+[Bench results](../../pr1/02-proofs.md) and the [evidence register](../../pr1/07-evidence.md) describe the tested builds. The earlier virtual rehearsal cannot prove an unaided physical installation or disconnected behavior for this kit. [Address data](../ADDRESSES.md) is reading only. Never load an upstream roster.
+
+Alex still decides the licence of the papers, the private route for reports and who answers them. No contact or distribution is authorized.
 
 ## Check this folder
 
-All papers open without the internet. A link with the mark **(internet)** needs it, and no step depends on such a link.
-The installation itself needs the internet. In a terminal in this folder:
+In a terminal in the extracted folder, run the following command.
 
 ```sh
 sha256sum -c SHA256SUMS
 ```
 
-Each line must end with `OK`. The list of files with their sizes, sources and checksums is in
-[MANIFEST.txt](MANIFEST.txt).
+Every line must end with OK. Compare the kit ID and sources with [MANIFEST.txt](MANIFEST.txt). These documents open locally. Links marked **(internet)** leave the kit. Installation requires internet access.
 
-For reviewers: [sources, downloads and licences](SOURCES.md) · [changes](CHANGES.md) · [build this kit again](REBUILD.md)
+[Sources and licences](SOURCES.md) · [Changes](CHANGES.md) · [Rebuild](REBUILD.md)
