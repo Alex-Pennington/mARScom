@@ -37,8 +37,17 @@ Your invitation gives two commits: INSTALLER and INDEX. Both have 40 characters.
 
 ## 2. Get the installer
 
-Install Git. Open a terminal as your normal user, and run these lines. Put your two commits in place of INSTALLER and
-INDEX.
+Open a terminal with Ctrl+Alt+T. Run `git --version`. If the computer says that Git is missing, install it. Only this step
+uses `sudo`, and the computer can ask for your password:
+
+```sh
+sudo apt update
+sudo apt install git
+git --version
+```
+
+When `git --version` prints a version, run these lines as your normal user, without `sudo`. Put your two commits in place
+of INSTALLER and INDEX.
 
 ```sh
 git clone https://github.com/Alex-Pennington/mARScom-station.git
@@ -60,14 +69,16 @@ installation is complete, go to the folder again and give the `export` line agai
 scripts/install.sh --guided
 ```
 
-Do not use sudo with this command.
+Do not use sudo with this command. If you started it already from [PR1.md](../../PR1.md#install-pr1) and see **Select the
+display**, do not run it again. Continue with item 1.
 
 1. **Select the display.** Select **Local browser**.
 2. **Select the equipment to check.** Select **No transmitter**.
 3. The installer checks the computer. If it refuses, write down the reason and stop.
 4. It asks to install the station programs and the startup check. Type `Y`. Type your password only when the computer
    asks for it. Do not write it in the report.
-5. Wait for stages 0 to 10. If a stage fails, write down the stage, the name of the failed check and the time. Mark the
+5. Wait for stages 0 to 10. Stage 2 (packages) and stage 4 (message core) can take long and show no new text. That is not
+   a fault: do not stop the installer. If a stage fails, write down the stage, the name of the failed check and the time. Mark the
    installation **FAIL** and the later steps **NOT RUN**. Stop there, also when the installer offers to try again.
 
 ## 4. Enter the station details
