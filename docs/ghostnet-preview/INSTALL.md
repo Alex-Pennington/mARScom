@@ -2,8 +2,8 @@
 
 **Draft for review · 31 December 2026 · Internal · Not for evaluators yet · [mARScom#133](https://github.com/Alex-Pennington/mARScom/issues/133)**
 
-The installation text of PR1 is in [PR1.md, "Install PR1"](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/PR1.md#install-pr1)
-and in steps 2 and 3 of the [PR1 guide](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/05-guide.md).
+The installation text of PR1 is in [PR1.md, "Install PR1"](https://github.com/Alex-Pennington/mARScom/blob/f88196a4cbf2d46ccc940b7e2fc1977c7a40dba4/PR1.md#install-pr1)
+and in steps 2 and 3 of the [PR1 guide](https://github.com/Alex-Pennington/mARScom/blob/f88196a4cbf2d46ccc940b7e2fc1977c7a40dba4/docs/pr1/05-guide.md).
 This page copies none of it. It says why the two commits must be given, what to check before and after, what the
 installer changes, and how the evaluator gets the computer back.
 
@@ -31,7 +31,7 @@ run with **No transmitter** and the tested version. A walk by a person on a real
 ## Check before the installer starts
 
 The PR1 guide has both lines already: `git rev-parse HEAD` and `printenv MARSCOM_INDEX_REF`. Both must be the two
-commits of [the version table in PR1.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/PR1.md#install-pr1). One more check, which changes nothing, can go before the real run:
+commits of [the version table in PR1.md](https://github.com/Alex-Pennington/mARScom/blob/f88196a4cbf2d46ccc940b7e2fc1977c7a40dba4/PR1.md#install-pr1). One more check, which changes nothing, can go before the real run:
 
 ```sh
 scripts/install.sh --guided --dry-run --screen none
