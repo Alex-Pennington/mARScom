@@ -20,6 +20,7 @@ the state of PR1.
 | [Alpha test guide](05-guide.md) | The steps |
 | [Report form](06-report.txt) | The result |
 | [Evidence and open decisions](07-evidence.md) | For reviewers: sources, and what is not proved |
+| [Update from candidate 10](08-update.md) | Only for a computer that has candidate 10. Not a part of the test |
 
 ## Before a tester gets them
 
