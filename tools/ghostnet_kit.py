@@ -259,7 +259,7 @@ def check(folder, config):
             for m in re.finditer(r"\b[Cc]andidates? [1-9]\b|\bC[1-9]\b|\bc[1-9]-draft", text):
                 bad.append(f"{name}: an older version: {m[0]}")
         for m in re.finditer(r"\bgit(?: +-C +\S+)? +(?:checkout|switch) +(\S+)|MARSCOM_INDEX_REF=([^\s,;)]*)", text):
-            if (m[1] or m[2]) not in ((installer, "INSTALLER", "SUPPLEMENT") if m[1] else (index, "INDEX")):
+            if (m[1] or m[2]) not in ((installer, "INSTALLER", "SUPPLEMENT") if m[1] else (index, "INDEX", "...")):
                 bad.append(f"{name}: a command takes another version: {m[0]}")
         for what, pattern in PRIVATE.items():
             for m in re.finditer(pattern, text):
