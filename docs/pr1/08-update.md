@@ -28,7 +28,7 @@ git rev-parse HEAD; printenv MARSCOM_INDEX_REF
 
 ## 2. Compare the two numbers
 
-**Do this before you start the installer.** The last line prints two numbers:
+**Do this before you start the installer.** The last command prints two numbers, one below the other:
 
 1. The first must be `f25da190e5c0b15fe6b62d602e18bcde226bed3a`.
 2. The second must be `e146bd37f28bb08ca4d5fd28c594c38c9fde130a`.
