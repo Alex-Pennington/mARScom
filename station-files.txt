@@ -730,6 +730,12 @@ web src/App.tsx apps/gale-web/src/App.tsx
 web src/classic-removed.test.tsx apps/gale-web/src/classic-removed.test.tsx
 web src/confirm/controller.ts apps/gale-web/src/confirm/controller.ts
 web src/core/connect.ts apps/gale-web/src/core/connect.ts
+web src/core/stub-roundtrip.ts apps/gale-web/src/core/stub-roundtrip.ts
+web src/core/stub.test.ts apps/gale-web/src/core/stub.test.ts
+web src/core/yes.test.ts apps/gale-web/src/core/yes.test.ts
+web src/screens/DevConfirm.tsx apps/gale-web/src/screens/DevConfirm.tsx
+web src/screens/msg/acts.test.ts apps/gale-web/src/screens/msg/acts.test.ts
+web src/screens/msg/acts.ts apps/gale-web/src/screens/msg/acts.ts
 web src/core/core-api.gen.ts apps/gale-web/src/core/core-api.gen.ts
 web src/core/core-api.json apps/gale-web/src/core/core-api.json
 web src/core/core-api.test.ts apps/gale-web/src/core/core-api.test.ts
@@ -938,6 +944,7 @@ station integration/tools/health_sample.py integration/tools/health_sample.py
 station tests/test_station_values.py tests/test_station_values.py
 station tests/test_install_idle_cpu.py tests/test_install_idle_cpu.py
 station tests/test_install_gaps.py tests/test_install_gaps.py
+station tests/test_install_progress.py tests/test_install_progress.py
 station tests/test_install_download.py tests/test_install_download.py
 station tests/test_fresh_records.py tests/test_fresh_records.py
 station scripts/install_modems.sh scripts/install_modems.sh

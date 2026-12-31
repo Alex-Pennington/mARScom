@@ -1,14 +1,14 @@
 # What the station test showed
 
-**PR1 · Draft page text · Candidate 10 · 30 December 2026**
+**PR1 · Draft page text · Candidate 11 · 31 December 2026**
 
-## Candidate 10 | Two development stations
+## Candidate 11 | Two development stations
 
 Two stations exchanged a message after a restart. The receiving station had the exact text. Both transmitters fed dummy
 loads, which absorb the radio power. This result says nothing about range on the air, or about how easily a new operator
 can install the station.
 
-**Version.** Index [0b5a634](https://github.com/Alex-Pennington/mARScom/tree/0b5a6348b8a222d79f0293900a6a9faf6b9d523f), station assembly `3237e02a`, core `03354875`. The project
+**Version.** Index [e146bd3](https://github.com/Alex-Pennington/mARScom/tree/e146bd37f28bb08ca4d5fd28c594c38c9fde130a), station assembly `f65d8a22`, core `b8e51f32`. The project
 reports the results below. The writer of this page read the version records and the sources. He did not repeat the runs.
 
 | What was checked | Reported result | Limit |
@@ -18,25 +18,26 @@ reports the results below. The writer of this page read the version records and 
 | New setup of both stations | Passed | These setups use approved station files, not the Station Setup that a tester uses |
 | Station run (T6) | All 27 steps passed in one run, at the first try | Payload modes 600S, 75S, 75L and 1200S only. No MELPe voice |
 | First message after a restart | 11 key presses, with the release of radio silence. The other station had the exact text | The count with radio silence already off is not proved |
-| Transmit test of Station Setup | One tone of 5 seconds into the dummy load after Y. None after Enter alone | Nobody looked at the TX light |
-| Clean installation with Station Setup | Passed on a virtual computer with Linux Mint 22.3 and a simulated radio, also after a restart | Not a real computer, not a real radio, and not a new operator |
+| Transmit test of Station Setup | Candidate 11: one tone on a real radio, into the dummy load. The answer "no" to the question about the TX light took the PTT line step back | The record does not say if a person looked at the TX light |
+| Clean installation with Station Setup | Passed on a virtual computer with Linux Mint 22.3 and a simulated radio | Made on the join before the last one. After it, only tests, a checksum and links changed. Not a real computer, not a real radio, and not a new operator |
+| Update from candidate 10 | Passed on a virtual computer, on the same join. The values, the contacts, the settings and a waiting message stayed | Not part of the test of a new operator |
 
 [Results and exclusions](https://github.com/Alex-Pennington/mARScom/blob/main/ROADMAP.md#step-2-complete-the-open-conditions) ·
-[Software and build report](https://github.com/Alex-Pennington/mARScom/pull/124)
+[Software and build report](https://github.com/Alex-Pennington/mARScom/pull/154)
 
 ## Received text and checked text are different
 
 The inbox can show a text before its content check ends. The check then says how many bytes it verified. Bytes that are
 not verified are not known errors, and they are not proved correct. Write down the text and the check result separately.
-One known fault can count a wrong byte as verified: see [known limits](04-limits.md).
+A known fault can show a wrong text as verified: see [known limits](04-limits.md).
 
 ## Not in this test
 
 MELPe voice, the payload modes other than the four above, a first message with radio silence already off, a complete
-Station Setup on a computer with a real radio, a radio with separate adapters for control and PTT, the 29 radio models
-that are new in candidate 10, Ubuntu 24.04, and an installation with a station monitor.
+Station Setup on a computer with a real radio, a radio with separate adapters for control and PTT, 34 of the radio
+models, Ubuntu 24.04, and an installation with a station monitor.
 
 ## Earlier versions
 
-A result belongs to one version. The results of candidates 4 to 9, with their failures, are in the roadmap. A pass of a
-mode in an earlier version does not add that mode to candidate 10.
+A result belongs to one version. The results of candidates 4 to 10, with their failures, are in the roadmap. A pass of a
+mode in an earlier version does not add that mode to candidate 11.
