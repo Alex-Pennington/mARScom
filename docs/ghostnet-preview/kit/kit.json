@@ -1,0 +1,29 @@
+{
+  "kit_id": "ghostnet-preview-c10-draft-1",
+  "pr1_commit": "b526fc0ad4e465770460d1c78636830fcc2359c3",
+  "index_commit": "0b5a6348b8a222d79f0293900a6a9faf6b9d523f",
+  "installer_commit": "2886adfae386644e652febaeff495ee874e6d628",
+  "pages": [
+    ["kit", "docs/ghostnet-preview/kit/START.md", "index.html"],
+    ["pr1", "PR1.md", "pr1-version.html"],
+    ["pr1", "docs/pr1/README.md", "pr1-papers.html"],
+    ["pr1", "docs/pr1/01-brief.md", "pr1-01-brief.html"],
+    ["pr1", "docs/pr1/02-proofs.md", "pr1-02-proofs.html"],
+    ["pr1", "docs/pr1/03-support.md", "pr1-03-support.html"],
+    ["pr1", "docs/pr1/04-limits.md", "pr1-04-limits.html"],
+    ["pr1", "docs/pr1/05-guide.md", "pr1-05-guide.html"],
+    ["pr1", "docs/pr1/06-report.txt", "pr1-06-report.txt"],
+    ["pr1", "docs/pr1/07-evidence.md", "pr1-07-evidence.html"],
+    ["kit", "docs/ghostnet-preview/CONTRACT.md", "contract.html"],
+    ["kit", "docs/ghostnet-preview/INSTALL.md", "install-and-recovery.html"],
+    ["kit", "docs/ghostnet-preview/ADDRESSES.md", "addresses.html"],
+    ["kit", "docs/ghostnet-preview/PRACTICE.md", "practice.html"],
+    ["kit", "docs/ghostnet-preview/REPORT-ROWS.txt", "report-rows.txt"],
+    ["kit", "docs/ghostnet-preview/kit/SOURCES.md", "sources.html"],
+    ["kit", "docs/ghostnet-preview/kit/CHANGES.md", "changes.html"],
+    ["kit", "docs/ghostnet-preview/kit/REBUILD.md", "rebuild.html"]
+  ],
+  "moving_links_allowed": {
+    "https://github.com/Alex-Pennington/mARScom/blob/main/ROADMAP.md#step-2-complete-the-open-conditions": "In the PR1 papers 02 and 07. PR1 is not changed by this kit"
+  }
+}
