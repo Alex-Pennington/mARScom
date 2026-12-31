@@ -18,7 +18,7 @@ run with **No transmitter** and the tested version. A walk by a person on a real
 
 ## Why two commits
 
-- The folder `mARScom-station` that the evaluator clones is the installer. `git checkout` fixes its commit.
+- The folder `mARScom-station` that the evaluator clones is the installer. The checkout command in the guide sets its commit.
 - The installer then fetches the index. On a first run without `MARSCOM_INDEX_REF` it takes `main`
   (install.sh lines 52 and 696 to 697). `main` can hold a candidate that did not pass its tests. With the variable,
   it takes the pins of that index commit.
