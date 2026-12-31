@@ -23,7 +23,7 @@ index commit. The assembled station and core are made on the computer. Their com
 | Claim | Source | How to use it |
 | --- | --- | --- |
 | Two equal assemblies, core suite 83 of 83, clean installation and update in a virtual computer, T0 and T1 passed | [Index PR 154](https://github.com/Alex-Pennington/mARScom/pull/154) | Software results. The PR is older than T6 |
-| New setups, T6 with 27 of 27 steps, first message with 11 keys | [Roadmap, step 2](https://github.com/Alex-Pennington/mARScom/blob/main/ROADMAP.md#step-2-complete-the-open-conditions) | Dummy loads only. The tone of Station Setup on a real radio is a result of candidate 10 |
+| New setups, T6 with 27 of 27 steps, first message with 11 keys, tone of Station Setup | [Roadmap, step 2](https://github.com/Alex-Pennington/mARScom/blob/main/ROADMAP.md#step-2-complete-the-open-conditions) | Dummy loads only. The record does not say if a person looked at the TX light |
 | A worker used only the printed text and the setup document, with `MARSCOM_INDEX_REF`: 21 questions, 102 keys, 21 minutes | [Index 111, acceptance run](https://github.com/Alex-Pennington/mARScom/issues/111) | An earlier join of candidate 10 and a virtual computer. It found nine faults, F1 to F9. The integration lead reports that candidate 10 has the corrections, and candidate 11 has them too. The issue is still open. A program made the run, not a new operator |
 | Requirements | [Install or edit a station](https://github.com/Alex-Pennington/mARScom-station/blob/f25da190e5c0b15fe6b62d602e18bcde226bed3a/docs/operator-setup.md) and [install.sh](https://github.com/Alex-Pennington/mARScom-station/blob/f25da190e5c0b15fe6b62d602e18bcde226bed3a/scripts/install.sh) | |
 | Words on the screen in the guide | [station_setup.py](https://github.com/Alex-Pennington/mARScom-station/blob/f25da190e5c0b15fe6b62d602e18bcde226bed3a/scripts/station_setup.py) and [guided_setup.py](https://github.com/Alex-Pennington/mARScom-station/blob/f25da190e5c0b15fe6b62d602e18bcde226bed3a/scripts/guided_setup.py) | Read in the source, and compared again by a second reader. No person has walked this guide on a computer yet |
@@ -39,7 +39,8 @@ no gate runs that set. The passes do not prove that each screen works.
 ## Decisions of Alex that these papers follow
 
 - Slow computers are not simulated. Testers find on real computers what conforms (30 December 2026).
-- The 29 untested radio models are offered to alpha testers, with the mark (30 December 2026). In the setup, four of
+- The untested radio models are offered to alpha testers, with the mark (30 December 2026).
+  The number then was 29 new models. With the older ones, 34 models are not tested. In the setup, four of
   the models that can transmit carry the mark. The others are listed as not supported to transmit, without it.
 - The practice mode only checks a message and does not send it (30 December 2026).
 

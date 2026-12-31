@@ -32,9 +32,9 @@ These lines are **not** permission to connect a radio in this test.
 
 | Equipment | What is known |
 | --- | --- |
-| Yaesu FT-897D by USB, Mint 22.3 | Development station Gangleri. The station run used this radio, into a dummy load. The tone of Station Setup used it with candidate 10 |
+| Yaesu FT-897D by USB, Mint 22.3 | Development station Gangleri. The station run and the tone of Station Setup used this radio, into a dummy load |
 | Yaesu FT-857D with a Raspberry Pi radio head, Mint 22.3 | Development station Har. The station run used it, into a dummy load. A direct USB connection of this model is not tested |
-| 29 more models of Yaesu, Icom, Kenwood and Elecraft | Nobody tested them on a real radio. The setup can transmit only with the FT-817, FT-857, FT-857D, FT-897 and FT-897D, and it marks the first four "not tested on a real radio". It lists all other models under "These radios are not supported to transmit", without that mark, and refuses them as the transmitter |
+| 34 more models of Yaesu, Icom, Kenwood and Elecraft | Nobody tested them on a real radio. The setup can transmit only with the FT-817, FT-857, FT-857D, FT-897 and FT-897D, and it marks the first four "not tested on a real radio". It lists all other models under "These radios are not supported to transmit", without that mark, and refuses them as the transmitter |
 | Icom IC-PCR2500 | Receiver. Its file has the mark "tested" |
 | SDRplay receivers | They need the vendor's Linux API 3.15.2 and its licence. The project cannot distribute that file |
 | Raspberry Pi | A radio head only. The installer does not run on it |

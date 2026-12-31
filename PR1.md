@@ -58,7 +58,7 @@ scripts/install.sh --guided
 - When the screen shows "Select the display", the installer runs. Continue with step 3 of the [guide](docs/pr1/05-guide.md), item 1, and do not start the installer again.
 - The questions of the setup are in [Install or edit a station](https://github.com/Alex-Pennington/mARScom-station/blob/f25da190e5c0b15fe6b62d602e18bcde226bed3a/docs/operator-setup.md).
 
-Not tested in candidate 11: Ubuntu 24.04, an installation with a station monitor, a complete Station Setup on a computer with a real radio, and 29 of the radio models.
+Not tested in candidate 11: Ubuntu 24.04, an installation with a station monitor, a complete Station Setup on a computer with a real radio, and 34 of the radio models.
 
 This text is for a first installation. An update of a computer that has candidate 10 needs its own steps. They are not in these papers yet.
 
@@ -77,7 +77,7 @@ This text is for a first installation. An update of a computer that has candidat
 - [x] Candidate 9 passed its tests and is merged into `main` (2026-12-30).
 - [x] The installer work is reviewed and is in candidate 10 (#111, parts 2 to 6, and mARScom-station #161).
 - [x] The guide cards are in candidate 10 (mARScom-apps #61).
-- [x] The tutorials are merged (mARScom-tutorials #6). Their pins and the cards START, GW-STEPS and TRAINING are those of candidate 10. Later corrections of the cards are not in candidate 11.
+- [x] The tutorials are merged (mARScom-tutorials #6). Their pins and the cards START, GW-STEPS and TRAINING are those of candidate 10. Candidate 11 has the corrected cards EMCON and MSG-SENDING. The corrections of mARScom-apps #67 are not in it.
 - [x] The lessons are compared with candidate 10 (mARScom-tutorials #7, a draft, not merged).
 - [x] Candidate 10 passed T0, T1, the new setups and T6 on the two stations (2026-12-30).
 - [x] Candidate 11 passed the same tests (2026-12-31), and this branch has it.

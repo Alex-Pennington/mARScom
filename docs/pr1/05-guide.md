@@ -74,10 +74,10 @@ display**, do not run it again. Continue with item 1.
 
 1. **Select the display.** Select **Local browser**.
 2. **Select the equipment to check.** Select **No transmitter**.
-3. The installer checks the computer and the two commits. If it refuses, write down the reason. Look in the
-   [known limits](04-limits.md) and stop if the reason is not there.
+3. The installer checks the computer. If it refuses, write down the reason and stop.
 4. It asks to install the station programs and the startup check. Type `Y`. Type your password only when the computer
-   asks for it. Do not write it in the report.
+   asks for it. Do not write it in the report. After the `Y` the installer compares the two commits. If it says
+   **REFUSED**, see the [known limits](04-limits.md).
 5. Wait for stages 0 to 10. Stage 2 (packages) and stage 4 (message core) can take long, on a slow computer hours.
    From time to time the screen shows **The installer still works**. Do not stop the installer, and do not close the
    window. Stay near the computer: it can ask for your password again during the installation, and then it waits for you.
@@ -113,14 +113,15 @@ Then run these lines in a terminal, one at a time. They change nothing and send 
 
 ```sh
 ~/.local/bin/marscom-setup --check
+~/.local/bin/appliance-cli api setup_status
 ~/.local/bin/appliance-cli api identity_get service=amateur
 ~/.local/bin/appliance-cli api book_list
 ```
 
 The first command can show the result of the check at the last start, and then **Check now:**. The line after that must
 say **Station services are running. Checked values agree. Radio silence (EMCON) is on.** Read it to its end. The check
-compares the station with your saved setup, also the node addresses. The next two commands show your address and the contacts of the
-station. `amateur` is the internal name of ARS.
+compares the station with your saved setup, also the node addresses. The other commands show the station call, your address and the
+contacts of the station. `amateur` is the internal name of ARS.
 
 | Check | After the first restart | After the change, and again after the second restart |
 | --- | --- | --- |
@@ -138,7 +139,8 @@ If a line fails, write **BLOCKED** for that check.
 2. Select **ARS: your address**. Change it to `TESTZ`.
 3. Select **ARS: node addresses of the other stations**, then **Remove a station**. Remove `TESTB`. Then
    press Enter one more time to go back to **YOUR VALUES**.
-4. Select **Address book**, then **Remove a station**. Remove `FAR`. Keep `NEXT`.
+4. Select **Address book**, then **Remove a station**. Remove `FAR`. Keep `NEXT`. Then press
+   Enter one more time to go back to **YOUR VALUES**.
 5. Press Enter to finish. Select **Install**. The review must list the new address, the removal of `FAR` and the
    removal of the installed ARS list of node addresses. Write down what it lists. Then type `Y`. The computer can ask
    for your password.

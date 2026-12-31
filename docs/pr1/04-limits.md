@@ -17,7 +17,7 @@ warning, without private data.
 | A contact with 2 characters, or only digits, is accepted, but a message to it is refused later | Known. Use the contacts of the guide. [Apps 59](https://github.com/Alex-Pennington/mARScom-apps/issues/59) |
 | SETTINGS accepts a call, and then the station refuses it | The screen has an older rule than the station. [Web 54](https://github.com/Alex-Pennington/mARScom-web/issues/54) |
 | You want to install a later version over this one | Do not do it in this test. An update needs its own steps |
-| The installer says **REFUSED: This folder and the version list are not of the same version** | One of the two commits is wrong or missing. Nothing was changed. Compare both with your invitation. Correct the line, write it down as a hint, and start again |
+| The installer says **REFUSED: This folder and the version list are not of the same version** | One of the two commits is wrong or missing. **Do not type the commands that the screen shows.** Compare both commits with your invitation. Give the correct `git checkout` and `export` lines, write this down as a hint, and start again |
 | The window of Station Setup from the desktop menu closes by itself at the end | Known. Do the checks of the guide to see the result. [Station 175](https://github.com/Alex-Pennington/mARScom-station/issues/175) |
 | The top line of the station screen says "health warn, 1 problem(s)" | Open the health screen and write down its text. With less than 10 GB free it says that recording pauses. That does not stop this test |
 | The Received box says that the station controller is not answering, soon after a start | Known without a radio. Write it down and continue |
