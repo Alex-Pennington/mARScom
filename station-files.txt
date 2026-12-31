@@ -944,6 +944,7 @@ station integration/tools/health_sample.py integration/tools/health_sample.py
 station tests/test_station_values.py tests/test_station_values.py
 station tests/test_install_idle_cpu.py tests/test_install_idle_cpu.py
 station tests/test_install_gaps.py tests/test_install_gaps.py
+station tests/test_install_progress.py tests/test_install_progress.py
 station tests/test_install_download.py tests/test_install_download.py
 station tests/test_fresh_records.py tests/test_fresh_records.py
 station scripts/install_modems.sh scripts/install_modems.sh
