@@ -57,4 +57,6 @@ Save sanitized results first. Use the agreed restoration process and verify that
 
 ## Evidence
 
-[Automated install rehearsal](https://github.com/Alex-Pennington/mARScom/issues/137) used the previous candidate. It found a silent mismatch when the export was omitted. C11 adds a [version check](https://github.com/Alex-Pennington/mARScom-station/blob/f25da190e5c0b15fe6b62d602e18bcde226bed3a/scripts/install.sh#L516-L567). These instructions have not been walked by a person on a physical computer.
+The [C11 clean installation](https://github.com/Alex-Pennington/mARScom/issues/137#issuecomment-8262504423) passed on a virtual Mint 22.3 computer without a radio. A program entered the steps. This result covers the final installer and index, through restart and verification.
+
+The [earlier rehearsal](https://github.com/Alex-Pennington/mARScom/issues/137#issuecomment-8260258883) found a silent mismatch when the export was omitted. C11 adds a [version check](https://github.com/Alex-Pennington/mARScom-station/blob/f25da190e5c0b15fe6b62d602e18bcde226bed3a/scripts/install.sh#L516-L567). These instructions have not been walked by a person on a physical computer.

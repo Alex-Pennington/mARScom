@@ -22,7 +22,7 @@ Each guide step must agree with the running station before and after both restar
 | Topic | What the evidence supports | Limit |
 | --- | --- | --- |
 | Assembly and station tests | C11 passed the two-station run and exact first message after restart on dummy loads. See [proofs](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/02-proofs.md) | Those stations used prepared files. This says nothing about an independent installation or range |
-| Installation | A related C11 integration passed on a Mint virtual computer with a simulated radio | The final clean no-radio guide has no human walkthrough. A slow computer may stop in the tests |
+| Installation | A program completed a [clean C11 installation](https://github.com/Alex-Pennington/mARScom/issues/137#issuecomment-8262504423) on virtual Mint 22.3 without a radio. Both final commits matched and the checks passed after restart | The final clean no-radio guide has no human walkthrough. A slow computer may stop in the tests |
 | Local practice | The design checks a composition and refuses to queue it for the air | The automated [earlier rehearsal](https://github.com/Alex-Pennington/mARScom/issues/138) is historical. Repeat on C11 before claiming an observed result |
 | Network disconnected | D1–D4 ask about the local screen, help, practice, restart and checks | Installation requires connectivity. No claim of offline installation, zero outside requests or long-term clock accuracy |
 | Address data | [Address note](ADDRESSES.md) separates a contact from a channel | No native GhostNet import, working link or verified interoperability is claimed |
