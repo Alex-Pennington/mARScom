@@ -186,12 +186,21 @@ class Reader(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        self.block(tag)
         if "id" in a:
             self.ids.add(a["id"])
         if tag == "a":
             self.links.append(a.get("href", ""))
         elif tag in ("script", "link", "img", "iframe", "object", "embed", "form", "base") or "src" in a:
             self.loads.append(tag)
+
+    def handle_endtag(self, tag):
+        self.block(tag)
+
+    def block(self, tag):
+        """Text of two blocks or two cells is not one word."""
+        if tag not in ("a", "code", "strong", "span"):
+            self.text.append("\n")
 
     def handle_data(self, data):
         self.text.append(data)
