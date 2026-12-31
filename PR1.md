@@ -41,10 +41,18 @@ git clone https://github.com/Alex-Pennington/mARScom-station.git
 cd mARScom-station
 git checkout f25da190e5c0b15fe6b62d602e18bcde226bed3a
 export MARSCOM_INDEX_REF=e146bd37f28bb08ca4d5fd28c594c38c9fde130a
+git rev-parse HEAD
+printenv MARSCOM_INDEX_REF
+```
+
+The last two lines show the two commits. Compare them with the list above. If one is different or missing, stop. If both
+are correct, start the installer:
+
+```sh
 scripts/install.sh --guided
 ```
 
-- The line with `MARSCOM_INDEX_REF` is necessary at the first installation. Without it, the installer takes the newest state of `main`, which is not PR1.
+- The line with `MARSCOM_INDEX_REF` is necessary at the first installation. Without it, the installer takes the newest state of `main`, which is not PR1. The installer of candidate 11 stops when the two versions do not agree.
 - If the installation stops and you open a new terminal, go to the same folder and give the `export` line again.
 - Keep the folder `mARScom-station` in place. The station uses it.
 - When the screen shows "Select the display", the installer runs. Continue with step 3 of the [guide](docs/pr1/05-guide.md), item 1, and do not start the installer again.

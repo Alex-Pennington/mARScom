@@ -136,13 +136,16 @@ If a line fails, write **BLOCKED** for that check.
 
 1. Open **mARScom Station Setup** from the desktop menu. The list **YOUR VALUES** opens.
 2. Select **ARS: your address**. Change it to `TESTZ`.
-3. Select **ARS: node addresses of the other stations**, then **Remove a station**. Remove `TESTB`.
+3. Select **ARS: node addresses of the other stations**, then **Remove a station**. Remove `TESTB`. Then
+   press Enter one more time to go back to **YOUR VALUES**.
 4. Select **Address book**, then **Remove a station**. Remove `FAR`. Keep `NEXT`.
 5. Press Enter to finish. Select **Install**. The review must list the new address, the removal of `FAR` and the
    removal of the installed ARS list of node addresses. Write down what it lists. Then type `Y`. The computer can ask
    for your password.
-6. Do the checks of step 5 now, before the restart. Write down the results.
-7. Restart the computer. Do the checks again.
+6. The window of the setup can close by itself at the end, before you can read the result. That is a known fault. The
+   checks show the result.
+7. Do the checks of step 5 now, before the restart. Write down the results.
+8. Restart the computer. Do the checks again.
 
 If a removed value comes back, or a kept value is gone, write it down as FAIL. Do not repair it.
 
