@@ -34,7 +34,7 @@ One known fault can count a wrong byte as verified: see [known limits](04-limits
 
 MELPe voice, the payload modes other than the four above, a first message with radio silence already off, a complete
 Station Setup on a computer with a real radio, a radio with separate adapters for control and PTT, the 29 radio models
-with the mark "not tested on a real radio", Ubuntu 24.04, and an installation with a station monitor.
+that are new in candidate 10, Ubuntu 24.04, and an installation with a station monitor.
 
 ## Earlier versions
 

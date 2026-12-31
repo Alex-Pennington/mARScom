@@ -50,7 +50,7 @@ scripts/install.sh --guided
 - When the screen shows "Select the display", the installer runs. Continue with step 3 of the [guide](docs/pr1/05-guide.md), item 1, and do not start the installer again.
 - The questions of the setup are in [Install or edit a station](https://github.com/Alex-Pennington/mARScom-station/blob/2886adfae386644e652febaeff495ee874e6d628/docs/operator-setup.md).
 
-Not tested in candidate 10: Ubuntu 24.04, an installation with a station monitor, a complete Station Setup on a computer with a real radio, and the 29 radio models that have the mark "not tested on a real radio".
+Not tested in candidate 10: Ubuntu 24.04, an installation with a station monitor, a complete Station Setup on a computer with a real radio, and the 29 radio models that are new in it.
 
 ## Life cycle
 

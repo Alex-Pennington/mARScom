@@ -19,6 +19,7 @@ warning, without private data.
 | A contact with 2 characters, or only digits, is accepted, but a message to it is refused later | Known. Use the contacts of the guide. [Apps 59](https://github.com/Alex-Pennington/mARScom-apps/issues/59) |
 | You replace the address of a contact, and the old address keeps its line in the list of node addresses | Known. Write it down. Do not repair it by hand. [Station 165](https://github.com/Alex-Pennington/mARScom-station/issues/165) |
 | SETTINGS accepts a call, and then the station refuses it | The screen has an older rule than the station. [Web 54](https://github.com/Alex-Pennington/mARScom-web/issues/54) |
+| You want to install a later version over this one | Do not do it in this test. Without the line `export MARSCOM_INDEX_REF=...` of the new version, an update joins files of two versions and still reports success. [Station 170](https://github.com/Alex-Pennington/mARScom-station/issues/170) |
 | A practice message is checked and not sent | This is by design. The practice mode only checks a message |
 
 ## Why this test excludes transmission
