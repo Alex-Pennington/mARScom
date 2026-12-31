@@ -62,7 +62,7 @@ hold here too, and they stop the whole test. Do not change a station value here.
 | Step | Do this | Expected, not measured | Write down |
 | --- | --- | --- | --- |
 | D1 | Open the station screen. Press F1 | Both open: they come from this computer | Does the screen open? Does the help open? |
-| D2 | Do P2 to P6 again. Then turn practice traffic off: F8, `t`, `t`, `y` | As the first time | The first step that is different from the first time |
+| D2 | Press F10 for the start screen. Do P2 to P6 again. Then turn practice traffic off: F8, `t`, `t`, `y` | As the first time | The first step that is different from the first time |
 | D3 | Restart the computer. Sign in and open the screen | The station starts. Radio silence **on** | Does the station start? Is radio silence on? |
 | D4 | Run the three check commands of step 5 of the PR1 guide | The values of P10 | The complete result of the first command |
 
@@ -70,7 +70,7 @@ hold here too, and they stop the whole test. Do not change a station value here.
 
 The form is the [PR1 report form](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/06-report.txt). It
 has the build, the two commits, the system, the computer, the times, the help and the first failed step already.
-The rows for P1 to P10, for D1 to D4 and for the restoration are in [REPORT-ROWS.txt](REPORT-ROWS.txt). Fill in both
+The rows for the version check (V1), for P1 to P10, for D1 to D4 and for the restoration are in [REPORT-ROWS.txt](REPORT-ROWS.txt). Fill in both
 files under the same test ID. The privacy rules of the PR1 form hold for these rows too.
 
 ## Before any evaluator gets this
