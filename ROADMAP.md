@@ -41,7 +41,8 @@ New in candidate 11:
 - A resend and a round trip ask with a question that the core holds. A yes to an old question sends nothing
   (mARScom-apps #58).
 - The PTT line has one place, in Station Setup. A "no" to the question about the TX light takes the PTT line step back,
-  and the station does not send until the test is good (mARScom-station #164).
+  and the station does not send until the test is good (mARScom-station #164). After T6 this was
+  proved on the radio of Gangleri: one tone, then "no", and the step was gone. The step was then made again.
 - The installer shows that it still works (mARScom-station #169). It stops before any change when the station folder and
   the version list are of two versions (mARScom-station #170). `docs/operator-setup.md` there has "Update a station".
 - The guide cards EMCON and MSG-SENDING are correct now: a message that has its y goes out when EMCON is turned off.
@@ -56,9 +57,8 @@ messages. All are corrected. One test did not run, because it needs a checkout o
 before each freeze now (mARScom-harness #52).
 
 Not in this test: MELPe voice (it is not installed), the payload modes other than 600S, 75S, 75L and 1200S, a first
-message on a real station with EMCON released before, the "no" to the TX light question on a real radio, a complete
-Station Setup on a computer with a real radio, a radio with separate adapters for control and PTT, the 29 radio models,
-Ubuntu 24.04, and an installation with a monitor. Open: mARScom-station #165, #171, #172 and #173, mARScom-apps #59, #60,
+message on a real station with EMCON released before, a complete Station Setup on a computer with a real radio, a radio
+with separate adapters for control and PTT, the 29 radio models, Ubuntu 24.04, and an installation with a monitor. Open: mARScom-station #165, #171, #172 and #173, mARScom-apps #59, #60,
 #63 and #68, mARScom-web #50, #54 and #59.
 
 The version before it is candidate 10, 2026-12-30.
