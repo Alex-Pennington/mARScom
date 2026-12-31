@@ -4,6 +4,8 @@
 
 No person has walked this C11 kit on a real computer. Wait for Alex’s decision. This project has no endorsement from GhostNet or S2 Underground. The pages explain an evaluation. They contain no software distribution, station data or USB image.
 
+This preview requires a clean, spare x86-64 Linux Mint 22.3 computer. The PR1 pages also accept Ubuntu 24.04, which is outside this preview.
+
 ## Review order
 
 Read [known limits](../../pr1/04-limits.md) first. Stop for a real station out of radio silence, any send question, a connected radio, a lock warning, a failed stage or a version mismatch. Do not retry a failed stage. Save observations safely, mark unattempted steps NOT RUN and use the prepared recovery plan.
@@ -21,6 +23,8 @@ Read [known limits](../../pr1/04-limits.md) first. Stop for a real station out o
 | 9 | [Reporting](../REPORT.md) and [recovery](../INSTALL.md#how-to-get-the-computer-back) | Preserve sanitized results off the machine and complete R1 |
 
 ## The version
+
+When the PR1 guide asks you to compare commits with an invitation, use this table instead. This kit contains no invitation and gives no permission to start a test.
 
 | Name in the guide | Commit |
 | --- | --- |

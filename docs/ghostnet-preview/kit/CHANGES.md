@@ -1,5 +1,13 @@
 # Changes
 
+## ghostnet-preview-c11-draft-3
+
+- Replaces ghostnet-preview-c11-draft-2. The C11 installer and index are unchanged.
+- Limits this preview to Mint 22.3 and identifies the version table to use in place of an invitation.
+- Pauses before the installer for the dry run and checks for reconnection after sign-in at D3.
+- Uses only test-card calls and addresses in reports. A different result is FAIL. A check that cannot run is BLOCKED.
+- Refreshes PR1 to 31857ea1 for the check results and the partial queue warning. The preview still stops on a live queue change.
+
 ## ghostnet-preview-c11-draft-2
 
 - Replaces ghostnet-preview-c11-draft-1. The C11 installer and index are unchanged.
