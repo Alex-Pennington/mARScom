@@ -30,10 +30,10 @@ P8     OFF row returns and right badge clears                ________________
 P9     OUTBOX has no practice message                     ________________
 P10    Station values as before the exercise              ________________
 
-Network cable out
+External network disconnected
 D1     Screen opens, help opens                           ________________
 D2     Practice check as before                           ________________
-D3     Restart: station starts, radio silence on          ________________
+D3     Restart: still offline, radio silence on           ________________
 D4     All four guide checks agree                           ________________
 
 After the test
@@ -52,5 +52,6 @@ Health or startup notice after removing private details ______________
 P3 sample counts if visible, clock notice _____________________________
 P4 To warning before and after leaving the field ______________________
 D1 Help prompt ignored? _____________________________________________
-Disconnect method and D4 current result ______________________________
+Disconnect method and D3 network status _____________________________
+D4 current result                       ______________________________
 Recovery blocked or failed? Reason ___________________________________

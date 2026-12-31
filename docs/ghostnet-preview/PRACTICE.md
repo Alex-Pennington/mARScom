@@ -31,13 +31,15 @@ The [earlier automated trial](https://github.com/Alex-Pennington/mARScom/issues/
 
 ## With the network disconnected
 
-After P10, disconnect external networking and keep local loopback available. Record how you disconnected. Do not edit station data. Keep the stop rules in force. Record a failed check and skip dependent steps. Reconnect only after the disconnected checks are over.
+After P10, unplug any network cable. For Wi-Fi, have the computer forget any network it could rejoin. Simply turning Wi-Fi off can allow it to reconnect at sign-in. Confirm there is no external connection and keep local loopback available. Record how you disconnected. Do not edit station data. Keep the stop rules in force. Record a failed check and skip dependent steps. Reconnect only after the disconnected checks are over.
 
 | Step | Action | Required observation |
 | --- | --- | --- |
 | D1 | Open the local screen and press F1 | Screen and help open. Ignore any suggestion to show a card to a keymaster. Record the prompt without following it |
 | D2 | Return home with F10. Repeat P2–P6, then leave practice through the exit question in P8 | The same local refusal appears and the badge goes away |
-| D3 | Restart with the network still disconnected. Sign in and open the local screen | Real radio silence remains on |
-| D4 | Run all four PR1 step 5 checks again | Compare with P10 and record the result under Check now |
+| D3 | Restart with the network still disconnected. Sign in, check the network status again and open the local screen | No external connection after sign-in. Real radio silence remains on |
+| D4 | Only if D3 passed, run all four PR1 step 5 checks again | Compare with P10 and record the result under Check now |
+
+If the computer reconnects at D3, mark D3 FAIL and D4 NOT RUN. If you cannot check the connection, mark D3 BLOCKED and D4 NOT RUN. Neither result demonstrates a disconnected restart.
 
 Use the [report instructions](REPORT.md). The earlier test disconnected a virtual link. A person has yet to walk these C11 steps, including a physical disconnect. The exercise cannot establish long-term clock accuracy, zero outside requests or installation without internet.

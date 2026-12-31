@@ -6,7 +6,7 @@ The [PR1 guide](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/05-
 
 ## Check before the installer starts
 
-The [PR1 version page](https://github.com/Alex-Pennington/mARScom/blob/pr1/PR1.md#install-pr1) gives the exact commands for step 2. These two lines of output must match the full values here, in order.
+The [PR1 version page](https://github.com/Alex-Pennington/mARScom/blob/pr1/PR1.md#install-pr1) gives the exact commands for step 2. **Stop after the two lines that show the commits. Do not start the installer on the PR1 version page.** Compare both lines with the full values here, in order. Run the dry run below before step 3.
 
 | Command in the installer folder | Expected output |
 | --- | --- |
