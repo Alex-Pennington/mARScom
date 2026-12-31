@@ -10,9 +10,11 @@ installer changes, and how the evaluator gets the computer back.
 Read in [install.sh](https://github.com/Alex-Pennington/mARScom-station/blob/2886adfae386644e652febaeff495ee874e6d628/scripts/install.sh),
 [install_fresh.sh](https://github.com/Alex-Pennington/mARScom-station/blob/2886adfae386644e652febaeff495ee874e6d628/scripts/install_fresh.sh)
 and [operator-setup.md](https://github.com/Alex-Pennington/mARScom-station/blob/2886adfae386644e652febaeff495ee874e6d628/docs/operator-setup.md)
-at the installer commit of PR1. **Nobody ran the installer for this page.** The sequence was run by the project in a
-virtual computer ([mARScom#131](https://github.com/Alex-Pennington/mARScom/issues/131#issuecomment-8249847389)); a
-walk by a person on a real computer is open.
+at the installer commit of PR1. **Nobody ran the installer for this page.** The project ran
+installations of candidate 10 in a virtual computer, by a program and not by a person: one of an earlier build from the
+printed text, and one of the tested version with a simulated radio
+([mARScom#131](https://github.com/Alex-Pennington/mARScom/issues/131#issuecomment-8249847389)). That record names no
+run with **No transmitter** and the tested version. A walk by a person on a real computer is open.
 
 ## Why two commits
 
@@ -28,8 +30,8 @@ walk by a person on a real computer is open.
 
 ## Check before the installer starts
 
-The PR1 guide has both lines already: `git rev-parse HEAD` and `printenv MARSCOM_INDEX_REF`. Both must be the 40
-characters of the invitation. One more check, which changes nothing, can go before the real run:
+The PR1 guide has both lines already: `git rev-parse HEAD` and `printenv MARSCOM_INDEX_REF`. Both must be the two
+commits of [the version table in PR1.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/PR1.md#install-pr1). One more check, which changes nothing, can go before the real run:
 
 ```sh
 scripts/install.sh --guided --dry-run --screen none
@@ -38,6 +40,10 @@ scripts/install.sh --guided --dry-run --screen none
 The setup document names this form "to check only". If it reports a problem, stop and write it down.
 
 ## Check after the setup
+
+Do this after step 4 of the PR1 guide, **before the first restart**, so that a wrong version does not cost the whole
+test. The last line belongs to step 5 of the guide, after the restart. The result goes into row V1 of
+[REPORT-ROWS.txt](REPORT-ROWS.txt).
 
 | Check | Command | Must show |
 | --- | --- | --- |
@@ -60,10 +66,10 @@ It does not show the version, so the two commit lines are necessary too.
 | System | Linux Mint 22.3 or Ubuntu 24.04, `x86_64`. Each other system is refused before a change | install.sh lines 383 to 386 |
 | Disk | At least 3 GiB free in the home filesystem before the installation. The space in the end is not measured | operator-setup.md; PR1 `03-support.md` |
 | Desktop | Local browser keeps the desktop. The station monitor is Mint only, replaces the desktop at start, and is not part of the preview | operator-setup.md |
-| Downloads | System packages, and the sources of each pinned repository. A download that sends nothing for 60 seconds ends with a message | install.sh lines 60 to 61 |
+| Downloads | System packages, and the sources of each pinned repository. A Git download that sends almost nothing for 60 seconds ends with a message; the package tools have their own limits | install.sh lines 60 to 61 |
 | ModemManager | Masked and stopped. It stays masked also after `--undo-quiet` | install.sh lines 575 to 639 |
 | Time service | chrony is installed, which removes systemd-timesyncd. The installer writes how to undo it into `~/.local/state/marscom-install/undo-time` | install.sh lines 1390 to 1398 |
-| Where it puts things | Programs and sources under `~/.local/share/marscom-install`, its records under `~/.local/state/marscom-install`, commands in `~/.local/bin`, and system services | install.sh lines 65 to 82 |
+| Where it puts things | Programs and sources under `~/.local/share/marscom-install`, its records under `~/.local/state/marscom-install`, commands in `~/.local/bin`, station tables in `/etc/greybeard-ale`, records in `/srv/greybeard-store`, and system services | install.sh lines 65 to 83 and 1186 to 1187 |
 | The installer folder | Must stay in place. The setup editor and the check at each start run from it | operator-setup.md, first lines |
 | Password | `sudo` asks for it. The installer does not run as root | install.sh, head |
 

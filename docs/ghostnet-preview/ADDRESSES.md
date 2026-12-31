@@ -43,19 +43,19 @@ check of the setup, not a run of the station. Nothing was installed.
 
 | Invented entry | Example | Result of the row check |
 | --- | --- | --- |
-| Valid: letters and a digit, 6 characters | `TS1ABC` | Accepted |
+| Valid: letters and a digit, 6 characters | `TEST1A` | Accepted |
 | Valid: 8 letters | `TESTWEST` | Accepted |
-| Valid: with a hyphen | `TS1-ABC` | Accepted by the book. It is not in the form of an ARS address (letters and digits only), so it can have no node address |
-| Lower case | `ts1abc` | Accepted: the check reads it as capitals |
+| Valid: with a hyphen | `TEST-1A` | Accepted by the book. It is not in the form of an ARS address (letters and digits only), so it can have no node address |
+| Lower case | `test1a` | Accepted: the check reads it as capitals |
 | 2 characters | `T1` | Accepted by the check. Known fault: a message to it is refused later ([mARScom-apps#59](https://github.com/Alex-Pennington/mARScom-apps/issues/59)) |
 | Digits only | `12345` | Accepted by the check. The same known fault |
 | Malformed: 1 character | `T` | Refused: "call has 2 to 12 letters, digits or '-'" |
 | Malformed: 13 characters or more | `TESTSTATION13` | Refused, the same text |
-| Malformed: a space or `/` | `TS1 ABC`, `TS1ABC/P` | Refused, the same text |
+| Malformed: a space or `/` | `TEST 1A`, `TEST1A/P` | Refused, the same text |
 | Unsupported: `@` or `?` in the address | `@?@` | Refused as an address. Such signs can go only in the `ale` column |
 | No address, a name only | name `FAR` | Accepted: the name is then the address |
-| Duplicate: one name in two rows | `FAR` and `far` | The row check accepts each row. **A file with both rows: not tested.** The setup code says that the second row stops the installation. At the keyboard, the code asks "Replace it with new values?"; not run either |
-| Duplicate: one address under two names | `FAR` and `NEXT`, both `TS1ABC` | The row check accepts both. **What the station does with it: not tested** |
+| Duplicate: one name in two rows | `FAR` and `far` | The row check accepts each row. Station Setup has its own check, which reads both as one name: the code refuses such a file, and asks "Replace it with new values?" at the keyboard. **Not tested on an installed station** |
+| Duplicate: one address under two names | `FAR` and `NEXT`, both `TEST1A` | The row check accepts both. **What the station does with it: not tested** |
 
 **The form of the upstream addresses.** All 10 addresses of the upstream file at the recorded commit have a form that
 the row check accepts as the address of a contact, and that the ARS address pattern accepts. This is a statement
@@ -84,7 +84,8 @@ separate licence file at the recorded commit. So:
 ## Gaps
 
 - No station ran. The results above are the setup's row check only.
-- **A duplicate name or a duplicate address in the address book file is not tested.** It needs a run on a disposable
+- **A duplicate name or a duplicate address in the address book file is not tested.** The code refuses the
+  duplicate name; for the duplicate address no rule was found in the row check. Both need a run on a disposable
   installation
   ([mARScom#137](https://github.com/Alex-Pennington/mARScom/issues/137)).
 - The `ale` column of the address book was not examined further.

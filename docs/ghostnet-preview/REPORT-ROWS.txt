@@ -5,11 +5,18 @@ Send both only by the approved private route.
 Do not include names, real calls, real addresses, passwords, keys,
 frequencies, raw logs, recordings or unedited screenshots.
 
+Keep both files on another device or on paper. The restoration at the
+end erases everything on the test computer.
+
 Test ID ______________________     Date (UTC) _______________________
 Kit ID _______________________     Kit files checked? _______________
 
 Mark PASS, FAIL, BLOCKED or NOT RUN for every row, as in the PR1 form.
-After a stop, mark all later rows NOT RUN.
+After a stop, mark all later rows NOT RUN, but do V1 and R1 when you can.
+In D1 to D4 a FAIL does not stop the test. A stop rule does.
+
+Step   Observation                                        Result
+V1     Both commits and --verify after the setup          ________________
 
 Step   Observation                                        Result
 P1     Start screen, radio silence on                     ________________
