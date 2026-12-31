@@ -2,6 +2,11 @@
 
 **Internal review draft**
 
+## ghostnet-preview-c10-draft-3
+
+For candidate 10. It replaces draft 2. The PR1 papers were corrected (mARScom#153): which radio models have the mark "not
+tested on a real radio", and no update to a later version in this test. The two commits to install are the same.
+
 ## ghostnet-preview-c10-draft-2
 
 For candidate 10. It replaces draft 1, which was only for the internal check. Corrections from that check:

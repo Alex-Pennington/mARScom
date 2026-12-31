@@ -1,7 +1,7 @@
 {
-  "kit_id": "ghostnet-preview-c10-draft-2",
-  "replaces": "ghostnet-preview-c10-draft-1",
-  "pr1_commit": "b526fc0ad4e465770460d1c78636830fcc2359c3",
+  "kit_id": "ghostnet-preview-c10-draft-3",
+  "replaces": "ghostnet-preview-c10-draft-2",
+  "pr1_commit": "f88196a4cbf2d46ccc940b7e2fc1977c7a40dba4",
   "index_commit": "0b5a6348b8a222d79f0293900a6a9faf6b9d523f",
   "installer_commit": "2886adfae386644e652febaeff495ee874e6d628",
   "source_commits": {
