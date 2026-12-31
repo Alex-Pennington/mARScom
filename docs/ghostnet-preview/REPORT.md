@@ -1,11 +1,9 @@
-# GhostNet preview report
+# Preview reporting
 
-**Internal · Distribution on hold · Candidate 10**
+**Internal review · Candidate 11 · No distribution**
 
-There is one report form: the [PR1 report form](https://github.com/Alex-Pennington/mARScom/blob/f88196a4cbf2d46ccc940b7e2fc1977c7a40dba4/docs/pr1/06-report.txt).
-The preview adds only the rows in [REPORT-ROWS.txt](REPORT-ROWS.txt): the practice check, the network cable out and
-the restoration. Use both files with the same test ID. The working report that was on this page is replaced by them.
+Keep one [PR1 report](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/06-report.txt) and [supplemental record](REPORT-ROWS.txt) per attempt. Use the same invented test ID on both. Save them off the test computer before recovery. The first form holds the machine, steps 1–6, elapsed time and assistance. The second adds V1, P1–P10, D1–D4 and R1.
 
-A reviewer records for each report: the kit ID, with or without help, the claim that it touches, the issue, the
-restoration, and the decision about a new test. Practice does not show a delivery. A session with the cable out does
-not show an installation without the internet.
+Record the first divergence and its short sanitized text. A hint is help. Mark a failed observation FAIL, an unmet prerequisite BLOCKED and each untouched step NOT RUN. Record recovery separately even after a stop. No calls, addresses, personal details, passwords, recordings, raw logs or screenshots belong in a report.
+
+The reviewer groups results by kit and build, keeps assisted attempts separate and records recovery and any proposed retest. Keep reports private. Alex has yet to decide how they will be returned and who will answer them.
