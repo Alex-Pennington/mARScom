@@ -29,7 +29,41 @@ message after a restart (a person must type the disk password), and the payload 
 
 ## Step 2. Complete the open conditions
 
-**Tested version: candidate 10, 2026-12-30.** Index `0b5a634`, station tree commit `3237e02`. T0 passed (32 checks passed, 1
+**Tested version: candidate 11, 2026-12-31.** Index `e146bd3`, station tree commit `f65d8a2`. T0 passed (32 checks passed, 1
+skipped: there is no lint configuration). T1 passed (39 checks). The new setups of Gangleri and Har passed. T6 passed at
+its first run: all 27 station steps in one run on Gangleri and Har, into dummy loads. After T6, Gangleri was restarted
+and sent the first message: 11 keys, and Har had the exact text. `run_record.py verify` passes for the T0, T1, T6 and
+first message runs. It was the only freeze.
+
+New in candidate 11:
+- EMCON also ends the ARQ links, the ALE links and the waiting calls that the station itself started (mARScom-station
+  #160 and #168).
+- A resend and a round trip ask with a question that the core holds. A yes to an old question sends nothing
+  (mARScom-apps #58).
+- The PTT line has one place, in Station Setup. A "no" to the question about the TX light takes the PTT line step back,
+  and the station does not send until the test is good (mARScom-station #164).
+- The installer shows that it still works (mARScom-station #169). It stops before any change when the station folder and
+  the version list are of two versions (mARScom-station #170). `docs/operator-setup.md` there has "Update a station".
+- The guide cards EMCON and MSG-SENDING are correct now: a message that has its y goes out when EMCON is turned off.
+- An installation no longer stops because of the time of day (mARScom-apps #69).
+
+A clean installation and an update from candidate 10 were made on virtual computers with Linux Mint 22.3 and a simulated
+radio, on the join before the last one. The values, the contacts and a waiting message stayed.
+
+The group of small tests ("unit") is in none of T0, T1 and T6. Its first complete run, before this freeze, found five
+groups with failures: three old tests, one new test that was not complete, and one program fault without an effect on
+messages. All are corrected. One test did not run, because it needs a checkout of the cluster project. The group runs
+before each freeze now (mARScom-harness #52).
+
+Not in this test: MELPe voice (it is not installed), the payload modes other than 600S, 75S, 75L and 1200S, a first
+message on a real station with EMCON released before, the "no" to the TX light question on a real radio, a complete
+Station Setup on a computer with a real radio, a radio with separate adapters for control and PTT, the 29 radio models,
+Ubuntu 24.04, and an installation with a monitor. Open: mARScom-station #165, #171, #172 and #173, mARScom-apps #59, #60,
+#63 and #68, mARScom-web #50, #54 and #59.
+
+The version before it is candidate 10, 2026-12-30.
+
+**Candidate 10, 2026-12-30.** Index `0b5a634`, station tree commit `3237e02`. T0 passed (32 checks passed, 1
 skipped: there is no lint configuration). T1 passed (39 checks). The new setups of Gangleri and Har passed. T6 passed at
 its first run: all 27 station steps in one run on Gangleri and Har, into dummy loads. After T6, Gangleri was restarted
 and sent the first message: 11 keys, and Har had the exact text. `run_record.py verify` passes for the T0, T1, T6 and
@@ -225,7 +259,7 @@ that date.
 10. Make a list of what the installation needs (#60). The list is complete: `docs/installation-needs.md`. The test
     installation is done in part. Candidate 7 was installed on a clean virtual computer with Linux Mint 22.3, without a
     screen and without a radio (mARScom-station #144; `docs/installation-needs.md`, section 8). Candidate 10 was installed
-    there with Station Setup and a simulated radio. Open: an installation
+    there with Station Setup and a simulated radio, and candidate 11 also as an update. Open: an installation
     with a monitor, a receiver, a transmitter on a Pi, no network, and one by an operator who gets no help. The list has:
     - each file that the install script gets from the network, and what the network must supply
     - each value that applies only to Gangleri or Har
