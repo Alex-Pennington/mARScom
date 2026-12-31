@@ -26,5 +26,5 @@ another computer. The files have no build date.
 link without its mark; a page that loads something from the internet; a commit that `kit.json` does not name; a command
 that takes another version than the two commits of candidate 10; a start page or a PR1 text with other commits; the name
 of an older candidate, unless `kit.json` names the page; a link to a branch that can move, unless `kit.json` names it; and text that looks like a
-frequency, a private address, a home folder, a mail address, a key or a token. A person must read the papers too: the
-program does not find a real call sign.
+frequency, a private address, a home folder, a mail address, a key or a token. The program knows the usual
+forms of these faults, not each form. A person must read the papers too: the program does not find a real call sign.

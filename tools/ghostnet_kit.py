@@ -237,9 +237,17 @@ def check(folder, config):
     for line in (f"Kit: {kit['kit_id']}", f"PR1 papers: {kit['pr1_commit']}", f"INDEX: {index}", f"INSTALLER: {installer}"):
         if line not in manifest.splitlines():
             bad.append(f"MANIFEST.txt: no line {line}")
+    # A row for each file, with its true checksum and size.
+    listing = {m[3]: (m[1], int(m[2])) for m in re.finditer(r"^([0-9a-f]{64}) +(\d+) (\S+)  <- ", manifest, re.M)}
+    for name in sorted(wanted - MADE | set(listing)):
+        data = (folder / name).read_bytes() if name in present else b""
+        if listing.get(name) != (hashlib.sha256(data).hexdigest(), len(data)):
+            bad.append(f"MANIFEST.txt: wrong row or no row for {name}")
     # The two commits that a person copies.
     for name, lines in {"index.html": (f"<td>INSTALLER</td><td><code>{installer}</code></td>", f"<td>INDEX</td><td><code>{index}</code></td>"),
-                        "pr1-version.html": (f"git checkout {installer}\n", f"export MARSCOM_INDEX_REF={index}\n")}.items():
+                        "pr1-version.html": (f"git checkout {installer}\n", f"export MARSCOM_INDEX_REF={index}\n",
+                                             f"Installer, mARScom-station: <code>{installer}</code>",
+                                             f"Index, this repository: <code>{index}</code>")}.items():
         for line in lines:
             if name in present and (folder / name).read_text().count(line) != 1:
                 bad.append(f"{name}: not one time: {line.strip()}")
@@ -250,7 +258,7 @@ def check(folder, config):
         if name not in kit["older_versions_allowed"]:
             for m in re.finditer(r"\b[Cc]andidates? [1-9]\b|\bC[1-9]\b|\bc[1-9]-draft", text):
                 bad.append(f"{name}: an older version: {m[0]}")
-        for m in re.finditer(r"git checkout +(\S+)|MARSCOM_INDEX_REF=([^\s,;)]*)", text):
+        for m in re.finditer(r"\bgit(?: +-C +\S+)? +(?:checkout|switch) +(\S+)|MARSCOM_INDEX_REF=([^\s,;)]*)", text):
             if (m[1] or m[2]) not in ((installer, "INSTALLER", "SUPPLEMENT") if m[1] else (index, "INDEX")):
                 bad.append(f"{name}: a command takes another version: {m[0]}")
         for what, pattern in PRIVATE.items():
