@@ -1,6 +1,6 @@
 # GhostNet technical preview of mARScom C10-PR1
 
-**Engineering handoff · 30 December 2026 · Internal review · Distribution on hold**
+**Engineering handoff · 30 December 2026, corrected 31 December · Internal review · Distribution on hold**
 
 [Live plan](https://github.com/Alex-Pennington/mARScom/issues/125) · [First task](https://github.com/Alex-Pennington/mARScom/issues/130) · [PR1 lifecycle](https://github.com/Alex-Pennington/mARScom/blob/pr1/PR1.md) · [Roadmap](https://github.com/Alex-Pennington/mARScom/blob/main/ROADMAP.md)
 
@@ -8,7 +8,7 @@
 
 Start with #130 and #132. Check the release files and inventory the PR1 draft. Post a short table of current evidence, gaps and owners in the trackers before changing anything. Work from approved revisions in the owning repository. Coordinate with the existing PR1 editor through [#20](https://github.com/Alex-Pennington/mARScom/issues/20). Keep the release branch, main, station configuration and bench untouched during this review. Work on one reviewable change per PR. Link the issue, local test commands, observed results and unresolved gaps. The project owner selects staff and decides merges.
 
-The first useful deliverables are a verified version comparison, a list of edits to the PR1 documents and the outline of a GhostNet supplement. Until PR1 catches up, prepare drafts and synthetic examples and record the hold. Do not fill missing tester evidence with a result from an earlier build.
+The version comparison and the supplement are done as drafts: [contract](CONTRACT.md), [installation and recovery](INSTALL.md), [address data](ADDRESSES.md), [practice card](PRACTICE.md) and [extra report rows](REPORT-ROWS.txt). Nobody walked them yet (#137, #138). Do not fill missing tester evidence with a result from an earlier build.
 
 ## What the preview should establish
 
@@ -22,9 +22,9 @@ Use stock PR1. Keep one tested set of components and one set of installation ins
 |---|---|---|---|
 | [C10 PR head](https://github.com/Alex-Pennington/mARScom/tree/0b5a6348b8a222d79f0293900a6a9faf6b9d523f) | `3237e02a` | `03354875` | [#124](https://github.com/Alex-Pennington/mARScom/pull/124) reports two equal assemblies, T0, T1 and a Mint VM test with a simulated radio. The three release files match the main merge. |
 | [C10 merge](https://github.com/Alex-Pennington/mARScom/tree/707c1f3e380c0bee7644570ba0eeef6ce66990b3) | `3237e02a` | `03354875` | Reference for the local comparison. The first C10 trial in [#111](https://github.com/Alex-Pennington/mARScom/issues/111) used an earlier build. |
-| [PR1 at review](https://github.com/Alex-Pennington/mARScom/tree/29d2fb50b6824954b48462548027d42cf1fa0f76) | `3ddb5252` | `422968ef` | C9. All three files differ from C10. [Tester drafts](https://github.com/Alex-Pennington/mARScom/tree/29d2fb50b6824954b48462548027d42cf1fa0f76/docs/pr1) still describe C8. |
+| [PR1 now](https://github.com/Alex-Pennington/mARScom/tree/b526fc0ad4e465770460d1c78636830fcc2359c3) | `3237e02a` | `03354875` | Candidate 10 since 30 December. The three release files are identical to the tested commit ([#130](https://github.com/Alex-Pennington/mARScom/issues/130#issuecomment-8249600463)). The [PR1 papers](https://github.com/Alex-Pennington/mARScom/tree/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1) were written new for candidate 10 |
 
-The two builds pin the same modem, link and audit revisions. Station, web, network, apps, contracts and harness differ. The review compared files and receipts only. It did not repeat the test suite. Obtain C10 results for Har and Gangleri, including T6 and run verification, before recording qualification. A report on C9 cannot fill this row.
+The table was corrected on 31 December. The first review compared PR1 when it held candidate 9; that result is in the history of this file and in #130. The recorded results of candidate 10, with the run-record state, are in [#131](https://github.com/Alex-Pennington/mARScom/issues/131#issuecomment-8249847389). A report on candidate 9 cannot fill a row of candidate 10.
 
 ### Recheck locally
 
@@ -42,7 +42,7 @@ Record the full commit and confirm the checkout is clean and comes from the desi
 
 ### [GN1 · Qualify the C10-PR1 baseline](https://github.com/Alex-Pennington/mARScom/issues/126)
 
-Match the approved C10 suite to an immutable PR1 revision, trace the exact validation history and resolve any installation blockers. Held while PR1 still selects C9.
+Match the approved C10 suite to an immutable PR1 revision, trace the exact validation history and resolve any installation blockers. PR1 selects candidate 10 since 30 December.
 
 - [#130](https://github.com/Alex-Pennington/mARScom/issues/130) — Identify the C10 build intended for PR1 and compare all release files (can start now)
 - [#131](https://github.com/Alex-Pennington/mARScom/issues/131) — Verify station qualification and decide which results support preview claims (after [#130](https://github.com/Alex-Pennington/mARScom/issues/130))
@@ -103,7 +103,7 @@ The [practice decision](https://github.com/Alex-Pennington/mARScom-web/issues/56
 
 ## Review and reporting
 
-Use the [working report](REPORT.md) to review the official PR1 form. Summarize results by kit revision, including all incomplete trials. Count an assisted completion separately. Record unaided completions divided by starts, failure count by first failed step, install time and offline limitations. Give raw counts for small samples. Do not infer hardware support from a VM or combine results from different release pins.
+Use the PR1 report form with the [extra rows](REPORT-ROWS.txt). There is no second form. Summarize results by kit revision, including all incomplete trials. Count an assisted completion separately. Record unaided completions divided by starts, failure count by first failed step, install time and offline limitations. Give raw counts for small samples. Do not infer hardware support from a VM or combine results from different release pins.
 
 - **Stop the exercise** on a failed stage, lock warning or a mismatch. Mark the first failure FAIL and remaining steps NOT RUN. Mark an unmet prerequisite BLOCKED. Keep only the minimum sanitized evidence.
 - **Hold distribution** on an unexpected transmission request, mixed versions, sensitive data exposure or unintended system change. Preserve local evidence privately. Escalate to the project owner. Reproduce on disposable fixtures, correct through the owning repo, and retest affected cases before reconsideration.

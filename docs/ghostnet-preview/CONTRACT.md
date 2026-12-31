@@ -11,8 +11,8 @@ if and to whom a preview goes.
 
 ## The version
 
-One version only: candidate 10 on branch `pr1`. The two exact commits and the installation text are in
-[PR1.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/PR1.md#install-pr1). The comparison of the release
+One version only: candidate 10. The links on this page go to one fixed commit of branch `pr1`. The two exact commits and the installation text are in
+[PR1.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/PR1.md#install-pr1). The comparison of the release
 files is in [mARScom#130](https://github.com/Alex-Pennington/mARScom/issues/130#issuecomment-8249600463). A result
 belongs to the version that gave it. Do not join results of two versions.
 
@@ -20,12 +20,12 @@ belongs to the version that gave it. Do not join results of two versions.
 
 | Subject | The PR1 paper that decides it | What the preview adds |
 | --- | --- | --- |
-| Starting configuration: spare x86-64 computer, Linux Mint 22.3, local browser, ARS, No transmitter, no radio connected | [03-support.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/03-support.md), [01-brief.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/01-brief.md) | Mint 22.3 only for the first run. Ubuntu 24.04 is accepted by the installer and not tested |
-| Materials: backup, the two commits, the guide, the report form, a private way to return the form | [03-support.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/03-support.md) | A plan to set the computer up again after the test |
-| Steps | [05-guide.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/05-guide.md) | A disconnected session and a practice check, after the last step of the guide. See [mARScom#135](https://github.com/Alex-Pennington/mARScom/issues/135) |
-| Success: each step of the guide has the expected value before and after both restarts, without help | [05-guide.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/05-guide.md), step 5 table, and [06-report.txt](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/06-report.txt) | A run with help is counted apart. A stop is a result |
-| Limits | [04-limits.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/04-limits.md) | None |
-| Stop rules: radio silence off, a send question, a radio found, a transmit lock warning, a failed stage, a wrong commit | [04-limits.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/04-limits.md), [05-guide.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/05-guide.md) | Stop also when a step needs the network after the cable is out, and write down which step |
+| Starting configuration: spare x86-64 computer, Linux Mint 22.3, local browser, ARS, No transmitter, no radio connected | [03-support.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/03-support.md), [01-brief.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/01-brief.md) | Mint 22.3 only for the first run. Ubuntu 24.04 is accepted by the installer and not tested |
+| Materials: backup, the two commits, the guide, the report form, a private way to return the form | [03-support.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/03-support.md) | A plan to set the computer up again after the test |
+| Steps | [05-guide.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/05-guide.md) | A disconnected session and a practice check, after the last step of the guide. See the [practice card](PRACTICE.md) |
+| Success: each step of the guide has the expected value before and after both restarts, without help | [05-guide.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/05-guide.md), step 5 table, and [06-report.txt](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/06-report.txt) | A run with help is counted apart. A stop is a result |
+| Limits | [04-limits.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/04-limits.md) | No update steps: candidate 10 can join two versions and report success ([mARScom-station#170](https://github.com/Alex-Pennington/mARScom-station/issues/170)) |
+| Stop rules: radio silence off, a send question, a radio found, a transmit lock warning, a failed stage, a wrong commit | [04-limits.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/04-limits.md), [05-guide.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/05-guide.md) | Stop also when a step needs the network after the cable is out, and write down which step |
 
 ## What the installer changes on the computer
 
@@ -45,42 +45,32 @@ and no result shows it. "Excluded" means: not part of this preview, and a previe
 
 | Subject | Class | What can be said | Evidence |
 | --- | --- | --- | --- |
-| Clean installation on Linux Mint 22.3, x86-64 | Allowed, with its limit | It passed in a virtual computer with a simulated radio, also after a restart. Not on a real computer, not by a new operator | [02-proofs.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/02-proofs.md), [mARScom#124](https://github.com/Alex-Pennington/mARScom/pull/124) |
-| Two stations exchanged a message after a restart | Allowed, with its limit | Into dummy loads, on the two development stations. It says nothing about range or about another station | [02-proofs.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/02-proofs.md) |
-| Installation by a new operator without help | Not verified | This is what the preview tests | [07-evidence.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/07-evidence.md#before-use) |
-| Ubuntu 24.04 | Not verified | The installer accepts it. No test result. The station monitor does not work on it | [PR1.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/PR1.md#install-pr1), install.sh lines 383 and 877 |
-| Raspberry Pi | Excluded | A radio head only. The installer does not run on it | [03-support.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/03-support.md), install.sh line 386 |
-| The two bench radios | Excluded from the preview | Known from the bench, into dummy loads. No radio is connected in the preview | [03-support.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/03-support.md) |
-| 29 more radio models | Not verified | The setup marks each "not tested on a real radio" | [03-support.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/03-support.md) |
-| Live ALE, a link with a GhostNet station, a message on the air | Excluded | No transmitter is set up, and radio silence stays on. The bench result is into dummy loads between two stations of the project | [02-proofs.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/02-proofs.md), [04-limits.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/04-limits.md) |
-| Practice traffic | Allowed, with its limit | It checks a message and does not send it. A practice result is not a delivery | [mARScom-web#56](https://github.com/Alex-Pennington/mARScom-web/issues/56), [04-limits.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/04-limits.md) |
+| Clean installation on Linux Mint 22.3, x86-64 | Allowed, with its limit | It passed in a virtual computer with a simulated radio, also after a restart. Not on a real computer, not by a new operator | [02-proofs.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/02-proofs.md), [mARScom#124](https://github.com/Alex-Pennington/mARScom/pull/124) |
+| Two stations exchanged a message after a restart | Allowed, with its limit | Into dummy loads, on the two development stations. It says nothing about range or about another station | [02-proofs.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/02-proofs.md) |
+| Installation by a new operator without help | Not verified | This is what the preview tests | [07-evidence.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/07-evidence.md#before-use) |
+| Ubuntu 24.04 | Not verified | The installer accepts it. No test result. The station monitor does not work on it | [PR1.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/PR1.md#install-pr1), install.sh lines 383 and 877 |
+| Raspberry Pi | Excluded | A radio head only. The installer does not run on it | [03-support.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/03-support.md), install.sh line 386 |
+| The two bench radios | Excluded from the preview | Known from the bench, into dummy loads. No radio is connected in the preview | [03-support.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/03-support.md) |
+| 29 more radio models | Not verified | The setup marks each "not tested on a real radio" | [03-support.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/03-support.md) |
+| Live ALE, a link with a GhostNet station, a message on the air | Excluded | No transmitter is set up, and radio silence stays on. The bench result is into dummy loads between two stations of the project | [02-proofs.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/02-proofs.md), [04-limits.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/04-limits.md) |
+| Practice traffic | Allowed, with its limit | It checks a message and does not send it. A practice result is not a delivery | [mARScom-web#56](https://github.com/Alex-Pennington/mARScom-web/issues/56), [04-limits.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/04-limits.md) |
 | JS8Call, FLRig or another radio program on the same computer | Not verified | Nothing in the installer or the setup document names them. No test. The installer masks ModemManager and takes the time service; a second program that opens the same serial port or sound device was not tried | Search of install.sh, station_setup.py, guided_setup.py and operator-setup.md at the pinned commit: no match |
-| USB stick, bootable image | Excluded | Separate work | [mARScom#59](https://github.com/Alex-Pennington/mARScom/issues/59), [05-guide.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/05-guide.md) |
-| Installation without the internet | Excluded | The installation downloads packages and sources | [05-guide.md](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/05-guide.md), last line |
+| USB stick, bootable image | Excluded | Separate work | [mARScom#59](https://github.com/Alex-Pennington/mARScom/issues/59), [05-guide.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/05-guide.md) |
+| Installation without the internet | Excluded | The installation downloads packages and sources | [05-guide.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/05-guide.md), last line |
 | Use after the installation with the network cable out | Not verified | To be measured in [mARScom#138](https://github.com/Alex-Pennington/mARScom/issues/138). A disconnected session does not show a disconnected installation | None yet |
 | Time synchronization | Not verified | The installer puts chrony in place of systemd-timesyncd. With no local time server in the station values, chrony keeps its internet pools. How the station behaves with no time source was not tested | install.sh lines 1376 to 1398 |
-| GhostNet address data in the address book | Not verified | See [mARScom#134](https://github.com/Alex-Pennington/mARScom/issues/134) | To come |
+| GhostNet address data in the address book | Not verified | An address can be entered by hand as a contact. The form of the public addresses passes the row check of the setup. No importer. A duplicate in the address book file is not tested | [ADDRESSES.md](ADDRESSES.md) |
 
-## Text that is out of date
-
-- The handoff plan on this branch ([README.md](README.md), "Baseline checked on 30 December") says that PR1 selects
-  candidate 9 and that the tester drafts describe candidate 8. Both are out of date since 12-30: `pr1` holds
-  candidate 10 and `docs/pr1` was written new for it. The same holds for "Held while PR1 still selects C9" in
-  [mARScom#126](https://github.com/Alex-Pennington/mARScom/issues/126) and for the status line of
-  [mARScom#125](https://github.com/Alex-Pennington/mARScom/issues/125).
-- The working report on this branch ([REPORT.md](REPORT.md)) has rows that the PR1 form does not have: the
-  disconnected session, the practice check, and the restoration. They belong in the supplement, not in a second form.
-
-## Proposed supplement, outline only
+## The supplement
 
 Small, and after the PR1 guide, never in its place:
 
-1. One page: what the preview is, the version, the stop rules by link, and that it is not an invitation to operate.
-2. The address page: an address is not a channel; synthetic examples only; what the address book accepts. From
-   [mARScom#134](https://github.com/Alex-Pennington/mARScom/issues/134).
-3. The practice card and the extra report rows. From [mARScom#135](https://github.com/Alex-Pennington/mARScom/issues/135).
+1. [Installation and recovery](INSTALL.md): what to check, what changes, how to get the computer back.
+2. [Address data](ADDRESSES.md): an address is not a channel. Synthetic examples only.
+3. [Practice card](PRACTICE.md) and [extra report rows](REPORT-ROWS.txt): practice, the network cable out, restoration.
 
-No frequency, no real call sign and no real station list goes into any of them.
+No frequency, no real call sign and no real station list goes into any of them. There is one report form, the one of PR1,
+and one file with extra rows.
 
 ## Not part of this contract
 

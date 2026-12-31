@@ -2,8 +2,8 @@
 
 **Draft for review · 31 December 2026 · Internal · Not for evaluators yet · [mARScom#133](https://github.com/Alex-Pennington/mARScom/issues/133)**
 
-The installation text of PR1 is in [PR1.md, "Install PR1"](https://github.com/Alex-Pennington/mARScom/blob/pr1/PR1.md#install-pr1)
-and in steps 2 and 3 of the [PR1 guide](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/05-guide.md).
+The installation text of PR1 is in [PR1.md, "Install PR1"](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/PR1.md#install-pr1)
+and in steps 2 and 3 of the [PR1 guide](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/05-guide.md).
 This page copies none of it. It says why the two commits must be given, what to check before and after, what the
 installer changes, and how the evaluator gets the computer back.
 
@@ -21,6 +21,10 @@ walk by a person on a real computer is open.
   (install.sh lines 52 and 696 to 697). `main` can hold a candidate that did not pass its tests. With the variable,
   it takes the pins of that index commit.
 - So a first installation without the `export` line is **not PR1**, also when everything passes.
+- The same fault occurs when somebody changes an installed station to another version and forgets the line. The
+  installer of candidate 10 then joins two versions and reports success
+  ([mARScom-station#170](https://github.com/Alex-Pennington/mARScom-station/issues/170)). So the preview has **no update
+  steps**. For another version, restore the computer and install again.
 
 ## Check before the installer starts
 
@@ -39,14 +43,15 @@ The setup document names this form "to check only". If it reports a problem, sto
 | --- | --- | --- |
 | The installer folder did not move | `git -C ~/mARScom-station rev-parse HEAD` (use the place where you cloned it) | The INSTALLER commit |
 | The index that was installed | `git -C ~/.local/share/marscom-install/src/mARScom rev-parse HEAD` | The INDEX commit |
-| The installed files against the record | `scripts/install.sh --verify` in the installer folder | No difference. It changes nothing |
+| The installed files against the record | `scripts/install.sh --verify` in the installer folder | "Verify: the installed files and units match the record." It changes nothing on the station |
 | The station | The three commands of step 5 of the PR1 guide | Values agree, radio silence on |
 
 If one commit is different or a file is missing: **stop**, mark the step FAIL and the later rows NOT RUN, and keep
 the short text of the message without private data. Do not install again over it.
 
-The second line of the table comes from reading (`BASE=$HOME/.local/share/marscom-install`, `SRC=$BASE/src`, and the
-fetch of `mARScom` into it). A walk must confirm the path before an evaluator gets it.
+The table comes from reading (install.sh lines 65, 67 and 675 to 697 for the index, 1559 to 1570 for `--verify`). A walk
+must confirm it before an evaluator gets it. The record that `--verify` compares with is made by the same installation.
+It does not show the version, so the two commit lines are necessary too.
 
 ## What the computer needs and what changes
 
@@ -66,8 +71,8 @@ fetch of `mARScom` into it). A walk must confirm the path before an evaluator ge
 
 The installation needs the internet, or mirrors that come with a release. Nothing here shows an installation
 without them. After the setup, the station screen is on `127.0.0.1` on the same computer. If the screen, the help,
-a change and the practice check work with the network cable out is **not measured**: that is
-[mARScom#138](https://github.com/Alex-Pennington/mARScom/issues/138). One known tie to the network stays: with no
+a change and the practice check work with the network cable out is **not measured**: steps
+D1 to D4 of the [practice card](PRACTICE.md) ask for it, and [mARScom#138](https://github.com/Alex-Pennington/mARScom/issues/138) measures it. One known tie to the network stays: with no
 local time server in the station values, chrony keeps its internet time sources.
 
 ## How to get the computer back

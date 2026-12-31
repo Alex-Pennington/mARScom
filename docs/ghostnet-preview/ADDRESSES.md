@@ -54,8 +54,8 @@ check of the setup, not a run of the station. Nothing was installed.
 | Malformed: a space or `/` | `TS1 ABC`, `TS1ABC/P` | Refused, the same text |
 | Unsupported: `@` or `?` in the address | `@?@` | Refused as an address. Such signs can go only in the `ale` column |
 | No address, a name only | name `FAR` | Accepted: the name is then the address |
-| Duplicate: one name in two rows | `FAR` and `far` | The row check accepts each row. Station Setup, at the keyboard, finds the name and asks "Replace it with new values?". The setup code says that a second row with the same name stops the installation; that was not run here |
-| Duplicate: one address under two names | `FAR` and `NEXT`, both `TS1ABC` | The row check accepts both. What the station does with it: not tested |
+| Duplicate: one name in two rows | `FAR` and `far` | The row check accepts each row. **A file with both rows: not tested.** The setup code says that the second row stops the installation. At the keyboard, the code asks "Replace it with new values?"; not run either |
+| Duplicate: one address under two names | `FAR` and `NEXT`, both `TS1ABC` | The row check accepts both. **What the station does with it: not tested** |
 
 **The form of the upstream addresses.** All 10 addresses of the upstream file at the recorded commit have a form that
 the row check accepts as the address of a contact, and that the ARS address pattern accepts. This is a statement
@@ -84,6 +84,7 @@ separate licence file at the recorded commit. So:
 ## Gaps
 
 - No station ran. The results above are the setup's row check only.
-- A duplicate name in a file, and a duplicate address, need a run on a disposable installation
+- **A duplicate name or a duplicate address in the address book file is not tested.** It needs a run on a disposable
+  installation
   ([mARScom#137](https://github.com/Alex-Pennington/mARScom/issues/137)).
 - The `ale` column of the address book was not examined further.

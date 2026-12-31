@@ -1,0 +1,41 @@
+mARScom    GHOSTNET PREVIEW    EXTRA REPORT ROWS    DRAFT    NO RADIO
+
+Use this file together with the PR1 report form, with the same test ID.
+Send both only by the approved private route.
+Do not include names, real calls, real addresses, passwords, keys,
+frequencies, raw logs, recordings or unedited screenshots.
+
+Test ID ______________________     Date (UTC) _______________________
+Kit ID _______________________     Kit files checked? _______________
+
+Mark PASS, FAIL, BLOCKED or NOT RUN for every row, as in the PR1 form.
+After a stop, mark all later rows NOT RUN.
+
+Step   Observation                                        Result
+P1     Start screen, radio silence on                     ________________
+P2     Practice traffic screen, row says OFF              ________________
+P3     TRAINING shows, real station in radio silence      ________________
+P4     Practice message written with invented words       ________________
+P5     No question, "not sent: Practice traffic is on"    ________________
+P6     Message left, nothing sent                         ________________
+P7     After restart: no TRAINING, radio silence on       ________________
+P8     Practice traffic on, then off again                ________________
+P9     OUTBOX has no practice message                     ________________
+P10    Station values as before the exercise              ________________
+
+Network cable out
+D1     Screen opens, help opens                           ________________
+D2     Practice check as before                           ________________
+D3     Restart: station starts, radio silence on          ________________
+D4     The three check commands                           ________________
+
+After the test
+R1     Computer restored from snapshot, image or new      ________________
+       installation of the system. Which one? _______________________
+
+Complete line in P5 __________________________________________________
+Did a Service pick show in P4? _______________________________________
+Any question to send? If yes, stop. Step and words ___________________
+First step with the cable out that was different _____________________
+Time for P1 to P10 (minutes) _________   D1 to D4 (minutes) __________
+Help received in a P or D step? Which one ____________________________

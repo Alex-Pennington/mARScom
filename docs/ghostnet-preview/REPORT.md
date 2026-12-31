@@ -1,45 +1,11 @@
-# GhostNet preview evaluation record
+# GhostNet preview report
 
-**Internal working copy. Reconcile with the approved PR1 form before use.**
+**Internal · Distribution on hold · Candidate 10**
 
-Use a random run ID. Keep the original report private. Send only through the agreed private route. Do not include call signs, personal names, device serials, credentials, actual contacts, frequencies, recordings, private modules, screenshots or unredacted logs.
+There is one report form: the [PR1 report form](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/06-report.txt).
+The preview adds only the rows in [REPORT-ROWS.txt](REPORT-ROWS.txt): the practice check, the network cable out and
+the restoration. Use both files with the same test ID. The working report that was on this page is replaced by them.
 
-| Field | Value |
-|---|---|
-| Run ID and UTC date | |
-| Kit identifier and manifest check | |
-| PR1 index commit and station commit | |
-| VM or physical machine, CPU class, RAM, disk type | |
-| OS, browser version and local display mode | |
-| Setup dependency source and network state | |
-| No radio attached, backup and restoration plan confirmed | |
-| Assistance provided and step | |
-| Time to install and total test time | |
-
-Record PASS, FAIL, BLOCKED or NOT RUN. An unmet prerequisite is BLOCKED. Stop after the first failure and mark later steps NOT RUN. Perform recovery as a separate controlled task. End the exercise on a version mismatch, a failed stage, any request to key a radio or an unexpected change.
-
-| Check | Result | Observation, elapsed time and help |
-|---|---|---|
-| Correct computer, permissions, backup and version | | |
-| Guided installation and all checks | | |
-| ARS, No transmitter and synthetic input accepted | | |
-| First restart, active settings and EMCON | | |
-| Edit one synthetic value and confirm it after the second restart | | |
-| Disconnected local browser, help and setup checks | | |
-| Local practice check and cancellation | | |
-| Exit practice with no live queue change | | |
-| Complete report offline | | |
-| Restore the disposable system or record separate recovery result | | |
-
-## If a check stops
-
-- First failed step or unmet prerequisite
-- Expected and observed state
-- Sanitized check name and time to failure
-- Previous successful step
-- Help or workaround used, if any
-- Related run ID for a separate recovery or retest
-
-## Reviewer summary
-
-Record the version, assisted or unaided outcome, affected claim, issue link, proposed severity, recovery status and retest decision. A local practice check cannot establish delivery or radio compatibility. A disconnected session after installation cannot establish a disconnected installation.
+A reviewer records for each report: the kit ID, with or without help, the claim that it touches, the issue, the
+restoration, and the decision about a new test. Practice does not show a delivery. A session with the cable out does
+not show an installation without the internet.
