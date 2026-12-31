@@ -2,7 +2,7 @@
 
 **Internal review draft · Not for evaluators · Distribution on hold · Candidate 10**
 
-**Nobody has walked this kit.** The practice card, the checks after the setup and the steps with the network cable out
+**Nobody has walked this kit, and nobody has walked the PR1 guide in it.** The practice card, the checks after the setup and the steps with the network cable out
 come from reading the sources. A walk on a virtual computer is planned
 ([mARScom#137](https://github.com/Alex-Pennington/mARScom/issues/137),
 [mARScom#138](https://github.com/Alex-Pennington/mARScom/issues/138)). Until its result is in, this kit stays a draft.
@@ -27,11 +27,15 @@ that transmit is not locked. Read [known limits](../../pr1/04-limits.md) before 
 | 2. Know what is claimed and what is not | [Contract and support matrix](../CONTRACT.md#claims) | Does not apply |
 | 3. Check your computer | [Computers, systems and devices](../../pr1/03-support.md) | No |
 | 4. Make the snapshot or the disk image, and try it | [Get the computer back](../INSTALL.md#how-to-get-the-computer-back) | No |
-| 5. Install, restart, change, restart | [PR1 guide](../../pr1/05-guide.md), with the two commits below | The guide: not by a new operator |
-| 6. Check the installed version | [Check after the setup](../INSTALL.md#check-after-the-setup) | No |
-| 7. Practice, then with the network cable out | [Practice card](../PRACTICE.md) | No |
-| 8. Complete the report | [PR1 form](../../pr1/06-report.txt) and [extra rows](../REPORT-ROWS.txt) | No |
-| 9. Restore the computer | [Get the computer back](../INSTALL.md#how-to-get-the-computer-back) | No |
+| 5. Open the report on another device or print it | [PR1 form](../../pr1/06-report.txt) and [extra rows](../REPORT-ROWS.txt) | No |
+| 6. Fetch the installer, check only, install, enter the values | [PR1 guide](../../pr1/05-guide.md), steps 1 to 4, with the two commits below. Before step 3 of the guide: [check only](../INSTALL.md#check-before-the-installer-starts) | No |
+| 7. Check the installed version, **before the first restart** | [Check after the setup](../INSTALL.md#check-after-the-setup) | No |
+| 8. Restart, change, restart | [PR1 guide](../../pr1/05-guide.md), steps 5 and 6 | No |
+| 9. Practice, then with the network cable out | [Practice card](../PRACTICE.md) | No |
+| 10. Look that the report is on another device or on paper | The restoration erases the test computer | No |
+| 11. Restore the computer, then complete row R1 | [Get the computer back](../INSTALL.md#how-to-get-the-computer-back) | No |
+
+After a stop, go to step 10.
 
 About GhostNet address data: [an address is not a channel](../ADDRESSES.md). No step needs it.
 
@@ -54,7 +58,7 @@ restore the computer first.
 - [Support matrix](../CONTRACT.md#claims): allowed, not verified and excluded claims, each with its evidence.
 - [Known limits](../../pr1/04-limits.md) and [results of the station test](../../pr1/02-proofs.md).
 - Not shown by any result: a new operator without help, a real computer, Ubuntu 24.04, use with the cable out, and a
-  duplicate name or address in the address book file.
+  duplicate name or address in the address book file on a station.
 - The download size, the disk space in the end and the time on a real computer are not measured. Our run on a virtual
   computer took 21 minutes with an earlier build of candidate 10.
 - There is no confirmed private way to return a report yet. An evaluator cannot start before it exists.

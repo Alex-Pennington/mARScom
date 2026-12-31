@@ -1,8 +1,22 @@
 {
-  "kit_id": "ghostnet-preview-c10-draft-1",
+  "kit_id": "ghostnet-preview-c10-draft-2",
+  "replaces": "ghostnet-preview-c10-draft-1",
   "pr1_commit": "b526fc0ad4e465770460d1c78636830fcc2359c3",
   "index_commit": "0b5a6348b8a222d79f0293900a6a9faf6b9d523f",
   "installer_commit": "2886adfae386644e652febaeff495ee874e6d628",
+  "source_commits": {
+    "mARScom-web": "1d57279652bccc9238154a3d7931a184404af44c",
+    "mARScom-apps": "d778e605334058b355ddac5de43c040e496f440f",
+    "mARScom-tutorials": "bbea594e42cd0301621478c5e33ae781aa4199ee",
+    "GhostNet": "7364b4155b5f881dd66803d5a5f05e644e5959b6",
+    "assembled station": "3237e02acf44f509df46413271a7a06bba63c88b",
+    "assembled core": "03354875767c677408620d293faeb7ca07d835ce"
+  },
+  "older_versions_allowed": {
+    "pr1-02-proofs.html": "One line says where the results of candidates 4 to 9 are",
+    "pr1-version.html": "The history of PR1",
+    "changes.html": "Names of earlier kits"
+  },
   "pages": [
     ["kit", "docs/ghostnet-preview/kit/START.md", "index.html"],
     ["pr1", "PR1.md", "pr1-version.html"],

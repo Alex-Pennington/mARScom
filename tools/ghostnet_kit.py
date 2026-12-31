@@ -158,7 +158,7 @@ def build(out, revision):
         rows.append((name, f"{source} at {at}"))
     lines = [f"Kit: {kit['kit_id']}", "State: internal review draft, not for distribution",
              f"PR1 papers: {kit['pr1_commit']}", f"Supplement: {commit}", f"INDEX: {kit['index_commit']}",
-             f"INSTALLER: {kit['installer_commit']}", "Replaces: no earlier kit", "",
+             f"INSTALLER: {kit['installer_commit']}", f"Replaces: {kit['replaces']}", "",
              "SHA-256, size in bytes, file, source"]
     for name, source in sorted(rows):
         data = (out / name).read_bytes()
@@ -181,8 +181,7 @@ def build(out, revision):
 class Reader(HTMLParser):
     def __init__(self, text):
         super().__init__()
-        self.links, self.ids, self.loads, self.code, self.text = [], set(), [], [], []
-        self.pre = False
+        self.links, self.ids, self.loads, self.text = [], set(), [], []
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
@@ -193,15 +192,9 @@ class Reader(HTMLParser):
             self.links.append(a.get("href", ""))
         elif tag in ("script", "link", "img", "iframe", "object", "embed", "form", "base") or "src" in a:
             self.loads.append(tag)
-        self.pre = self.pre or tag == "pre"
-
-    def handle_endtag(self, tag):
-        self.pre = self.pre and tag != "pre"
 
     def handle_data(self, data):
         self.text.append(data)
-        if self.pre:
-            self.code.append(data)
 
 
 PRIVATE = {
@@ -228,9 +221,29 @@ def check(folder, config):
         if name in present and hashlib.sha256((folder / name).read_bytes()).hexdigest() != digest:
             bad.append(f"{name}: changed")
     pages = {n: Reader((folder / n).read_text()) for n in sorted(present) if n.endswith(".html")}
-    allowed = {kit["index_commit"], kit["installer_commit"]}
+    index, installer = kit["index_commit"], kit["installer_commit"]
+    manifest = (folder / "MANIFEST.txt").read_text() if "MANIFEST.txt" in present else ""
+    supplement = re.search(r"^Supplement: ([0-9a-f]{40})$", manifest, re.M)
+    known = {index, installer, kit["pr1_commit"], *kit["source_commits"].values()} | set(supplement.groups() if supplement else ())
+    for line in (f"Kit: {kit['kit_id']}", f"PR1 papers: {kit['pr1_commit']}", f"INDEX: {index}", f"INSTALLER: {installer}"):
+        if line not in manifest.splitlines():
+            bad.append(f"MANIFEST.txt: no line {line}")
+    # The two commits that a person copies.
+    for name, lines in {"index.html": (f"<td>INSTALLER</td><td><code>{installer}</code></td>", f"<td>INDEX</td><td><code>{index}</code></td>"),
+                        "pr1-version.html": (f"git checkout {installer}\n", f"export MARSCOM_INDEX_REF={index}\n")}.items():
+        for line in lines:
+            if name in present and (folder / name).read_text().count(line) != 1:
+                bad.append(f"{name}: not one time: {line.strip()}")
     for name in sorted(present):
         text = "".join(pages[name].text) if name in pages else (folder / name).read_text()
+        for commit in sorted(set(re.findall(r"\b[0-9a-f]{40}\b", text)) - known):
+            bad.append(f"{name}: a commit that kit.json does not name: {commit}")
+        if name not in kit["older_versions_allowed"]:
+            for m in re.finditer(r"\b[Cc]andidates? [1-9]\b|\bC[1-9]\b|\bc[1-9]-draft", text):
+                bad.append(f"{name}: an older version: {m[0]}")
+        for m in re.finditer(r"git checkout +(\S+)|MARSCOM_INDEX_REF=([^\s,;)]*)", text):
+            if (m[1] or m[2]) not in ((installer, "INSTALLER", "SUPPLEMENT") if m[1] else (index, "INDEX")):
+                bad.append(f"{name}: a command takes another version: {m[0]}")
         for what, pattern in PRIVATE.items():
             for m in re.finditer(pattern, text):
                 bad.append(f"{name}: looks like a {what}: {m[0]}")
@@ -238,12 +251,6 @@ def check(folder, config):
         raw = (folder / name).read_text()
         if page.loads:
             bad.append(f"{name}: loads {page.loads}")
-        code = "\n".join(page.code)
-        for commit in re.findall(r"\b[0-9a-f]{40}\b", code):
-            if commit not in allowed:
-                bad.append(f"{name}: a command names another commit: {commit}")
-        if re.search(r"candidate [0-9]|\bC[0-9]+\b", code):
-            bad.append(f"{name}: a command names a candidate")
         for url in page.links:
             if "://" in url:
                 outside += 1

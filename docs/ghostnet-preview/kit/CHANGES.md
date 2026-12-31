@@ -2,9 +2,19 @@
 
 **Internal review draft**
 
+## ghostnet-preview-c10-draft-2
+
+For candidate 10. It replaces draft 1, which was only for the internal check. Corrections from that check:
+
+- Start page: the version check comes before the first restart. The report leaves the computer before the restoration.
+  The PR1 guide is marked as not walked.
+- Practice card: Esc two times, the key for the OUTBOX, 10 seconds for the band, one rule for the cable-out steps.
+- Address data: other invented addresses, which do not have the form of a call sign.
+- The check program finds a wrong commit or a branch name in a command, a wrong version table and old version names.
+
 ## ghostnet-preview-c10-draft-1
 
-First kit, for candidate 10. It replaces no earlier kit.
+First kit, for candidate 10.
 
 Against the first drafts of the papers:
 
