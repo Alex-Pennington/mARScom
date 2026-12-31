@@ -141,7 +141,27 @@ def clean_install_text(source, text):
     """Leave any upgrade procedure out of the clean-install preview."""
     if source == "PR1.md":
         text = re.sub(r"(?ims)^## (?:how to )?(?:updat(?:e|ing)|upgrad(?:e|ing))\b.*?(?=^## |\Z)", "", text)
-    return text
+    if "08-update.md" not in text:
+        return text
+    # Only adapt the reviewed references in the rendered preview. Keep PR1 intact.
+    lines = []
+    for line in text.splitlines():
+        if "08-update.md" in line:
+            if source == "PR1.md" and line.startswith("This text is for a first installation."):
+                line = "This preview is for a first installation only. Do not update an existing installation."
+            elif source == "docs/pr1/README.md" and line.startswith("| [Update from "):
+                continue
+            elif source == "docs/pr1/02-proofs.md" and line.startswith("| Update from "):
+                line = line.replace(": see the [update page](08-update.md)", ".")
+            elif source == "docs/pr1/04-limits.md" and line.startswith("| You want to install a later version"):
+                line = line.split(" | ")[0] + " | Updates are outside this test. |"
+            elif source == "docs/pr1/04-limits.md" and line.startswith("| The installer says **REFUSED"):
+                line = (line.split(" | ")[0] + " | **Stop here.** Do not run the suggested commands. "
+                        "Record the refusal and mark the remaining steps NOT RUN. |")
+            if "08-update.md" in line:
+                sys.exit(f"Review a new update reference in {source}")
+        lines.append(line)
+    return "\n".join(lines) + "\n"
 
 
 def build(out, commit, read_blob=git_blob):
@@ -168,6 +188,8 @@ def build(out, commit, read_blob=git_blob):
     out.mkdir(parents=True)
     rows = []
     for group, source, name in kit["pages"]:
+        if source == "docs/pr1/08-update.md":
+            sys.exit("The update page is outside this preview")
         at = commits[group]
         text = clean_install_text(source, read_blob(at, source).decode())
         if name.endswith(".html"):
@@ -305,6 +327,8 @@ def check(folder, config):
         if page.loads:
             bad.append(f"{name}: loads {page.loads}")
         for url in page.links:
+            if "08-update.md" in url or "/docs/ghostnet-preview/REPORT.md" in url:
+                bad.append(f"{name}: unexpected update or external report link: {url}")
             if "://" in url:
                 outside += 1
                 if re.search(re.escape(f'<a href="{html.escape(url)}">') + r"(?:(?!</a>).)*</a>(?!" + re.escape(MARK) + ")",

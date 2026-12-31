@@ -1,8 +1,8 @@
 {
-  "kit_id": "ghostnet-preview-c11-draft-1",
-  "replaces": "ghostnet-preview-c10-draft-3",
-  "pr1_commit": "cb3ba35a2b667dff5ad531dd70c7715d3c366f42",
-  "papers_commit": "5b73a8dbc774f4482cda103e92ecf7fe79d4e730",
+  "kit_id": "ghostnet-preview-c11-draft-2",
+  "replaces": "ghostnet-preview-c11-draft-1",
+  "pr1_commit": "3a3f793f38d9ecebea49790db6b852b408e012e6",
+  "papers_commit": "c1767275f2b5d99ed0b36d6e49c99e3ddacec2ac",
   "index_commit": "e146bd37f28bb08ca4d5fd28c594c38c9fde130a",
   "installer_commit": "f25da190e5c0b15fe6b62d602e18bcde226bed3a",
   "source_commits": {
@@ -89,6 +89,11 @@
       "papers",
       "docs/ghostnet-preview/PRACTICE.md",
       "practice.html"
+    ],
+    [
+      "papers",
+      "docs/ghostnet-preview/REPORT.md",
+      "report.html"
     ],
     [
       "papers",

@@ -31,7 +31,7 @@ Use these together with the [PR1 installation instructions](../../../PR1.md#inst
 
 ## Evidence and limits
 
-[Bench results](../../pr1/02-proofs.md) and the [evidence register](../../pr1/07-evidence.md) describe the tested builds. The earlier virtual rehearsal cannot prove an unaided physical installation or disconnected behavior for this kit. [Address data](../ADDRESSES.md) is reading only. Never load an upstream roster.
+[Bench results](../../pr1/02-proofs.md) and the [evidence register](../../pr1/07-evidence.md) describe the tested builds. A program completed a [clean install with the final C11 commits](https://github.com/Alex-Pennington/mARScom/issues/137#issuecomment-8262504423) on a virtual computer without a radio. The disconnected rehearsal used the previous candidate. Neither run establishes that a person can finish this kit unaided. [Address data](../ADDRESSES.md) is reading only. Never load an upstream roster.
 
 Alex still decides the licence of the papers, the private route for reports and who answers them. No contact or distribution is authorized.
 

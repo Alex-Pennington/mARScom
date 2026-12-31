@@ -1,5 +1,12 @@
 # Changes
 
+## ghostnet-preview-c11-draft-2
+
+- Replaces ghostnet-preview-c11-draft-1. The C11 installer and index are unchanged.
+- Records the automated clean installation separately from the pending human walkthrough.
+- Both reporting links now open the C11 instructions locally. The start page previously linked to an older report.
+- Includes the PR1 warning about partial queueing. The preview omits the update page and its links. A version refusal ends this attempt.
+
 ## ghostnet-preview-c11-draft-1
 
 - Replaces ghostnet-preview-c10-draft-3 for internal review. Keep prior evidence tied to its original build.
