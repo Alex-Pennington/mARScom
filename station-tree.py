@@ -72,11 +72,15 @@ own={'README.md','PROGRESS.md','CLAUDE.md','.gitignore','CMakeLists.txt'}|target
 def blobs(root,*args):
     rows=(row.split('\t',1) for row in git(root,*args).splitlines())
     return {name:meta.split() for meta,name in rows}
+def places(repo,name):
+    # The station has the screen program below apps/gale-web, and the files of its operator folder at the top.
+    return {name,'apps/gale-web/'+name,name.removeprefix('operator/')} if repo=='mARScom-web' else {name}
 mapped={tuple(line.split()[:2]) for line in (index/'station-files.txt').read_text().splitlines()}
 held={name:meta[1] for name,meta in blobs(station,'ls-files','-s').items()}
 stale=[repo+' '+name for repo in pins if repo!='mARScom-network'
        for name,meta in blobs(base/repo,'ls-tree','-r','HEAD').items()
-       if name not in own and (repo.removeprefix('mARScom-'),name) not in mapped and held.get(name,meta[2])!=meta[2]]
+       if (repo.removeprefix('mARScom-'),name) not in mapped
+       and any(at not in own and held.get(at,meta[2])!=meta[2] for at in places(repo,name))]
 if stale:
     sys.exit('old base files in place of pinned ones, missing from station-files.txt: '+str(stale))
 git(station,'commit','-qm','Assemble mARScom station and test harness')
