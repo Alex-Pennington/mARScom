@@ -1053,3 +1053,4 @@ web src/key-list.test.tsx apps/gale-web/src/key-list.test.tsx
 web src/key-names.test.tsx apps/gale-web/src/key-names.test.tsx
 modem third_party/m110-modem/docs/m110a-timing-steps.md third_party/m110-modem/docs/m110a-timing-steps.md
 modem third_party/m110-modem/test/rx/reencode_window.py third_party/m110-modem/test/rx/reencode_window.py
+web src/frame/help-line.test.tsx apps/gale-web/src/frame/help-line.test.tsx
