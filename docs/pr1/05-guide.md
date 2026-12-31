@@ -1,6 +1,6 @@
 # Alpha test guide | Install, change and restart
 
-**PR1 · Draft · Candidate 10 · No radio**
+**PR1 · Draft · Candidate 11 · No radio**
 
 Do not start a test from this draft. Wait for your invitation. This is an installation from the internet. The planned
 USB stick is not part of this test.
@@ -74,13 +74,15 @@ display**, do not run it again. Continue with item 1.
 
 1. **Select the display.** Select **Local browser**.
 2. **Select the equipment to check.** Select **No transmitter**.
-3. The installer checks the computer. If it refuses, write down the reason and stop.
+3. The installer checks the computer and the two commits. If it refuses, write down the reason. Look in the
+   [known limits](04-limits.md) and stop if the reason is not there.
 4. It asks to install the station programs and the startup check. Type `Y`. Type your password only when the computer
    asks for it. Do not write it in the report.
-5. Wait for stages 0 to 10. Stage 2 (packages) and stage 4 (message core) can take long and show no new text. That is not
-   a fault: do not stop the installer. Stay near the computer: it can ask for your password again during the
-   installation, and then it waits for you. If a stage fails, write down the stage, the name of the failed check and the time. Mark the
-   installation **FAIL** and the later steps **NOT RUN**. Stop there, also when the installer offers to try again.
+5. Wait for stages 0 to 10. Stage 2 (packages) and stage 4 (message core) can take long, on a slow computer hours.
+   From time to time the screen shows **The installer still works**. Do not stop the installer, and do not close the
+   window. Stay near the computer: it can ask for your password again during the installation, and then it waits for you.
+   If a stage fails, write down the stage, the name of the failed check and the time. Mark the installation **FAIL** and
+   the later steps **NOT RUN**. Stop there, also when the installer offers to try again.
 
 ## 4. Enter the station details
 
