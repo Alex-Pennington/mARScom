@@ -131,7 +131,8 @@ contacts of the station. `amateur` is the internal name of ARS.
 | ARS address | TESTA | TESTZ |
 | Contacts | FAR and NEXT | NEXT only |
 
-If a line fails, write **BLOCKED** for that check.
+If a command does not run, write **BLOCKED** for that check. If it runs and shows another value than the table, write
+**FAIL**.
 
 ## 6. Change values and check again
 
