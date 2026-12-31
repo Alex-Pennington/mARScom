@@ -3,10 +3,10 @@
 **Draft for review · 31 December 2026 · Internal · Not for evaluators yet · [mARScom#135](https://github.com/Alex-Pennington/mARScom/issues/135)**
 
 This is the smallest addition to the PR1 test. It starts where the
-[PR1 guide](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/05-guide.md) ends and repeats none of it.
+[PR1 guide](https://github.com/Alex-Pennington/mARScom/blob/f88196a4cbf2d46ccc940b7e2fc1977c7a40dba4/docs/pr1/05-guide.md) ends and repeats none of it.
 The setup, the first restart, the change of one value and the second restart are steps 1 to 6 of that guide, with
 its fictitious values. The stop rules are those of
-[04-limits.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/04-limits.md).
+[04-limits.md](https://github.com/Alex-Pennington/mARScom/blob/f88196a4cbf2d46ccc940b7e2fc1977c7a40dba4/docs/pr1/04-limits.md).
 
 **Practice traffic checks a message on this computer. It does not send it** (decision of Alex,
 [mARScom-web#56](https://github.com/Alex-Pennington/mARScom-web/issues/56)). The exercise gives no receipt, no
@@ -68,7 +68,7 @@ hold here too, and they stop the whole test. Do not change a station value here.
 
 ## Report
 
-The form is the [PR1 report form](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/06-report.txt). It
+The form is the [PR1 report form](https://github.com/Alex-Pennington/mARScom/blob/f88196a4cbf2d46ccc940b7e2fc1977c7a40dba4/docs/pr1/06-report.txt). It
 has the build, the two commits, the system, the computer, the times, the help and the first failed step already.
 The rows for the version check (V1), for P1 to P10, for D1 to D4 and for the restoration are in [REPORT-ROWS.txt](REPORT-ROWS.txt). Fill in both
 files under the same test ID. The privacy rules of the PR1 form hold for these rows too.
@@ -76,7 +76,7 @@ files under the same test ID. The privacy rules of the PR1 form hold for these r
 ## Before any evaluator gets this
 
 - A private way to return the report exists and is confirmed. The PR1 papers have the same open point
-  ([07-evidence.md](https://github.com/Alex-Pennington/mARScom/blob/b526fc0ad4e465770460d1c78636830fcc2359c3/docs/pr1/07-evidence.md#before-use)).
+  ([07-evidence.md](https://github.com/Alex-Pennington/mARScom/blob/f88196a4cbf2d46ccc940b7e2fc1977c7a40dba4/docs/pr1/07-evidence.md#before-use)).
 - Somebody walked P1 to P10 and D1 to D4 on a disposable installation of candidate 10 and wrote down the real lines
   ([mARScom#137](https://github.com/Alex-Pennington/mARScom/issues/137),
   [mARScom#138](https://github.com/Alex-Pennington/mARScom/issues/138)). Until then the column "The screen must
