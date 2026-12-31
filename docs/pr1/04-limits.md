@@ -33,6 +33,10 @@ warning, without private data.
 - **Content check.** In synthetic cases the check showed a wrong text of a long 150S, 300S or 600L message as verified.
   The correction is made and comes in a later version. [Modem 96](https://github.com/Alex-Pennington/mARScom-modem/issues/96),
   [Modem 97](https://github.com/Alex-Pennington/mARScom-modem/issues/97)
+- **One request that queues several messages** (a net tape, a bundle, or a send to a group). When the database is busy for
+  more than 2 seconds, the screen can say that nothing was done, although some of the messages are in the queue. They go
+  out later, and a second try can send a message two times. Look at the OUTBOX before you try again. The correction comes
+  in a later version. [Network 30](https://github.com/Alex-Pennington/mARScom-network/issues/30)
 - **Received messages.** A message that waits for the database when the message core stops is lost. Do not use this
   version for operational traffic.
 
