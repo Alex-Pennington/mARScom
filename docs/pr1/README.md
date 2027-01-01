@@ -1,12 +1,12 @@
 # PR1 | Papers for alpha testers
 
-**Drafts for Alex · candidate 11 · 31 December 2026 · Not for testers yet**
+**Drafts for Alex · candidate 12 · 1 January 2027 · Not for testers yet**
 
 Can a new operator install the station, change a setting and see which values are in use after a restart? The two
 development stations cannot answer that question. These papers prepare a first test on a spare computer with **no radio
 connected**. The test ends with a report.
 
-All pages describe candidate 11, the version in this branch. [PR1.md](../../PR1.md) gives the two exact commits and
+All pages describe candidate 12, the version in this branch. [PR1.md](../../PR1.md) gives the two exact commits and
 the state of PR1.
 
 ## Read in this order
@@ -20,7 +20,7 @@ the state of PR1.
 | [Alpha test guide](05-guide.md) | The steps |
 | [Report form](06-report.txt) | The result |
 | [Evidence and open decisions](07-evidence.md) | For reviewers: sources, and what is not proved |
-| [Update from candidate 10](08-update.md) | Only for a computer that has candidate 10. Not a part of the test |
+| [Update from candidate 10 or 11](08-update.md) | Only for a computer that has candidate 10 or 11. Not a part of the test |
 
 ## Before a tester gets them
 

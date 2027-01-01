@@ -1,6 +1,6 @@
 # Alpha test guide | Install, change and restart
 
-**PR1 · Draft · Candidate 11 · No radio**
+**PR1 · Draft · Candidate 12 · No radio**
 
 Do not start a test from this draft. Wait for your invitation. This is an installation from the internet. The planned
 USB stick is not part of this test.
@@ -145,8 +145,8 @@ If a command does not run, write **BLOCKED** for that check. If it runs and show
 5. Press Enter to finish. Select **Install**. The review must list the new address, the removal of `FAR` and the
    removal of the installed ARS list of node addresses. Write down what it lists. Then type `Y`. The computer can ask
    for your password.
-6. The window of the setup can close by itself at the end, before you can read the result. That is a known fault. The
-   checks show the result.
+6. The window of the setup stays open at the end. Read the result and write down its last text. Then press Enter to close
+   the window.
 7. Do the checks of step 5 now, before the restart. Write down the results.
 8. Restart the computer. Do the checks again.
 
