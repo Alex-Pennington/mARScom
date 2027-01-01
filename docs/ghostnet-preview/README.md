@@ -1,52 +1,39 @@
-# GhostNet technical preview of mARScom C10-PR1
+# GhostNet technical preview · C12-PR1
 
-**Engineering handoff · 30 December 2026 · Internal review · Distribution on hold**
+**Internal review · 1 January 2027 UTC · Clean installation only · Distribution on hold**
 
-[Live plan](https://github.com/Alex-Pennington/mARScom/issues/125) · [First task](https://github.com/Alex-Pennington/mARScom/issues/130) · [PR1 lifecycle](https://github.com/Alex-Pennington/mARScom/blob/pr1/PR1.md) · [Roadmap](https://github.com/Alex-Pennington/mARScom/blob/main/ROADMAP.md)
+[Tracker](https://github.com/Alex-Pennington/mARScom/issues/125) · [Current PR1 status](https://github.com/Alex-Pennington/mARScom/blob/pr1/PR1.md) · [Evidence](https://github.com/Alex-Pennington/mARScom/issues/131) · [Kit draft](https://github.com/Alex-Pennington/mARScom/pull/152)
 
-## Assignment for the coding agent
+A new operator should be able to set up a spare Linux Mint 22.3 computer with no radio, compare the saved and active settings across two restarts, check a practice message and report disconnected behavior. Read [the contract](CONTRACT.md), [installation checks](INSTALL.md), [address note](ADDRESSES.md), [practice card](PRACTICE.md) and [report instructions](REPORT.md).
 
-Start with #130 and #132. Check the release files and inventory the PR1 draft. Post a short table of current evidence, gaps and owners in the trackers before changing anything. Work from approved revisions in the owning repository. Coordinate with the existing PR1 editor through [#20](https://github.com/Alex-Pennington/mARScom/issues/20). Keep the release branch, main, station configuration and bench untouched during this review. Work on one reviewable change per PR. Link the issue, local test commands, observed results and unresolved gaps. The project owner selects staff and decides merges.
+## Version control
 
-The first useful deliverables are a verified version comparison, a list of edits to the PR1 documents and the outline of a GhostNet supplement. Until PR1 catches up, prepare drafts and synthetic examples and record the hold. Do not fill missing tester evidence with a result from an earlier build.
+[PR1 25b13a6a](https://github.com/Alex-Pennington/mARScom/tree/25b13a6ac1ef6befb945431414f622e91097f619) matches the version list, file list, assembly receipt and assembly script of the [tested C12 index](https://github.com/Alex-Pennington/mARScom/tree/495d6b6b2aac39693c8adc2c61086a4046cfc9fc). The installer is [9dcfd5e7](https://github.com/Alex-Pennington/mARScom-station/tree/9dcfd5e77c6b88cfd1ef71adda8b8f0317e7d920). The station and core assemblies are `8d4f53b2` and `be53bfae`. The historical C10 checker on the handoff branch targets the earlier release. Do not use its verdict for C12.
 
-## What the preview should establish
+PR1 links in these source papers follow the review branch for convenience. The kit builder resolves them against the single PR1 revision in its kit.json. Use the built manifest to identify the exact text tested. Repeat the comparison when the revision changes. Reject a changed software pin until the integration lead supplies matching qualification evidence.
 
-Can an independent technical evaluator use a spare Linux computer to set up an ARS station, recover from an ordinary entry error, restart, change one value, practice locally and report exactly what worked without sharing station details? Assess connected installation and disconnected use separately.
+## What has actually been checked
 
-Use stock PR1. Keep one tested set of components and one set of installation instructions. The supplement should help GhostNet evaluators interpret the results. It should contain no new modem, permanent fork, real station roster, automatic tuning, external accounts or control service. No upstream publication, distribution or radio operation is part of this handoff.
+| Build | Evidence | Boundary |
+| --- | --- | --- |
+| C12 | [Project record](https://github.com/Alex-Pennington/mARScom/blob/25b13a6ac1ef6befb945431414f622e91097f619/ROADMAP.md#step-2-complete-the-open-conditions) reports T0, T1, both setups, 27 of 27 T6 steps and exact first message after restart | Development stations on dummy loads only |
+| C12 clean install | [#137](https://github.com/Alex-Pennington/mARScom/issues/137#issuecomment-8272505860) records an automated run on virtual Mint 22.3 without a radio through the first restart and step 5 | No credit for step 6, disconnected practice or a human walk |
+| C11 | [#154](https://github.com/Alex-Pennington/mARScom/pull/154) and [#156](https://github.com/Alex-Pennington/mARScom/pull/156) report matching assemblies, T0 with one skip, T1, both station setups, all 27 T6 steps and exact first message after restart | Development bench and separate earlier integration tests. No credit for an unaided evaluator |
+| C11 clean install | [#137, case D](https://github.com/Alex-Pennington/mARScom/issues/137#issuecomment-8262504423) passed on Linux Mint 22.3 with the final installer and index, without a radio. Both commits matched, radio silence was on after restart and both checks passed | A program drove a virtual computer. This run did not cover the full preview |
+| C10 | [#137](https://github.com/Alex-Pennington/mARScom/issues/137#issuecomment-8260258883) recorded two automated clean installs and one silent version mismatch. [#138](https://github.com/Alex-Pennington/mARScom/issues/138) recorded practice and disconnected checks | A program drove a virtual computer. Keep those observations separate from later builds |
+| Current preview | C12 document review and version checks | No person has walked the complete guide, physical disconnect, report and recovery sequence |
 
-## Baseline checked on 30 December
-
-| Reference | Station assembly | Core assembly | Evidence |
-|---|---|---|---|
-| [C10 PR head](https://github.com/Alex-Pennington/mARScom/tree/0b5a6348b8a222d79f0293900a6a9faf6b9d523f) | `3237e02a` | `03354875` | [#124](https://github.com/Alex-Pennington/mARScom/pull/124) reports two equal assemblies, T0, T1 and a Mint VM test with a simulated radio. The three release files match the main merge. |
-| [C10 merge](https://github.com/Alex-Pennington/mARScom/tree/707c1f3e380c0bee7644570ba0eeef6ce66990b3) | `3237e02a` | `03354875` | Reference for the local comparison. The first C10 trial in [#111](https://github.com/Alex-Pennington/mARScom/issues/111) used an earlier build. |
-| [PR1 at review](https://github.com/Alex-Pennington/mARScom/tree/29d2fb50b6824954b48462548027d42cf1fa0f76) | `3ddb5252` | `422968ef` | C9. All three files differ from C10. [Tester drafts](https://github.com/Alex-Pennington/mARScom/tree/29d2fb50b6824954b48462548027d42cf1fa0f76/docs/pr1) still describe C8. |
-
-The two builds pin the same modem, link and audit revisions. Station, web, network, apps, contracts and harness differ. The review compared files and receipts only. It did not repeat the test suite. Obtain C10 results for Har and Gangleri, including T6 and run verification, before recording qualification. A report on C9 cannot fill this row.
-
-### Recheck locally
-
-From a checkout of this handoff branch, run the commands below with a second, clean checkout of the proposed PR1 commit. The script reads three files and makes no requests.
-
-```sh
-git -C ../marscom-pr1 rev-parse HEAD
-git -C ../marscom-pr1 status --short
-python3 tools/ghostnet_baseline.py ../marscom-pr1
-```
-
-Record the full commit and confirm the checkout is clean and comes from the designated PR1 history. A zero exit means exact content equality with the original C10 set. A nonzero exit means hold and investigate. Compare the receipt, component pins and file list independently if a later maintenance revision is approved. A new build needs its own evidence under PR1.md. Do not change expected hashes merely to get a pass. Matching files alone cannot prove provenance, successful qualification or permission to distribute.
+C12 queues all messages in a single request together or queues none. The desktop setup window stays open for the result. The station window needs at least 1280 pixels of width. The 37 guide cards still await human review. The installer checks incompatible station sources. The guide also verifies checkout and export, covers both removal menus and explains how to close the editor, health notice and startup warning. The supplement distinguishes keyboard and file duplicates, the badge and screen title, the OFF row and help text, sample counts, clock warnings, the temporary To warning and the help suggestion in D1. See the [report rows](REPORT-ROWS.txt).
 
 ## Milestones and work order
 
-### [GN1 · Qualify the C10-PR1 baseline](https://github.com/Alex-Pennington/mARScom/issues/126)
+### [GN1 · Qualify the C12-PR1 baseline](https://github.com/Alex-Pennington/mARScom/issues/126)
 
-Match the approved C10 suite to an immutable PR1 revision, trace the exact validation history and resolve any installation blockers. Held while PR1 still selects C9.
+Match the tested C12 suite to an immutable PR1 revision, trace the exact validation history and resolve any installation blockers. The file comparison is complete. The original task titles predate the C12 cut.
 
-- [#130](https://github.com/Alex-Pennington/mARScom/issues/130) — Identify the C10 build intended for PR1 and compare all release files (can start now)
+- [#130](https://github.com/Alex-Pennington/mARScom/issues/130) — Identify the C12 build intended for PR1 and compare all release files
 - [#131](https://github.com/Alex-Pennington/mARScom/issues/131) — Verify station qualification and decide which results support preview claims (after [#130](https://github.com/Alex-Pennington/mARScom/issues/130))
-- [#132](https://github.com/Alex-Pennington/mARScom/issues/132) — Define the evaluator contract and coordinate with the existing PR1 guide (can start now)
+- [#132](https://github.com/Alex-Pennington/mARScom/issues/132) — Define the evaluator contract and coordinate with the existing PR1 guide
 
 ### [GN2 · Prepare the no-radio evaluation kit](https://github.com/Alex-Pennington/mARScom/issues/127)
 
@@ -74,48 +61,15 @@ Obtain Alex’s decision on a limited external evaluation, then account for each
 
 Use the issues for current status. The first two review tasks can begin immediately. The kit needs release evidence and all three content tasks. Both test paths must pass before the unaided trial. External evaluation needs a separate decision from Alex.
 
-## Evaluator kit and trial design
 
-| Kit component | Required content | How to verify |
-|---|---|---|
-| Start page | Build ID, scope, spare computer, backup, administrative changes, no attached radio, expected time based on actual trials | A new reader identifies the stop rule and restoration plan before starting |
-| Installation guide | Exact station checkout and index revision, dependency source, local browser, No transmitter, test data | A clean installation selects the intended revision without relying on a floating default |
-| GhostNet supplement | Address versus channel distinction, synthetic examples, evidence for each capability and exclusions | Compare with the upstream header and pinned schemas. No operational information in examples |
-| Practice card | One reversible change, two restarts, standalone checks, local practice and exit | Observer records actual screen state and any prompts or assistance |
-| Evidence and recovery | Readable local report, support matrix, known defects, restoration steps, private return route | A reader can finish the report disconnected and restore the test machine |
-| Manifest | Kit ID, source revisions, file hashes and sizes, licences, change log and superseded versions | Rebuild, compare and check internal links without external networking |
+## Review decisions
 
-Start with Linux Mint 22.3 x86-64 in local-browser mode. The [C10 operator guide](https://github.com/Alex-Pennington/mARScom-station/blob/2886adfae386644e652febaeff495ee874e6d628/docs/operator-setup.md) requires downloads or mirrors. The [installer](https://github.com/Alex-Pennington/mARScom-station/blob/2886adfae386644e652febaeff495ee874e6d628/scripts/install.sh) can default to main. Its USB check concerns radio interfaces. The installer can disable ModemManager. Use a disposable target with a restoration plan. Record Ubuntu, Pi, monitor and radio combinations outside the tested configuration separately.
+No tester start until a person walks the current instructions on a physical computer, the results are reviewed and Alex authorizes the preview. Ask Skuld before requesting another rehearsal. Keep station work, upgrades and the [bootable appliance](https://github.com/Alex-Pennington/mARScom/issues/59) separate. No distribution, invitation, upstream contact or merge is authorized here.
 
-### Test matrix
+Keep three decisions open for Alex.
 
-| Case | Fixture and action | Required observation |
-|---|---|---|
-| A | Clean VM with empty caches, first install and repeat from clean state | Exact version and successful checks on both runs. Record dependency sources and duration |
-| B | Invalid input, missing dependency, interrupted install, mismatched version | Explicit failure or correction. No false success. Stop that run and start a separate recovery case |
-| C | No transmitter, restart, edit, restart | Chosen values persist. EMCON state and absent transmit path agree with the setup |
-| D | Remove external network access after setup, keep loopback | Record local UI, help, edit, practice and restart separately. Record every outside dependency |
-| E | Compose, check and exit practice, including cancel and restart | No live queue change, unintended keying request or false delivery result |
-| F | Internal evaluator on a spare physical computer | Same steps from the packaged guide, recorded help, actual times, private report and successful restoration |
-| G | Limited opt-in pilot after approval | Report outcomes by immutable kit ID, pause on red flags and secure a separate exit decision |
+- Licence for the papers
+- Private route for reports
+- Person responsible for answering reports
 
-The [practice decision](https://github.com/Alex-Pennington/mARScom-web/issues/56) allows local message checks only. The [upstream HFN file](https://github.com/s2underground/GhostNet/blob/main/hfn-ale-net.csv) contains slot numbers and addresses. Neither the practice exercise nor the address data establishes a live GhostNet link. Record unsupported or untested behavior plainly. Keep the full [USB and ten-step effort](https://github.com/Alex-Pennington/mARScom/issues/59) and real bench qualification in their existing workstreams.
-
-## Review and reporting
-
-Use the [working report](REPORT.md) to review the official PR1 form. Summarize results by kit revision, including all incomplete trials. Count an assisted completion separately. Record unaided completions divided by starts, failure count by first failed step, install time and offline limitations. Give raw counts for small samples. Do not infer hardware support from a VM or combine results from different release pins.
-
-- **Stop the exercise** on a failed stage, lock warning or a mismatch. Mark the first failure FAIL and remaining steps NOT RUN. Mark an unmet prerequisite BLOCKED. Keep only the minimum sanitized evidence.
-- **Hold distribution** on an unexpected transmission request, mixed versions, sensitive data exposure or unintended system change. Preserve local evidence privately. Escalate to the project owner. Reproduce on disposable fixtures, correct through the owning repo, and retest affected cases before reconsideration.
-- **Proceed to review** when the released pins and evidence match, the kit is reproducible, one unaided internal physical trial passes, limitations are accurate and a private reporting route is confirmed. These are proposed preview criteria. Alex decides whether and to whom to distribute. No public release or GhostNet endorsement follows automatically.
-
-## GitHub milestone administration
-
-The four linked milestone issues are usable immediately. If native milestones are missing, an authenticated project maintainer or coding agent with issue write authority can run the following commands from the handoff checkout.
-
-```sh
-python3 tools/ghostnet_milestones.py
-python3 tools/ghostnet_milestones.py --apply
-```
-
-The first command only reads GitHub. The second creates missing milestones from [milestones.json](milestones.json) and verifies the 12 task assignments. It skips matching assignments and stops before writes on unexpected titles, conflicting assignments or changed milestone definitions. Rerun after partial interruption. Keep the umbrella and four tracking issues outside the native milestones so progress counts only the work items. This one-time administration step is independent of installation and local tests.
+Keep only sanitized outcomes by exact build and kit ID. Record failures, skipped steps, hints and recovery separately. Pause on version drift, unsafe prompts or data exposure. Use the live issue chain to track corrections.

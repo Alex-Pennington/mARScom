@@ -1,45 +1,11 @@
-# GhostNet preview evaluation record
+# Preview reporting
 
-**Internal working copy. Reconcile with the approved PR1 form before use.**
+**Internal review · Candidate 12 · No distribution**
 
-Use a random run ID. Keep the original report private. Send only through the agreed private route. Do not include call signs, personal names, device serials, credentials, actual contacts, frequencies, recordings, private modules, screenshots or unredacted logs.
+Keep one [PR1 report](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/06-report.txt) and [supplemental record](REPORT-ROWS.txt) per attempt. Use the same invented test ID on both. Save them off the test computer before recovery. The first form holds the machine, steps 1–6, elapsed time and assistance. The second adds V1, P1–P10, D1–D4 and R1.
 
-| Field | Value |
-|---|---|
-| Run ID and UTC date | |
-| Kit identifier and manifest check | |
-| PR1 index commit and station commit | |
-| VM or physical machine, CPU class, RAM, disk type | |
-| OS, browser version and local display mode | |
-| Setup dependency source and network state | |
-| No radio attached, backup and restoration plan confirmed | |
-| Assistance provided and step | |
-| Time to install and total test time | |
+Record the first divergence and its short sanitized text. A hint is help. Mark PASS if the result matches. If a check runs and shows a different value, mark FAIL. If the check cannot run, mark BLOCKED. Mark each step you did not attempt NOT RUN. Record recovery separately even after a stop.
 
-Record PASS, FAIL, BLOCKED or NOT RUN. An unmet prerequisite is BLOCKED. Stop after the first failure and mark later steps NOT RUN. Perform recovery as a separate controlled task. End the exercise on a version mismatch, a failed stage, any request to key a radio or an unexpected change.
+For the station call and addresses, enter only the fictitious values from the PR1 test card. If a real value appears, record the mismatch without copying it. Omit real calls and addresses, personal details, passwords, recordings, raw logs and screenshots.
 
-| Check | Result | Observation, elapsed time and help |
-|---|---|---|
-| Correct computer, permissions, backup and version | | |
-| Guided installation and all checks | | |
-| ARS, No transmitter and synthetic input accepted | | |
-| First restart, active settings and EMCON | | |
-| Edit one synthetic value and confirm it after the second restart | | |
-| Disconnected local browser, help and setup checks | | |
-| Local practice check and cancellation | | |
-| Exit practice with no live queue change | | |
-| Complete report offline | | |
-| Restore the disposable system or record separate recovery result | | |
-
-## If a check stops
-
-- First failed step or unmet prerequisite
-- Expected and observed state
-- Sanitized check name and time to failure
-- Previous successful step
-- Help or workaround used, if any
-- Related run ID for a separate recovery or retest
-
-## Reviewer summary
-
-Record the version, assisted or unaided outcome, affected claim, issue link, proposed severity, recovery status and retest decision. A local practice check cannot establish delivery or radio compatibility. A disconnected session after installation cannot establish a disconnected installation.
+The reviewer groups results by kit and build, keeps assisted attempts separate and records recovery and any proposed retest. Keep reports private. Alex has yet to decide how they will be returned and who will answer them.
