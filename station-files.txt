@@ -1032,6 +1032,7 @@ station templates/station-characterization/profile.schema.json templates/station
 web src/confirm/ConfirmPanel.tsx apps/gale-web/src/confirm/ConfirmPanel.tsx
 web src/confirm/protected.test.ts apps/gale-web/src/confirm/protected.test.ts
 web src/confirm/protected.ts apps/gale-web/src/confirm/protected.ts
+web src/frame/guards.test.ts apps/gale-web/src/frame/guards.test.ts
 web src/frame/guards.ts apps/gale-web/src/frame/guards.ts
 web src/frame/help-marks.tsx apps/gale-web/src/frame/help-marks.tsx
 web src/keys.ts apps/gale-web/src/keys.ts
