@@ -29,7 +29,42 @@ message after a restart (a person must type the disk password), and the payload 
 
 ## Step 2. Complete the open conditions
 
-**Tested version: candidate 11, 2026-12-31.** Index `e146bd3`, station tree commit `f65d8a2`. T0 passed (32 checks passed, 1
+**Tested version: candidate 12, 2027-01-01.** Index `495d6b6`, station tree commit `8d4f53b`. T0 passed. T1 passed. The new
+setups of Gangleri and Har passed. T6 passed at its first run: all 27 station steps in one run on Gangleri and Har, into dummy
+loads. After T6, Gangleri was restarted and sent the first message: 11 keys, and Har had the exact text.
+`run_record.py verify` passes for the T0, T1, T6 and first message runs. It was the only freeze.
+
+New in candidate 12:
+- A request that puts several messages in the queue puts all of them there, or none (mARScom-network #30). In candidates
+  10 and 11, some messages of a failed request could stay in the queue and go out later.
+- The screen says the reason before "Send it?" when the PTT line step or FIRST ON AIR is missing, with the place that
+  corrects it (mARScom-web #59). A long refusal wraps in the window.
+- The setting "Key by CAT command" is gone. A stored yes is read as no (mARScom-apps #68).
+- The screen shows a list of its keys (mARScom-web #62).
+- 37 guide cards are new (mARScom-apps #67), and EMCON, RESENDS and MSG-OUTBOX are corrected. No person has read the
+  cards. The three corrections are not part of the set that Alex approved.
+- The content check of 110A also examines the last bits of a message (mARScom-modem #96 and #97).
+- Station Setup: its window from the desktop menu stays open, and its texts after a transmit test are true
+  (mARScom-station #171, #172, #173 and #175).
+- FIRST ON AIR permits a dummy load or the antenna. On an antenna, the operator is responsible for a free channel that he
+  is permitted to use.
+- The unit group has a name, `harness.py run units`, and says which tests did not run and why (mARScom-harness #52).
+
+An update from candidate 11 and a clean installation were made on virtual computers with Linux Mint 22.3 and a simulated
+radio, on the third of six joins. The values, the contacts and a waiting message stayed. When the person forgets the line
+for the new station folder or the line for the version list, the installer of candidate 11 stops and changes nothing.
+
+The unit group ran before the freeze: 28 of 29 targets passed, one of them after its test was corrected. One target is not
+complete, because one of its files needs a checkout of the cluster project.
+
+Not in this test: MELPe voice (it is not installed), the payload modes other than 600S, 75S, 75L and 1200S, a first
+message on a real station with EMCON released before, a complete Station Setup on a computer with a real radio, a radio
+with separate adapters for control and PTT, the 29 radio models, Ubuntu 24.04, and an installation with a monitor. The page
+needs a window of 1280 pixels. Open: mARScom-station #165, mARScom-apps #59, #60 and #63, mARScom-web #50, #54 and #65.
+
+The version before it is candidate 11, 2026-12-31.
+
+**Candidate 11, 2026-12-31.** Index `e146bd3`, station tree commit `f65d8a2`. T0 passed (32 checks passed, 1
 skipped: there is no lint configuration). T1 passed (39 checks). The new setups of Gangleri and Har passed. T6 passed at
 its first run: all 27 station steps in one run on Gangleri and Har, into dummy loads. After T6, Gangleri was restarted
 and sent the first message: 11 keys, and Har had the exact text. `run_record.py verify` passes for the T0, T1, T6 and
@@ -259,7 +294,7 @@ that date.
 10. Make a list of what the installation needs (#60). The list is complete: `docs/installation-needs.md`. The test
     installation is done in part. Candidate 7 was installed on a clean virtual computer with Linux Mint 22.3, without a
     screen and without a radio (mARScom-station #144; `docs/installation-needs.md`, section 8). Candidate 10 was installed
-    there with Station Setup and a simulated radio, and candidate 11 also as an update. Open: an installation
+    there with Station Setup and a simulated radio, and candidates 11 and 12 also as an update. Open: an installation
     with a monitor, a receiver, a transmitter on a Pi, no network, and one by an operator who gets no help. The list has:
     - each file that the install script gets from the network, and what the network must supply
     - each value that applies only to Gangleri or Har
