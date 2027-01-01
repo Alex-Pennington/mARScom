@@ -4,14 +4,14 @@ Read [MANIFEST.txt](MANIFEST.txt) for the exact PR1 pages, supplementary papers,
 
 | Material | Revision |
 | --- | --- |
-| Station installer | `f25da190e5c0b15fe6b62d602e18bcde226bed3a` |
-| mARScom-web | `9f5f4ab70bd72145d74307f30b395896a2922229` |
-| mARScom-apps | `35b6d11e3b077dcd24086b456fde0bea35d19c67` |
+| Station installer | `9dcfd5e77c6b88cfd1ef71adda8b8f0317e7d920` |
+| mARScom-web | `ea68ebd6abc346cdaca9f2ee0f917460a0282edc` |
+| mARScom-apps | `2f736c919c316416ea444131758dded96be08850` |
 | Upstream file, link only | `7364b4155b5f881dd66803d5a5f05e644e5959b6` |
 
 ## Downloads outside the kit
 
-Use a clean Mint 22.3 computer. Git, system packages, build tools, audio libraries and chrony come from operating system repositories. Their versions can change. The installer fetches the selected index and component sources from GitHub. The web build needs npm packages. The index pins the project components. See the [installer source](https://github.com/Alex-Pennington/mARScom-station/blob/f25da190e5c0b15fe6b62d602e18bcde226bed3a/scripts/install.sh). Size and installation time on the evaluator’s machine remain unknown.
+Use a clean Mint 22.3 computer. Git, system packages, build tools, audio libraries and chrony come from operating system repositories. Their versions can change. The installer fetches the selected index and component sources from GitHub. The web build needs npm packages. The index pins the project components. See the [installer source](https://github.com/Alex-Pennington/mARScom-station/blob/9dcfd5e77c6b88cfd1ef71adda8b8f0317e7d920/scripts/install.sh). Size and installation time on the evaluator’s machine remain unknown.
 
 ## Licences and reporting
 

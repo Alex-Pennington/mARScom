@@ -141,6 +141,14 @@ def clean_install_text(source, text):
     """Leave any upgrade procedure out of the clean-install preview."""
     if source == "PR1.md":
         text = re.sub(r"(?ims)^## (?:how to )?(?:updat(?:e|ing)|upgrad(?:e|ing))\b.*?(?=^## |\Z)", "", text)
+    if source == "docs/pr1/05-guide.md":
+        # The preview ends the attempt even when the general guide allows a retry.
+        retry = ("This is the one case in\n"
+                 "   which you start again: do what the [known limits](04-limits.md) say, and write it down as a hint.")
+        if text.count(retry) != 1:
+            sys.exit("Review the PR1 guide refusal rule before rebuilding")
+        text = text.replace(retry, "**Stop this attempt.** Record the refusal and mark later steps NOT RUN. "
+                            "See [known limits](04-limits.md).")
     if "08-update.md" not in text:
         return text
     # Only adapt the reviewed references in the rendered preview. Keep PR1 intact.
@@ -314,7 +322,12 @@ def check(folder, config):
         for commit in sorted(set(re.findall(r"\b[0-9a-f]{40}\b", text)) - known):
             bad.append(f"{name}: a commit that kit.json does not name: {commit}")
         if name not in kit["older_versions_allowed"]:
-            for m in re.finditer(r"(?i)\b(?:candidates? |c)(?:[1-9]|10)\b", text):
+            # Only these two historical observations belong on the C12 support page.
+            current = text
+            if name == "pr1-03-support.html":
+                current = current.replace("With candidate 10 the installation used about 1.5 GB.", "", 1)
+                current = current.replace("The tone of Station Setup used it with candidate 11", "", 1)
+            for m in re.finditer(r"(?i)\b(?:candidates? |c)(?:[1-9]|10|11)\b", current):
                 bad.append(f"{name}: an older version: {m[0]}")
         for m in re.finditer(r"\bgit(?: +-C +\S+)? +(?:checkout|switch) +(\S+)|MARSCOM_INDEX_REF=([^\s,;)]*)", text):
             if (m[1] or m[2]) not in ((installer, "INSTALLER", "SUPPLEMENT") if m[1] else (index, "INDEX", "...")):
@@ -324,6 +337,10 @@ def check(folder, config):
                 bad.append(f"{name}: looks like a {what}: {m[0]}")
     for name, page in pages.items():
         raw = (folder / name).read_text()
+        if name in ("pr1-05-guide.html", "pr1-04-limits.html"):
+            required = "Stop this attempt." if name == "pr1-05-guide.html" else "Stop here."
+            if required not in raw or "you start again" in raw:
+                bad.append(f"{name}: version refusal must end the attempt")
         if page.loads:
             bad.append(f"{name}: loads {page.loads}")
         for url in page.links:

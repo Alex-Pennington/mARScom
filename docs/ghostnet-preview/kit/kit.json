@@ -1,16 +1,16 @@
 {
-  "kit_id": "ghostnet-preview-c11-draft-3",
-  "replaces": "ghostnet-preview-c11-draft-2",
-  "pr1_commit": "31857ea1ad50c006d4491865a1feeefe16fcc56b",
-  "papers_commit": "a355aae8681a79e12f38e3ed01bcd5f5c9ee6368",
-  "index_commit": "e146bd37f28bb08ca4d5fd28c594c38c9fde130a",
-  "installer_commit": "f25da190e5c0b15fe6b62d602e18bcde226bed3a",
+  "kit_id": "ghostnet-preview-c12-draft-1",
+  "replaces": "ghostnet-preview-c11-draft-3",
+  "pr1_commit": "25b13a6ac1ef6befb945431414f622e91097f619",
+  "papers_commit": "2ff2e09af54ffe2da2c2dcb4c7330223aa314f09",
+  "index_commit": "495d6b6b2aac39693c8adc2c61086a4046cfc9fc",
+  "installer_commit": "9dcfd5e77c6b88cfd1ef71adda8b8f0317e7d920",
   "source_commits": {
-    "mARScom-web": "9f5f4ab70bd72145d74307f30b395896a2922229",
-    "mARScom-apps": "35b6d11e3b077dcd24086b456fde0bea35d19c67",
+    "mARScom-web": "ea68ebd6abc346cdaca9f2ee0f917460a0282edc",
+    "mARScom-apps": "2f736c919c316416ea444131758dded96be08850",
     "GhostNet": "7364b4155b5f881dd66803d5a5f05e644e5959b6",
-    "assembled station": "f65d8a22c6704582f378cb6b830114a3e732d243",
-    "assembled core": "b8e51f3221ca1c82982f43cf196cd3d959a310fd"
+    "assembled station": "8d4f53b2e71c0905ddc79b8bc600cf10faf07bfd",
+    "assembled core": "be53bfaea479f4bd9d3974d8317edfa063e72510"
   },
   "older_versions_allowed": {
     "pr1-02-proofs.html": "Previous evidence and exclusions",

@@ -1,5 +1,13 @@
 # Changes
 
+## ghostnet-preview-c12-draft-1
+
+- Replaces ghostnet-preview-c11-draft-3. PR1 25b13a6a uses installer 9dcfd5e7 and index 495d6b6b.
+- Requires a window at least 1280 pixels wide and records the setup result before Enter closes the window.
+- C12 queues a request in full or queues nothing. Any live queue change still ends practice.
+- The automated clean installation reached step 5. The human walk and review of 37 guide cards remain open.
+- The local guide ends the attempt on a version refusal, even where upstream allows a retry.
+
 ## ghostnet-preview-c11-draft-3
 
 - Replaces ghostnet-preview-c11-draft-2. The C11 installer and index are unchanged.
