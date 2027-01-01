@@ -33,9 +33,9 @@ separate entries. When you remove one, the other can stay.
 Read the [requirements](03-support.md). Open a copy of the [report form](06-report.txt). Write down the start time. If
 you need help at a step, write down that step. A hint counts as help.
 
-**Switch the screen lock off for this test.** The installation takes half an hour or more, and a locked screen can hide a
-password question. In the menu, open **Screensaver** and switch off the lock and the delay. If you leave it on, unlock
-the screen from time to time and look.
+**Watch the screen lock.** Allow half an hour or more for the installation. A locked screen can hide a password
+question. Unlock the screen from time to time and look. Or open **Screensaver** in the menu, switch the lock off, and
+switch it on again after the test.
 
 If **Update Manager** opens, close it. Do not start updates during the test.
 
@@ -49,10 +49,13 @@ uses `sudo`, and the computer can ask for your password:
 ```sh
 sudo apt update
 sudo apt install git
-git --version
 ```
 
-If the computer asks **Do you want to continue? [Y/n]**, type `Y`.
+If this command asks **Do you want to continue? [Y/n]**, type `Y`. Then run:
+
+```sh
+git --version
+```
 
 When `git --version` prints a version, run these lines as your normal user, without `sudo`. Put your two commits in place
 of INSTALLER and INDEX.
@@ -66,7 +69,7 @@ git rev-parse HEAD
 printenv MARSCOM_INDEX_REF
 ```
 
-`git checkout` prints a long text with the words **detached HEAD**. That is correct here.
+`git checkout` may print a long text with the words **detached HEAD**. That is correct here.
 
 The last two lines show the two commits. Compare them with your invitation. If one is different, stop.
 
@@ -99,8 +102,8 @@ display**, do not run it again. Continue with item 1.
 
 The setup starts by itself after the installation. The bold words are on the screen.
 
-Before the setup, the installer can also show the address `http://127.0.0.1:4101/` to give the call of the station there.
-Do not use it now. Give the call in the setup, as below.
+**Wait for the setup.** Before it starts, the installer can show the address `http://127.0.0.1:4101/` and say that you can
+give the call of the station there. Do not use it now. Give the call in the setup, as below.
 
 1. Enter the station call of the test card. If the setup says that the station has another call already, stop: the
    computer is not clean.
@@ -124,7 +127,9 @@ Restart the computer and sign in. Open `http://127.0.0.1:4101/` in the browser. 
 (EMCON) is **on**.
 
 Without a radio, the screen also shows some warnings. These are expected: **health warn, 1 problem(s)**, **station
-controller isn't answering**, **RX not available** and **TX ORDER OFF**. Write them down and continue.
+controller isn't answering**, **RX not available** and **TX ORDER OFF**. Open the health screen and write down what the
+problem is. Compare each warning with the [known limits](04-limits.md). Continue only when it is listed there or here,
+and radio silence is on. If you see another warning, write it down and stop.
 
 Then run these lines in a terminal, one at a time. They change nothing and send nothing.
 
