@@ -1,6 +1,6 @@
-# GhostNet technical preview · C11-PR1
+# GhostNet technical preview · C12-PR1
 
-**Internal review · 31 December 2026 · Clean installation only · Distribution on hold**
+**Internal review · 1 January 2027 UTC · Clean installation only · Distribution on hold**
 
 [Tracker](https://github.com/Alex-Pennington/mARScom/issues/125) · [Current PR1 status](https://github.com/Alex-Pennington/mARScom/blob/pr1/PR1.md) · [Evidence](https://github.com/Alex-Pennington/mARScom/issues/131) · [Kit draft](https://github.com/Alex-Pennington/mARScom/pull/152)
 
@@ -8,7 +8,7 @@ A new operator should be able to set up a spare Linux Mint 22.3 computer with no
 
 ## Version control
 
-The [C11 comparison](https://github.com/Alex-Pennington/mARScom/issues/130) confirms byte equality of the PR1 version list, file list, assembly receipt and assembly script against the [tested C11 index](https://github.com/Alex-Pennington/mARScom/tree/e146bd37f28bb08ca4d5fd28c594c38c9fde130a). The installer is [f25da190](https://github.com/Alex-Pennington/mARScom-station/tree/f25da190e5c0b15fe6b62d602e18bcde226bed3a). The station and core assemblies are `f65d8a22` and `b8e51f32`. The historical C10 checker on the handoff branch targets the earlier release. Do not use its verdict for C11.
+[PR1 25b13a6a](https://github.com/Alex-Pennington/mARScom/tree/25b13a6ac1ef6befb945431414f622e91097f619) matches the version list, file list, assembly receipt and assembly script of the [tested C12 index](https://github.com/Alex-Pennington/mARScom/tree/495d6b6b2aac39693c8adc2c61086a4046cfc9fc). The installer is [9dcfd5e7](https://github.com/Alex-Pennington/mARScom-station/tree/9dcfd5e77c6b88cfd1ef71adda8b8f0317e7d920). The station and core assemblies are `8d4f53b2` and `be53bfae`. The historical C10 checker on the handoff branch targets the earlier release. Do not use its verdict for C12.
 
 PR1 links in these source papers follow the review branch for convenience. The kit builder resolves them against the single PR1 revision in its kit.json. Use the built manifest to identify the exact text tested. Repeat the comparison when the revision changes. Reject a changed software pin until the integration lead supplies matching qualification evidence.
 
@@ -16,20 +16,22 @@ PR1 links in these source papers follow the review branch for convenience. The k
 
 | Build | Evidence | Boundary |
 | --- | --- | --- |
+| C12 | [Project record](https://github.com/Alex-Pennington/mARScom/blob/25b13a6ac1ef6befb945431414f622e91097f619/ROADMAP.md#step-2-complete-the-open-conditions) reports T0, T1, both setups, 27 of 27 T6 steps and exact first message after restart | Development stations on dummy loads only |
+| C12 clean install | [#137](https://github.com/Alex-Pennington/mARScom/issues/137#issuecomment-8272505860) records an automated run on virtual Mint 22.3 without a radio through the first restart and step 5 | No credit for step 6, disconnected practice or a human walk |
 | C11 | [#154](https://github.com/Alex-Pennington/mARScom/pull/154) and [#156](https://github.com/Alex-Pennington/mARScom/pull/156) report matching assemblies, T0 with one skip, T1, both station setups, all 27 T6 steps and exact first message after restart | Development bench and separate earlier integration tests. No credit for an unaided evaluator |
 | C11 clean install | [#137, case D](https://github.com/Alex-Pennington/mARScom/issues/137#issuecomment-8262504423) passed on Linux Mint 22.3 with the final installer and index, without a radio. Both commits matched, radio silence was on after restart and both checks passed | A program drove a virtual computer. This run did not cover the full preview |
-| C10 | [#137](https://github.com/Alex-Pennington/mARScom/issues/137#issuecomment-8260258883) recorded two automated clean installs and one silent version mismatch. [#138](https://github.com/Alex-Pennington/mARScom/issues/138) recorded practice and disconnected checks | A program drove a virtual computer. Keep those observations separate from C11 |
-| Current preview | Review of the C11 sources and revision checks | No person has walked the complete guide, physical disconnect, report and recovery sequence |
+| C10 | [#137](https://github.com/Alex-Pennington/mARScom/issues/137#issuecomment-8260258883) recorded two automated clean installs and one silent version mismatch. [#138](https://github.com/Alex-Pennington/mARScom/issues/138) recorded practice and disconnected checks | A program drove a virtual computer. Keep those observations separate from later builds |
+| Current preview | C12 document review and version checks | No person has walked the complete guide, physical disconnect, report and recovery sequence |
 
-The installer now checks incompatible station sources. The guide also verifies checkout and export, covers both removal menus and explains a closing editor window, health notice and startup warning. The supplement distinguishes keyboard and file duplicates, the badge and screen title, the OFF row and help text, sample counts, clock warnings, the temporary To warning and the help suggestion in D1. See the [report rows](REPORT-ROWS.txt).
+C12 queues all messages in a single request together or queues none. The desktop setup window stays open for the result. The station window needs at least 1280 pixels of width. The 37 guide cards still await human review. The installer checks incompatible station sources. The guide also verifies checkout and export, covers both removal menus and explains how to close the editor, health notice and startup warning. The supplement distinguishes keyboard and file duplicates, the badge and screen title, the OFF row and help text, sample counts, clock warnings, the temporary To warning and the help suggestion in D1. See the [report rows](REPORT-ROWS.txt).
 
 ## Milestones and work order
 
-### [GN1 · Qualify the C11-PR1 baseline](https://github.com/Alex-Pennington/mARScom/issues/126)
+### [GN1 · Qualify the C12-PR1 baseline](https://github.com/Alex-Pennington/mARScom/issues/126)
 
-Match the approved C11 suite to an immutable PR1 revision, trace the exact validation history and resolve any installation blockers. The file comparison is complete. The original task titles predate the C11 cut.
+Match the tested C12 suite to an immutable PR1 revision, trace the exact validation history and resolve any installation blockers. The file comparison is complete. The original task titles predate the C12 cut.
 
-- [#130](https://github.com/Alex-Pennington/mARScom/issues/130) — Identify the C11 build intended for PR1 and compare all release files
+- [#130](https://github.com/Alex-Pennington/mARScom/issues/130) — Identify the C12 build intended for PR1 and compare all release files
 - [#131](https://github.com/Alex-Pennington/mARScom/issues/131) — Verify station qualification and decide which results support preview claims (after [#130](https://github.com/Alex-Pennington/mARScom/issues/130))
 - [#132](https://github.com/Alex-Pennington/mARScom/issues/132) — Define the evaluator contract and coordinate with the existing PR1 guide
 

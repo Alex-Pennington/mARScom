@@ -1,6 +1,6 @@
 # Practice card
 
-**Candidate 11 · Internal review · No radio**
+**Candidate 12 · Internal review · No radio**
 
 Use this card only after [PR1 steps 1–6](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/05-guide.md) and [V1](INSTALL.md#check-after-the-setup) pass. Keep the two report files on another device or on paper. Use invented words. A practice check supplies no radio signal, message delivery or receipt.
 
@@ -9,6 +9,8 @@ Use this card only after [PR1 steps 1–6](https://github.com/Alex-Pennington/mA
 Leave real radio silence (EMCON) on. Do not press F11. If a send question opens, decline it with `n` and stop. Stop for a radio connection, an unlocked transmitter, a live queue change or radio silence off on the real station. Record the first problem and mark later steps NOT RUN.
 
 The left side of the title bar can show the **TRAINING** screen name even when practice is off. The badge on the right, the ON or OFF row and the band below the title identify the active store. The help line warns that the real station could still transmit. That general warning is separate from the live band. In practice, **practice EMCON off** refers to the simulated copy. Wait for the band to confirm that the real station is in radio silence before continuing.
+
+C12 queues a multi-message request in full or leaves it out entirely. Practice must add nothing to the live queue. Never submit a live request to check this rule.
 
 ## Practice checks
 
@@ -42,4 +44,4 @@ After P10, unplug any network cable. For Wi-Fi, have the computer forget any net
 
 If the computer reconnects at D3, mark D3 FAIL and D4 NOT RUN. If you cannot check the connection, mark D3 BLOCKED and D4 NOT RUN. Neither result demonstrates a disconnected restart.
 
-Use the [report instructions](REPORT.md). The earlier test disconnected a virtual link. A person has yet to walk these C11 steps, including a physical disconnect. The exercise cannot establish long-term clock accuracy, zero outside requests or installation without internet.
+Use the [report instructions](REPORT.md). The earlier test disconnected a virtual link. D1 checks whether help opens. It cannot establish the accuracy of the 37 guide cards, which await human review. A person has yet to walk these C12 steps, including a physical disconnect. The exercise cannot establish long-term clock accuracy, zero outside requests or installation without internet.

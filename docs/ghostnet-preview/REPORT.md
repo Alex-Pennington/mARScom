@@ -1,6 +1,6 @@
 # Preview reporting
 
-**Internal review · Candidate 11 · No distribution**
+**Internal review · Candidate 12 · No distribution**
 
 Keep one [PR1 report](https://github.com/Alex-Pennington/mARScom/blob/pr1/docs/pr1/06-report.txt) and [supplemental record](REPORT-ROWS.txt) per attempt. Use the same invented test ID on both. Save them off the test computer before recovery. The first form holds the machine, steps 1–6, elapsed time and assistance. The second adds V1, P1–P10, D1–D4 and R1.
 

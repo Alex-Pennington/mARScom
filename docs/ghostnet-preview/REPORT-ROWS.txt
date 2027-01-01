@@ -1,9 +1,9 @@
 mARScom    GHOSTNET PREVIEW    EXTRA REPORT ROWS    DRAFT    NO RADIO
 
 Use this file together with the PR1 report form, with the same test ID.
-Send both only by the approved private route.
+Hold both privately until Alex approves a reporting route.
 Do not include names, real calls, real addresses, passwords, keys,
-frequencies, raw logs, recordings or unedited screenshots.
+frequencies, raw logs, recordings or screenshots.
 
 Keep both files on another device or on paper. The restoration at the
 end erases everything on the test computer.
@@ -47,7 +47,8 @@ First step with the cable out that was different _____________________
 Time for P1 to P10 (minutes) _________   D1 to D4 (minutes) __________
 Help received in a P or D step? Which one ____________________________
 
-Setup window closed before result? ___________________________________
+Station window at least 1280 pixels wide? ____________________________
+Step 6 stayed open until Enter? Last text (sanitized) ________________
 Health or startup notice after removing private details ______________
 P3 sample counts if visible, clock notice _____________________________
 P4 To warning before and after leaving the field ______________________
