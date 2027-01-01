@@ -45,6 +45,9 @@ If one is different or missing, **do not run the installer.** Close the terminal
 scripts/install.sh --guided
 ```
 
+**After the stages, before the list YOUR VALUES, the installer tells you to press F11 and then `y`. Do not do that.** It turns
+radio silence off.
+
 | Screen | Answer |
 | --- | --- |
 | Select the display | Local browser |
@@ -58,8 +61,6 @@ scripts/install.sh --guided
 The update takes about 20 minutes, or longer on a slow computer. During the long stage the screen shows
 **The installer still works**. After the `N` the setup ends without a text that says "complete". That is correct: step 4 shows
 the result.
-
-**At the end the installer tells you to press F11 and then `y`. Do not do that.** It turns radio silence off.
 
 ## 4. Restart and check
 
@@ -92,7 +93,7 @@ Then do the checks of [step 5 of the guide](05-guide.md#5-restart-and-check), wi
 | Update without the `git checkout` line | The installer stopped before any change | The versions were mixed, and all checks reported success. The two numbers show it |
 | The same station, then all lines | Passed | Repaired |
 
-The station call, the contacts, the node addresses and one waiting message stayed in all cases. Radio silence was on after
-each restart. A program typed the lines. Not tested: a person, a real computer, Ubuntu 24.04, a station with a radio, and a
-message sent or received after the update. Source: the report of the integration lead of 1 January 2027, with the final
-commits.
+The station call, the contacts, the node addresses and one waiting message stayed after each update and each repair. Radio silence was on after
+each restart. A program typed the lines. Not tested: a person, a desktop
+terminal, an interrupted update, a real computer, Ubuntu 24.04, a station with a radio, and a
+message sent or received after the update. Source: the [comment of 1 January 2027](https://github.com/Alex-Pennington/mARScom/issues/137#issuecomment-8272505860) in mARScom 137, with the final commits.

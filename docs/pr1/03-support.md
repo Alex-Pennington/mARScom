@@ -13,7 +13,7 @@ still fail in a later step.
 | System | Linux Mint **22.3** or Ubuntu **24.04**, with systemd, a desktop and a browser. The clean installation was tested on Mint 22.3 only |
 | Tools | Git and Python 3 |
 | Account | A normal user who can run `sudo`. Run the installer as that user, not as root |
-| Storage | At least **3 GiB free in the home folder** for the first check. The space that is needed in the end is not measured |
+| Storage | At least **3 GiB free in the home folder** for the first check. With candidate 10 the installation used about 1.5 GB. It is not measured for candidate 12 |
 | Network | A working internet connection. Do not use a computer that needs a cellular modem: the installation disables ModemManager |
 | Material | A backup, the two exact commits, the guide, and a private way to return the form |
 | Connections | Disconnect radios, keying and control interfaces, radio sound devices and remote radio heads. No receiver and no antenna are needed |

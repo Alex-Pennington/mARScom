@@ -77,7 +77,8 @@ display**, do not run it again. Continue with item 1.
 3. The installer checks the computer. If it refuses, write down the reason and stop.
 4. It asks to install the station programs and the startup check. Type `Y`. Type your password only when the computer
    asks for it. Do not write it in the report. After the `Y` the installer compares the two commits. If it says
-   **REFUSED**, see the [known limits](04-limits.md).
+   **REFUSED: This folder and the version list are not of the same version**, nothing was changed. This is the one case in
+   which you start again: do what the [known limits](04-limits.md) say, and write it down as a hint.
 5. Wait for stages 0 to 10. Stage 2 (packages) and stage 4 (message core) can take long, on a slow computer hours.
    From time to time the screen shows **The installer still works**. Do not stop the installer, and do not close the
    window. Stay near the computer: it can ask for your password again during the installation, and then it waits for you.
