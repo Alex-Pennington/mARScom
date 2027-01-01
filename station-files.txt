@@ -729,6 +729,8 @@ web src/App.test.tsx apps/gale-web/src/App.test.tsx
 web src/App.tsx apps/gale-web/src/App.tsx
 web src/classic-removed.test.tsx apps/gale-web/src/classic-removed.test.tsx
 web src/confirm/controller.ts apps/gale-web/src/confirm/controller.ts
+web src/core/client.test.ts apps/gale-web/src/core/client.test.ts
+web src/core/client.ts apps/gale-web/src/core/client.ts
 web src/core/connect.ts apps/gale-web/src/core/connect.ts
 web src/core/stub-roundtrip.ts apps/gale-web/src/core/stub-roundtrip.ts
 web src/core/stub.test.ts apps/gale-web/src/core/stub.test.ts
