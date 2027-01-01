@@ -14,7 +14,7 @@ stop at an unclear question, that is a useful result.
 5. Write down the first problem, even if you solve it. Return the [report form](06-report.txt) the private way that your
    invitation gives.
 
-In our own run on a virtual computer, the first run with its questions took 21 minutes, 16 of them for the installation.
+In our own run of candidate 12 on a virtual computer, the installer with its questions took 22 minutes.
 Your time can be different, and we want to know it.
 
 ## What you need
