@@ -1054,3 +1054,11 @@ web src/key-names.test.tsx apps/gale-web/src/key-names.test.tsx
 modem third_party/m110-modem/docs/m110a-timing-steps.md third_party/m110-modem/docs/m110a-timing-steps.md
 modem third_party/m110-modem/test/rx/reencode_window.py third_party/m110-modem/test/rx/reencode_window.py
 web src/frame/help-line.test.tsx apps/gale-web/src/frame/help-line.test.tsx
+station examples/scripts/become_alpha.sh examples/scripts/become_alpha.sh
+station examples/scripts/station_setup.sh examples/scripts/station_setup.sh
+station src/ale_scan.cpp src/ale_scan.cpp
+web src/core/addresses.ts apps/gale-web/src/core/addresses.ts
+web src/core/records.ts apps/gale-web/src/core/records.ts
+web src/core/stub-rx.ts apps/gale-web/src/core/stub-rx.ts
+web src/screens/training/Training.tsx apps/gale-web/src/screens/training/Training.tsx
+web src/screens/training/training.test.tsx apps/gale-web/src/screens/training/training.test.tsx
