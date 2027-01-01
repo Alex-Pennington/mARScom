@@ -1065,3 +1065,4 @@ web src/core/records.ts apps/gale-web/src/core/records.ts
 web src/core/stub-rx.ts apps/gale-web/src/core/stub-rx.ts
 web src/screens/training/Training.tsx apps/gale-web/src/screens/training/Training.tsx
 web src/screens/training/training.test.tsx apps/gale-web/src/screens/training/training.test.tsx
+station tests/test_unit_cut.py tests/test_unit_cut.py
