@@ -22,6 +22,7 @@ warning, without private data.
 | The top line of the station screen says "health warn, 1 problem(s)" | Open the health screen and write down its text. With less than 10 GB free it says that recording pauses. That does not stop this test |
 | The Received box says that the station controller is not answering, soon after a start | Known without a radio. Write it down and continue |
 | The screen says "RX not available: no modem-rx folder" after a start | Known without a radio. Write it down and continue |
+| In practice mode, the bottom line says "practice EMCON off" | That line is about the practice copy, not about the station. The band at the top must say that the real station is in radio silence (EMCON). If the band does not say it, stop |
 | A practice message is checked and not sent | This is by design. The practice mode only checks a message |
 
 ## Why this test excludes transmission

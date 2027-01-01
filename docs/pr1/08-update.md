@@ -66,6 +66,8 @@ the result.
 
 Restart the computer. Radio silence is then on. **Leave it on.** A message that waited in the OUTBOX is still there.
 
+If the browser was open during the update, close it and open it again. An open page can keep the old screen.
+
 Run these lines. They must show the two commits of candidate 12, the installer first:
 
 ```sh
