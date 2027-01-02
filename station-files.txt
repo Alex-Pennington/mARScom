@@ -862,6 +862,10 @@ web src/screens/main/link.ts apps/gale-web/src/screens/main/link.ts
 web src/screens/msg/MsgList.tsx apps/gale-web/src/screens/msg/MsgList.tsx
 web src/screens/msg/Outbox.tsx apps/gale-web/src/screens/msg/Outbox.tsx
 web src/screens/msg/View.tsx apps/gale-web/src/screens/msg/View.tsx
+web src/screens/training/acts.test.ts apps/gale-web/src/screens/training/acts.test.ts
+web src/screens/msg/text.ts apps/gale-web/src/screens/msg/text.ts
+web src/screens/msg/keys.test.tsx apps/gale-web/src/screens/msg/keys.test.tsx
+web src/screens/bbs/save-reload.test.tsx apps/gale-web/src/screens/bbs/save-reload.test.tsx
 web src/screens/msg/send-again.test.tsx apps/gale-web/src/screens/msg/send-again.test.tsx
 web src/screens/main/own-addresses.test.ts apps/gale-web/src/screens/main/own-addresses.test.ts
 web e2e/cut.ts apps/gale-web/e2e/cut.ts
