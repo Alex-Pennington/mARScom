@@ -60,6 +60,8 @@ harness tests/test_run_record.py tests/test_run_record.py
 harness tests/test_scan_services_leg.py tests/test_scan_services_leg.py
 station tests/test_services.py tests/test_services.py
 station tests/test_setup_never_keys.py tests/test_setup_never_keys.py
+station tests/test_stuck_transmitter.py tests/test_stuck_transmitter.py
+station tests/test_emcon_ends_links.py tests/test_emcon_ends_links.py
 harness tests/test_standing_leg.py tests/test_standing_leg.py
 station tests/test_state_tap.py tests/test_state_tap.py
 harness tests/test_t6_video.py tests/test_t6_video.py
