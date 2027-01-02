@@ -112,9 +112,12 @@ apps/gale-web/tests/fixtures/core-fdf8b9b4db77/report-monthly.README.md
 apps/gale-web/tests/fixtures/core-fdf8b9b4db77/report-monthly.jsonl
 tests/ale_key_timing.py
 tests/guide_features.txt
+tests/test_gale_term.py
 tests/test_idle_cpu_leg.py
 tests/test_install_core.py
+tests/test_install_gale_term.py
 tests/test_lqa_service_leg.py
 tests/test_tutorial_walks.py
+tools/gale_term.py
 tools/kiosk_screenshots.sh
 tools/tutorial_walks.py

@@ -259,12 +259,12 @@ station tests/test_gale_rx_controller.py tests/test_gale_rx_controller.py
 station tests/test_gale_rx_recorder.py tests/test_gale_rx_recorder.py
 station tests/test_gale_rx_store.py tests/test_gale_rx_store.py
 web operator/tests/test_gale_sheet.py tests/test_gale_sheet.py
-web operator/tests/test_gale_term.py tests/test_gale_term.py
 station tests/test_gps_pps_firmware.py tests/test_gps_pps_firmware.py
 station tests/test_gps_pps_host.py tests/test_gps_pps_host.py
 web operator/tests/test_guide_coverage.py tests/test_guide_coverage.py
 web operator/tests/test_install_gale_kiosk.py tests/test_install_gale_kiosk.py
-web operator/tests/test_install_gale_term.py tests/test_install_gale_term.py
+web operator/tests/test_real_core.py tests/test_real_core.py
+web operator/tests/test_gale_ctl.py tests/test_gale_ctl.py
 web operator/tests/test_kiosk_walk.py tests/test_kiosk_walk.py
 station tests/test_ldg_tune_walk.py tests/test_ldg_tune_walk.py
 station tests/test_ldg_tuner.py tests/test_ldg_tuner.py
@@ -347,7 +347,6 @@ station tools/gale_melpe.py tools/gale_melpe.py
 web operator/tools/gale_msg.py tools/gale_msg.py
 station tools/gale_power.py tools/gale_power.py
 web operator/tools/gale_sheet.py tools/gale_sheet.py
-web operator/tools/gale_term.py tools/gale_term.py
 station tools/gale_tx.py tools/gale_tx.py
 station tools/gale_voice.py tools/gale_voice.py
 station tools/gps_pps.py tools/gps_pps.py
