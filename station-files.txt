@@ -862,6 +862,11 @@ web src/screens/main/link.ts apps/gale-web/src/screens/main/link.ts
 web src/screens/msg/MsgList.tsx apps/gale-web/src/screens/msg/MsgList.tsx
 web src/screens/msg/Outbox.tsx apps/gale-web/src/screens/msg/Outbox.tsx
 web src/screens/msg/View.tsx apps/gale-web/src/screens/msg/View.tsx
+web src/screens/msg/send-again.test.tsx apps/gale-web/src/screens/msg/send-again.test.tsx
+web src/screens/main/own-addresses.test.ts apps/gale-web/src/screens/main/own-addresses.test.ts
+web e2e/cut.ts apps/gale-web/e2e/cut.ts
+web e2e/check-words-width.spec.ts apps/gale-web/e2e/check-words-width.spec.ts
+web e2e-real/outbox-collective.spec.ts apps/gale-web/e2e-real/outbox-collective.spec.ts
 web src/screens/msg/arrived.test.tsx apps/gale-web/src/screens/msg/arrived.test.tsx
 web src/screens/msg/receipted.test.tsx apps/gale-web/src/screens/msg/receipted.test.tsx
 web src/screens/msg/rows.test.ts apps/gale-web/src/screens/msg/rows.test.ts
@@ -1068,3 +1073,5 @@ web src/screens/training/training.test.tsx apps/gale-web/src/screens/training/tr
 station tests/test_unit_cut.py tests/test_unit_cut.py
 link src/ale_link.cpp src/ale_link.cpp
 station examples/scripts/install_rx_root_alpha.sh examples/scripts/install_rx_root_alpha.sh
+station tests/joint_web11.py tests/joint_web11.py
+station tests/joint_web11_lost.py tests/joint_web11_lost.py
