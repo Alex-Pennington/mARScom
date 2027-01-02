@@ -111,13 +111,12 @@ apps/gale-web/tests/fixtures/core-fdf8b9b4db77/net.jsonl
 apps/gale-web/tests/fixtures/core-fdf8b9b4db77/report-monthly.README.md
 apps/gale-web/tests/fixtures/core-fdf8b9b4db77/report-monthly.jsonl
 docs/gale-term.md
-image/mkosi.extra/opt/greybeard-ale/libexec/gale-term-launch
-image/mkosi.extra/usr/lib/systemd/system/gale-term.service
 tests/ale_key_timing.py
 tests/guide_features.txt
 tests/test_gale_term.py
 tests/test_idle_cpu_leg.py
 tests/test_install_core.py
+scripts/install_gale_term.sh
 tests/test_install_gale_term.py
 tests/test_lqa_service_leg.py
 tests/test_tutorial_walks.py
