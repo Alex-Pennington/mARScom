@@ -1093,3 +1093,8 @@ web src/state/frame-emcon.test.ts apps/gale-web/src/state/frame-emcon.test.ts
 web tsconfig.node.json apps/gale-web/tsconfig.node.json
 modem third_party/m110-modem/test/lan/appa_dte.py third_party/m110-modem/test/lan/appa_dte.py
 station tests/test_unit_cut_core.py tests/test_unit_cut_core.py
+web e2e-real/reply-to.spec.ts apps/gale-web/e2e-real/reply-to.spec.ts
+web e2e-real/compose-after-write.spec.ts apps/gale-web/e2e-real/compose-after-write.spec.ts
+web e2e-real/compose-leave.spec.ts apps/gale-web/e2e-real/compose-leave.spec.ts
+web e2e-real/replies.ts apps/gale-web/e2e-real/replies.ts
+web src/state/frame.test.ts apps/gale-web/src/state/frame.test.ts
