@@ -419,6 +419,12 @@ web operator/tools/ui_audit/untag.py tools/ui_audit/untag.py
 web operator/tools/ui_audit/vocab.py tools/ui_audit/vocab.py
 harness tools/wwv_hold.py tools/wwv_hold.py
 station tools/wwv_timecode.py tools/wwv_timecode.py
+contracts client/test_core_client.py tests/test_core_client.py
+contracts v1/core-api.json tests/contract/core-api.json
+contracts v1/interfaces.json tests/contract/interfaces.json
+contracts v1/guide-vectors.json tests/contract/guide-vectors.json
+contracts v1/core-requests.json tests/contract/core-requests.json
+contracts v1/services/mars.json tests/contract/services/mars.json
 contracts check_layers.py tests/check_layers.py
 contracts v1/G.layers.json tests/layers.json
 station tools/suite_release.py tools/suite_release.py
