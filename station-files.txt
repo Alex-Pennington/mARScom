@@ -899,6 +899,9 @@ harness apps/gale-web/e2e-roundtrip/station.ts apps/gale-web/e2e-roundtrip/stati
 harness apps/gale-web/e2e-roundtrip/strip-fit.spec.ts apps/gale-web/e2e-roundtrip/strip-fit.spec.ts
 harness apps/gale-web/e2e-roundtrip/voice.spec.ts apps/gale-web/e2e-roundtrip/voice.spec.ts
 harness apps/gale-web/e2e-roundtrip/voice.ts apps/gale-web/e2e-roundtrip/voice.ts
+web kiosk/gale-kiosk-launch apps/gale-web/kiosk/gale-kiosk-launch
+web kiosk/gale-kiosk-vt apps/gale-web/kiosk/gale-kiosk-vt
+web operator/docs/gale-kiosk.md docs/gale-kiosk.md
 web kiosk/gale-kiosk-walk-relay apps/gale-web/kiosk/gale-kiosk-walk-relay
 station scripts/install.sh scripts/install.sh
 station integration/tools/health_sample.py integration/tools/health_sample.py
@@ -1009,6 +1012,7 @@ modem third_party/m110-modem/test/rx/reencode_window.py third_party/m110-modem/t
 web src/frame/help-line.test.tsx apps/gale-web/src/frame/help-line.test.tsx
 station examples/scripts/become_alpha.sh examples/scripts/become_alpha.sh
 station examples/scripts/station_setup.sh examples/scripts/station_setup.sh
+station examples/scripts/station_build_voror.sh examples/scripts/station_build_voror.sh
 station src/ale_scan.cpp src/ale_scan.cpp
 web src/core/addresses.ts apps/gale-web/src/core/addresses.ts
 web src/core/records.ts apps/gale-web/src/core/records.ts
