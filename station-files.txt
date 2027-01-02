@@ -1086,3 +1086,4 @@ web src/screens/settings/shown-names.test.ts apps/gale-web/src/screens/settings/
 web src/state/frame-emcon.test.ts apps/gale-web/src/state/frame-emcon.test.ts
 web tsconfig.node.json apps/gale-web/tsconfig.node.json
 modem third_party/m110-modem/test/lan/appa_dte.py third_party/m110-modem/test/lan/appa_dte.py
+station tests/test_unit_cut_core.py tests/test_unit_cut_core.py
